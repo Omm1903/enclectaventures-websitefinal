@@ -410,38 +410,19 @@
   height: 100%;
 }
 
-.enc-footer-newsletter input {
+.enc-footer-email-cta {
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 0.7rem;
-  border: 0;
-  outline: 0;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
   color: var(--f-navy);
   font-size: 0.9rem;
+  text-decoration: none;
 }
-
-.enc-footer-newsletter input::placeholder {
-  color: #9aa8be;
-}
-
-.enc-footer-newsletter button {
-  flex-shrink: 0;
-  height: 100%;
-  padding: 0 1.6rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--f-orange);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.enc-footer-newsletter button:hover {
-  background: var(--f-orange-dark);
+.enc-footer-email-cta:hover {
+  color: var(--f-orange);
 }
 
 /* =========================================================
@@ -685,11 +666,6 @@
   max-width: 24rem;
   height: 2.85rem;
   margin-top: 1.25rem;
-}
-
-.enc-footer-newsletter button {
-  padding: 0 1.45rem;
-  font-size: 0.9rem;
 }
 
 /* Match the reference's broad, low scenery band. */

@@ -4,13 +4,37 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · three.js + GSAP hero
 
 ## Getting started
 
+From `C:\Users\Om\Desktop\enclectaventures_website` in PowerShell, enter the app folder first:
+
+```powershell
+cd .\enclecta-new
+pnpm install
+pnpm dev
+```
+
+Open http://localhost:3000. Stop the server with Ctrl+C. You can also use `npm run dev` after changing into `enclecta-new`.
+
+For a fresh clone on a machine without pnpm:
+
 ```bash
-pnpm install          # or npm install
+corepack enable
+pnpm install
 cp .env.example .env.local
-pnpm dev              # http://localhost:3000
+pnpm dev
 ```
 
 Build check: `pnpm build` · Types: `pnpm typecheck` · Lint: `pnpm lint`
+
+## Deploy on Vercel
+
+1. Push this project to a Git repository, including both files in `public/fonts/`.
+2. Import the repository in Vercel. This Git repository's root is the Next.js app, so leave **Root Directory** at `.` and use the detected **Next.js** framework preset. If you later move the Git root to the parent folder, set **Root Directory** to `enclecta-new`. Leave the build and output settings at their defaults.
+3. Add the production environment variables from `.env.example` in Vercel Project Settings. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain (no trailing slash), `NEXT_PUBLIC_CONTACT_EMAIL` to the real inbox, and `NEXT_PUBLIC_CONTACT_PHONE` to the real number if one should be shown. For the contact and careers forms, set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (an address on a domain verified in Resend), and `CONTACT_TO_EMAIL`. `CAREERS_TO_EMAIL` is optional.
+4. Deploy, then submit a test enquiry and application and verify both emails arrive. When changing `NEXT_PUBLIC_*` variables, redeploy so the browser bundle receives the new values.
+
+The local `.env` file is ignored by Git and is not sent to Vercel. Add the variables in Vercel's project settings. The forms return an error when the mail service is not configured in production.
+
+Before announcing the site, replace the `EDIT:` portfolio copy and sample project metrics in `lib/featured-projects.ts`, check the service timelines in `lib/services-data.ts`, and add real social profile URLs to `lib/site.ts` if you want social links displayed. The footer's email link works without a newsletter service.
 
 ## Git setup
 
@@ -62,7 +86,7 @@ Anything used by two or more pages moves to `components/ui/` or `components/layo
 - `@theme inline` re-exports them to Tailwind, so `bg-brand-orange`,
   `text-foreground-muted`, `border-[color:var(--border)]` all work.
 - Typography roles (`--type-heading`, `--type-body`, `--type-button`, …) map onto the
-  two `next/font` variables declared in `app/layout.tsx`. Swap `Space_Grotesk` / `Inter`
+  two `next/font/local` variables declared in `app/layout.tsx`. Swap the font files
   there and every heading, button, card and paragraph follows — including the text
   drawn inside the WebGL hero, which reads its font from the DOM.
 - The hero animation reads the palette from the same CSS variables at runtime
@@ -107,8 +131,7 @@ Notes:
 - Images go in `public/images`, rendered with `next/image` (`next.config.ts` sets
   AVIF/WebP and device sizes matching the breakpoints above).
 - Icons in `public/icons`, brand files in `public/brand`.
-- Self-hosted font files, if you ever move off Google Fonts, in `public/fonts` with
-  `next/font/local` in `app/layout.tsx`.
+- Fonts are self-hosted in `public/fonts` with `next/font/local` in `app/layout.tsx`.
 - Remote image hosts must be added to `images.remotePatterns` before use.
 
 ## Environment variables

@@ -144,7 +144,7 @@ export default function ContactLanding() {
             ))}
           </div>
 
-          <Reveal>
+          {socialLinks.length > 0 && <Reveal>
             <ul className="ct-socials" aria-label="Our social profiles">
               {socialLinks.map((s) => (
                 <li key={s.label}>
@@ -154,7 +154,7 @@ export default function ContactLanding() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </Reveal>}
         </Container>
       </section>
 

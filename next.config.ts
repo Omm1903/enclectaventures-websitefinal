@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: process.cwd(),
 
   // Image optimisation: local assets live in /public, remote ones must be
   // whitelisted here before next/image will load them.

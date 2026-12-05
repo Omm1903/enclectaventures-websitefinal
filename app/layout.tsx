@@ -1,5 +1,6 @@
+
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteHeader from "@/components/layout/site-header";
 import Footer from "@/components/layout/footer";
@@ -7,24 +8,24 @@ import { ThemeProvider, themeInitScript } from "@/components/theme/theme-provide
 import { siteConfig } from "@/lib/site";
 
 /* =========================================================
-   FONT GENERALISATION
-   Only these two declarations decide the typefaces used by
-   the whole site. globals.css maps them onto the semantic
-   roles (heading / subtitle / body / button / card), so a
-   font change is a one-line change here.
+   LOCAL FONT CONFIGURATION
+   Fonts are bundled with the project so the production
+   build does not need to fetch Google Fonts.
    ========================================================= */
 
-const displayFont = Space_Grotesk({
+const displayFont = localFont({
+  src: "../public/fonts/space-grotesk-latin.ttf",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  style: "normal",
   display: "swap",
 });
 
-const textFont = Inter({
+const textFont = localFont({
+  src: "../public/fonts/inter-latin.ttf",
   variable: "--font-text",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "100 900",
+  style: "normal",
   display: "swap",
 });
 
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
   },
   icons: { icon: "/favicon.ico" },
 };
+
 
 export const viewport: Viewport = {
   themeColor: "#00030f",

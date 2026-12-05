@@ -59,11 +59,5 @@ export const legalNav: NavLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-/** Replace these with the real profile URLs. */
-export const socialLinks: NavLink[] = [
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "X", href: "https://x.com" },
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "YouTube", href: "https://youtube.com" },
-  { label: "GitHub", href: "https://github.com" },
-];
+/** Add real profile URLs when they are available. */
+export const socialLinks: NavLink[] = [];
