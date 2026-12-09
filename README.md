@@ -25,6 +25,8 @@ pnpm dev
 
 Build check: `pnpm build` · Types: `pnpm typecheck` · Lint: `pnpm lint` · Enquiry tests: `npm run test:contact`
 
+The build command removes generated `.next` output before compiling. This also clears any restored Next.js build cache, which avoids reusing stale server chunks during prerendering. It does not remove source files or dependencies.
+
 Stop the development server before running `pnpm build` in this checkout. Both commands write to `.next`; running them together can leave a stale chunk reference and cause a `Cannot find module './<number>.js'` error. If this happens, stop the server, remove only `enclecta-new/.next`, then start `pnpm dev` (or `npm run dev`) again.
 
 ## Project enquiry setup
