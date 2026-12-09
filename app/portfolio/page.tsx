@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import PortfolioLanding from "@/components/portfolio/portfolio-landing";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Client Software and E-commerce Projects",
   description:
-    "Websites, web apps and mobile apps we have designed and built, from first sketch to launch.",
+    "Explore Enclecta Ventures LLP projects for Vastaad, Rudra Arts & Handicrafts, Kanushree Wooden Arts and Adinath Healing Pune, with links to live sites.",
 };
 
 export default function PortfolioPage() {

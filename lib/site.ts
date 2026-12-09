@@ -3,15 +3,21 @@
  * footer and metadata. Update once, every surface follows.
  */
 
+const configuredEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "enclecta@gmail.com";
+const configuredPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
+const phoneDigits = configuredPhone.replace(/\D/g, "");
+const showEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(configuredEmail) &&
+  (configuredEmail.toLowerCase() !== "hello@enclecta.com" || process.env.NEXT_PUBLIC_CONTACT_EMAIL_VERIFIED === "true");
+
 export const siteConfig = {
-  name: "Enclecta Ventures",
-  tagline: "Website Development Company",
+  name: "Enclecta Ventures LLP",
+  tagline: "Industrial Software, SaaS & AI Automation",
   description:
-    "Enclecta Ventures designs and builds fast, dependable websites and web products for growing companies.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://enclecta.com",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@enclecta.com",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 00000 00000",
-  address: "Pune, Maharashtra, India",
+    "Industrial and custom software, SaaS development and AI automation for businesses in India and worldwide.",
+  url: process.env.NEXT_PUBLIC_SITE_URL,
+  email: showEmail ? configuredEmail : "",
+  phone: phoneDigits.length >= 7 && phoneDigits.length <= 15 && !/^0+$/.test(phoneDigits.replace(/^91/, "")) ? configuredPhone : "",
+  address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS?.trim() ?? "",
 } as const;
 
 export type NavLink = { label: string; href: string };
@@ -46,7 +52,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Case Studies", href: "/portfolio" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Start a Project", href: "/contact" },
+      { label: "Discuss Your Project", href: "/contact#contact-form" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "/terms" },
     ],

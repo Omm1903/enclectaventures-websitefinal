@@ -76,7 +76,7 @@ export default function TermsPage() {
         {
           title: "Changes and contact",
           body: [
-            `We may update these terms from time to time. Questions: ${siteConfig.email}. ${siteConfig.name}, ${siteConfig.address}.`,
+            `We may update these terms from time to time. Questions can be sent through the contact form${siteConfig.email ? ` or to ${siteConfig.email}` : ""}. ${siteConfig.name}${siteConfig.address ? `, ${siteConfig.address}` : ""}.`,
           ],
         },
       ]}

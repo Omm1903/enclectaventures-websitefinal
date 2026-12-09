@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
 
 /**
  * Scroll-driven reveal. Instead of playing a one-off fade when an element
@@ -40,8 +39,10 @@ export default function Reveal({
       if (p >= 0.999) {
         inner.style.transform = "none";
         inner.style.opacity = "1";
+        inner.style.willChange = "auto";
         return;
       }
+      inner.style.willChange = p <= 0 ? "auto" : "transform, opacity";
       inner.style.transform = `translate3d(0, ${(1 - e) * distance}px, 0) scale(${0.94 + 0.06 * e})`;
       inner.style.opacity = String(Math.min(1, e * 1.5));
     };
@@ -95,7 +96,7 @@ export default function Reveal({
         ref={innerRef}
         // hidden until the effect places it, so there is no flash of content
         style={{ opacity: 0 }}
-        className={cn("will-change-[transform,opacity]", className)}
+        className={className}
       >
         {children}
       </div>

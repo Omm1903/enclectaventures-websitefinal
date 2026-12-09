@@ -32,6 +32,8 @@
 .pp-q .sv-card-text { margin: 0; padding: 0 1.25rem 1.2rem; max-width: 38rem; }
 .pp-inline { color: var(--pa); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .pp-inline:focus-visible { outline: 2px solid var(--pa); outline-offset: 3px; }
+.pp-value-card { padding: clamp(1.5rem, 3vw, 2rem); }
+.pp-value-card .sv-card-title { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .pp-page .sva .sva-chip svg { animation: none !important; }

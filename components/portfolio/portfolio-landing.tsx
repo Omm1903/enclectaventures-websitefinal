@@ -11,16 +11,16 @@ import PortfolioWork from "./portfolio-work";
 import PortfolioTech from "./portfolio-tech";
 import ProcessSteps from "./process-steps";
 import CtaArt from "@/components/services/cta-art";
-import { FEATURED, OTHERS, TECH } from "@/lib/featured-projects";
+import { FEATURED, OTHERS } from "@/lib/featured-projects";
 import "@/components/services/services-landing.css"; // same palette, hero, cards and 3D tilt as /services
 import "./portfolio.css";
 import "./portfolio-v2.css";
 
 /* =========================================================
    Page = 6 sections, each glides up as you scroll (same <Reveal> as the homepage):
-   Hero → Featured projects (3 big 3D cards + 3 small "Explore other projects" cards) → What we can build (services)
+   Hero → Documented case studies and other confirmed projects → What we can build (services)
    → Technologies (2 moving rows) → How every project runs (steps appear one by one) → CTA
-   The hero is unchanged. All 6 projects (and their own pages) live in lib/featured-projects.ts.
+   The hero is unchanged. Project pages read from lib/featured-projects.ts.
    ========================================================= */
 
 const Arrow = () => (
@@ -30,10 +30,10 @@ const Arrow = () => (
 );
 
 const STEPS: [string, string][] = [
-  ["Discover", "We learn your goals, users and constraints, then agree scope and timeline."],
-  ["Design", "Layouts and a visual direction you approve before any code is written."],
-  ["Build", "Fast, tested code in short cycles, with a preview link you can open any time."],
-  ["Launch and support", "We go live, watch performance and stay on hand to improve it."],
+  ["Discover", "We discuss your users, workflows and constraints before planning the scope."],
+  ["Design", "We plan the screens and flow around the agreed requirements."],
+  ["Build", "We review working software and adjust it against the project brief."],
+  ["Launch and support", "We test, hand over and discuss support needs for the next stage."],
 ];
 
 export default function PortfolioLanding() {
@@ -48,7 +48,7 @@ export default function PortfolioLanding() {
         <div className="sv-hero-top">
           <span className="sv-pill">Enclecta Ventures</span>
           <p className="body-font sv-hero-lead">
-            Websites, apps and brands we have built, from first sketch to launch.
+            Selected project work and the services we can build for your business.
           </p>
         </div>
         <div className="sv-hero-bottom">
@@ -62,7 +62,7 @@ export default function PortfolioLanding() {
         </div>
       </section>
 
-      {/* ---------- 2 · Featured projects: 3 big cards, then 3 small cards ---------- */}
+      {/* ---------- 2 · Documented case studies and other confirmed projects ---------- */}
       <section className="sv-panel sv-p-services" id="pl-about" aria-labelledby="pl-feat-title">
         <Container>
           <SectionHead
@@ -70,23 +70,8 @@ export default function PortfolioLanding() {
             eyebrow="Featured work"
             title="Featured"
             accent="projects."
-            text="A closer look at some of our best work. Move your pointer over a project to explore it."
-          >
-            <dl className="pw-stats">
-              <div>
-                <dt className="body-font">Projects delivered</dt>
-                <dd className="heading-font">{FEATURED.length + OTHERS.length}</dd>
-              </div>
-              <div>
-                <dt className="body-font">Technologies</dt>
-                <dd className="heading-font">{TECH.length}</dd>
-              </div>
-              <div>
-                <dt className="body-font">Reply time</dt>
-                <dd className="heading-font">1 day</dd>
-              </div>
-            </dl>
-          </SectionHead>
+            text="Explore the project details currently available from our work."
+          />
           <FeaturedProjects projects={FEATURED} others={OTHERS} />
         </Container>
       </section>
@@ -99,7 +84,7 @@ export default function PortfolioLanding() {
             eyebrow="Our services"
             title="What we can"
             accent="build."
-            text="From a single website to a full product, we turn your ideas into digital experiences."
+            text="These are services we offer. The projects above show work already delivered."
           />
           <PortfolioWork />
         </Container>
@@ -136,13 +121,13 @@ export default function PortfolioLanding() {
                 Have an idea worth building?
               </h2>
               <p className="body-font sv-sub">
-                Send a few lines about what you want to build. We reply within one working day with next steps and a rough quote.
+                Send a few lines about the problem, users and systems involved so we can discuss a useful next step.
               </p>
-              <Link href="/contact" className="sv-btn">
-                Start a project like these <Arrow />
+              <Link href="/contact#contact-form" className="sv-btn">
+                Discuss Your Project <Arrow />
               </Link>
             </div>
-            <CtaArt icon="monitor" chips={[["check", "Real client work"], ["bolt", "Fast launches"], ["chart", "Built to perform"], ["heart", "Designed for you"]]} />
+            <CtaArt icon="monitor" chips={[["check", "Project scope"], ["bolt", "Useful workflows"], ["chart", "Clear reporting"], ["heart", "Your team"]]} />
           </Reveal>
         </Container>
       </section>

@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       pledge={{
         icon: "shield",
         title: "We never sell your personal information.",
-        text: `Want to know what we hold about you? Write to ${siteConfig.email} and we will tell you.`,
+        text: siteConfig.email ? `Want to know what we hold about you? Write to ${siteConfig.email} and we will tell you.` : "Want to know what we hold about you? Use our contact form to ask.",
       }}
       intro={`This policy explains what information ${siteConfig.name} ("Enclecta", "we", "us") collects through this website, why we collect it and the choices you have.`}
       contactEmail={siteConfig.email}
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
         },
         {
           title: "Contact",
-          body: [`Questions about privacy: ${siteConfig.email}. ${siteConfig.name}, ${siteConfig.address}.`],
+          body: [`Questions about privacy can be sent through the contact form${siteConfig.email ? ` or to ${siteConfig.email}` : ""}. ${siteConfig.name}${siteConfig.address ? `, ${siteConfig.address}` : ""}.`],
         },
       ]}
     />

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicesLanding from "@/components/services/services-landing";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Industrial Software, SaaS & Automation Services",
   description:
-    "Web development, mobile apps, UI/UX design, SEO, support and content — everything you need to build, grow and succeed online.",
+    "Explore industrial software, custom business applications, client SaaS development and AI automation from Enclecta Ventures LLP. Websites and e-commerce are also available.",
 };
 
 export default function ServicesPage() {

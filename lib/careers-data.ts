@@ -25,8 +25,10 @@ export type Job = {
 
 export const GENERAL_ROLE = "General application";
 
-/* PLACEHOLDER ROLES: replace with your real openings */
-export const JOBS: Job[] = [
+/* Only approved openings belong in JOBS. Keep the unfinished examples out of the public page. */
+export const JOBS: Job[] = [];
+
+export const DRAFT_JOBS: Job[] = [
   {
     id: "frontend-developer",
     title: "Frontend Developer",

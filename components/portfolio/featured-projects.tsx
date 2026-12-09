@@ -15,8 +15,8 @@ const vars = (t: Work["theme"]) => ({ "--pw-dark": t.dark, "--pw-b1": t.b1, "--p
 
 /**
  * Featured projects (data: lib/featured-projects.ts).
- * 1. The big three: one large 3D card each (number, name, subtitle, tags, summary, "View case study", tech chips, photo).
- * 2. "Explore other projects": three small cards in one row.
+ * 1. Documented case studies: large 3D cards with a visible page link.
+ * 2. Other confirmed projects: smaller cards with a visible page link.
  * Every card links to its own page, /portfolio/<slug>.
  */
 export default function FeaturedProjects({ projects, others }: { projects: Work[]; others: Work[] }) {
@@ -46,8 +46,11 @@ export default function FeaturedProjects({ projects, others }: { projects: Work[
                   )}
                   <p className="body-font pw-feat-text">{p.summary}</p>
                   <Link href={href} className="pw-btn body-font">
-                    View case study <Arrow />
+                    {p.caseStudy ? "View case study" : "View project"} <Arrow />
                   </Link>
+                  {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="pw-live-link body-font" aria-label={`Visit ${p.name} live site (opens in a new tab)`}>
+                    Visit live site
+                  </a>}
                   {p.stack.length > 0 && (
                     <ul className="pw-stack body-font" aria-label="Built with">
                       {p.stack.map((t) => (
@@ -92,7 +95,7 @@ export default function FeaturedProjects({ projects, others }: { projects: Work[
             <h3 className="heading-font pw-sub-title">
               Explore other <em>projects</em>
             </h3>
-            <p className="body-font pw-sub-text">Open any project to see the challenge, the solution and the result.</p>
+            <p className="body-font pw-sub-text">Open a project to see its scope and visit the public website.</p>
           </Reveal>
 
           <div className="pw-minis">
@@ -110,8 +113,9 @@ export default function FeaturedProjects({ projects, others }: { projects: Work[
                       </div>
                       <div className="pw-mini-body">
                         <div>
-                          <h4 className="heading-font pw-mini-title">{p.name}</h4>
+                          <h4 className="heading-font pw-mini-title"><Link href={href}>{p.name}</Link></h4>
                           <p className="body-font pw-mini-sub">{p.subtitle}</p>
+                          {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="pw-mini-live body-font" aria-label={`Visit ${p.name} live site (opens in a new tab)`}>Visit live site</a>}
                         </div>
                         <Link href={href} className="pw-card-go" aria-label={`View the ${p.name} project`}>
                           <Arrow />

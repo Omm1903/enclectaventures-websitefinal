@@ -20,10 +20,9 @@ export default function CareersJobs() {
     return (
       <Reveal>
         <div className="cr-empty">
-          <h3 className="heading-font sv-card-title">No open roles right now</h3>
+          <h3 className="heading-font sv-card-title">No confirmed open roles listed</h3>
           <p className="body-font sv-card-text">
-            We are not hiring at the moment, but we always like meeting good people. Send us your profile and we will
-            reach out when something opens up.
+            Current openings will appear here when their details are confirmed. You can still send us a general profile.
           </p>
           <CareersTrigger jobId={null} mode="apply" className="sv-btn cr-btn">Send your profile</CareersTrigger>
         </div>

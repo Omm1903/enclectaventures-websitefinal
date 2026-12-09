@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:contact": "node --experimental-strip-types --test tests/contact.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

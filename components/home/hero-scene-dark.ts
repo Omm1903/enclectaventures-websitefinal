@@ -34,8 +34,8 @@ export type HeroSceneHandle = { destroy: () => void };
  *  The laptop types the same words on ONE line (next to a search icon), and at the
  *  hand-off each word group flies from the laptop to its own spot in the title.
  *  Change the words here. */
-const TITLE_LINE_1 = "Product Development";
-const TITLE_LINE_2 = "Company";
+const TITLE_LINE_1 = "Software built around";
+const TITLE_LINE_2 = "your business";
 
 /** what the laptop types — always the two title lines joined */
 const HERO_HEADLINE = `${TITLE_LINE_1} ${TITLE_LINE_2}`;
@@ -57,8 +57,7 @@ function readPalette() {
     blue700: v("--brand-blue-700", "#001fbd"),
     blue500: v("--brand-blue-500", "#0131ff"),
     white: v("--brand-white", "#ffffff"),
-    // the typed/title text colour, and the crisp pass of the lid brand mark —
-    // same token the header's logo uses for "Ventures", so the two match
+    // the typed/title text colour
     titleAccent: v("--hero-title-accent", "#94fc2d"),
     // the neon-tube "hot core" of the title glyphs — near-white so the glow
     // colour above reads as a halo around it, not a flat fill
@@ -587,26 +586,10 @@ export function createHeroScene({
   camera.position.copy(camPos);
   camera.lookAt(camLook);
 
-  /* ---------- brand name on the back of the lid ---------- */
+  /* ---------- approved logo on the back of the lid ---------- */
   function buildBrandMark() {
-    const cv = document.createElement("canvas");
-    cv.width = 1024;
-    cv.height = 256;
-    const c = cv.getContext("2d") as CanvasRenderingContext2D;
-    c.font = `600 84px ${displayFamily}`;
-    c.textAlign = "left";
-    c.textBaseline = "middle";
-    const w1 = c.measureText("Enclecta ").width;
-    const w2 = c.measureText("Ventures").width;
-    const x = (1024 - (w1 + w2)) / 2;
-    // plain white, no glow — same as the page title
-    c.shadowBlur = 0;
-    c.shadowColor = "transparent";
-    c.fillStyle = "#ffffff";
-    c.fillText("Enclecta ", x, 128);
-    c.fillText("Ventures", x + w1, 128);
-
-    const tex = new THREE.CanvasTexture(cv);
+    const tex = new THREE.TextureLoader().load("/brand/enclecta-ventures.png");
+    tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const mat = new THREE.MeshBasicMaterial({
       map: tex,
@@ -617,7 +600,7 @@ export function createHeroScene({
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     });
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.375), mat);
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.5), mat);
     mark.rotation.y = Math.PI;
     mark.position.set(0, LID_H / 2, -LID_T + 0.02 - 0.003);
     screenHinge.add(mark);
@@ -924,7 +907,7 @@ export function createHeroScene({
       const rect = el.getBoundingClientRect();
       const probe = el.querySelector(".baseline-probe") as HTMLElement;
       const baseY = probe.getBoundingClientRect().top;
-      // line 2 ("Company") is centred underneath line 1 ("IT Solutions")
+      // line 2 is centred underneath line 1
       let left = rect.left;
       if (i === 1) {
         const l1 = lineEls[0].getBoundingClientRect().left;
@@ -946,20 +929,26 @@ export function createHeroScene({
   }
 
   /* ---------- resize ---------- */
+  let lastWidth = hero.clientWidth;
+  let lastHeight = hero.clientHeight;
   function onResize() {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
     if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    layoutSky();
+    if (w !== lastWidth || h !== lastHeight) {
+      lastWidth = w;
+      lastHeight = h;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      layoutSky();
+    }
     if (titleLanded) layoutTitleInstant();
   }
-  window.addEventListener("resize", onResize);
   const resizeObserver =
     typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
-  resizeObserver?.observe(hero);
+  if (resizeObserver) resizeObserver.observe(hero);
+  else window.addEventListener("resize", onResize);
 
   /* ---------- typing animation ---------- */
   function typeText(onDone: () => void) {
@@ -1044,7 +1033,7 @@ export function createHeroScene({
     titleDepth = -textLines[0].mesh.position.z;
 
     // Swap the single laptop line for the two title lines, in exactly the same
-    // place on screen (line 2 starts where the word "Company" sits in the typed
+    // place on screen (line 2 starts where its words sit in the typed
     // line), so nothing visibly changes — then each line flies to its own spot.
     const src = textLines[0];
     const s0 = src.mesh.scale.x;
@@ -1247,8 +1236,13 @@ export function createHeroScene({
   /* ---------- render loop ---------- */
   const clock = new THREE.Clock();
   let rafId = 0;
+  let inViewport = true;
 
   function animate() {
+    if (disposed || !inViewport || document.hidden) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
@@ -1282,6 +1276,23 @@ export function createHeroScene({
     renderer.render(scene, camera);
   }
   animate();
+  function syncRenderLoop() {
+    if (disposed) return;
+    if (!inViewport || document.hidden) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!rafId) {
+      animate();
+    }
+  }
+  const viewportObserver = typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(([entry]) => {
+        inViewport = entry.isIntersecting;
+        syncRenderLoop();
+      })
+    : null;
+  viewportObserver?.observe(hero);
+  document.addEventListener("visibilitychange", syncRenderLoop);
 
   /* ---------- teardown (React strict mode / route change / theme switch) ---------- */
   return {
@@ -1289,7 +1300,9 @@ export function createHeroScene({
       disposed = true;
       cancelAnimationFrame(rafId);
       timelines.forEach((tl) => tl.kill());
-      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", syncRenderLoop);
+      viewportObserver?.disconnect();
+      if (!resizeObserver) window.removeEventListener("resize", onResize);
       resizeObserver?.disconnect();
       scene.traverse((o: any) => {
         if (o.geometry) o.geometry.dispose();

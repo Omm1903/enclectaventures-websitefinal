@@ -18,7 +18,8 @@ const LETTERS: [string, number, number][] = [
 export default function AboutTitle() {
   return (
     <h1 id="sv-hero-title" className="sv-giant-wrap">
-      <svg className="heading-font sv-giant" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="About us">
+      <span className="sr-only">About us</span>
+      <svg className="heading-font sv-giant" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
         {LETTERS.map(([ch, x, w], i) => (
           <text
             key={i}

@@ -161,12 +161,12 @@ export default function LegalPage({
                   <div>
                     <h3 className="heading-font lg-block-title lg-contact-title">Questions?</h3>
                     <p className="body-font sv-card-text">
-                      Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and we will reply within one working day.
+                      {contactEmail ? <>Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, or use the contact form.</> : <>Use the contact form to send us your question.</>}
                     </p>
                   </div>
                   <div className="lg-contact-actions">
-                    <Link href="/contact" className="sv-btn">
-                      Contact us <Arrow />
+                    <Link href="/contact#contact-form" className="sv-btn">
+                      Discuss Your Project <Arrow />
                     </Link>
                     <Link href={other.href} className="lg-link body-font">
                       {other.label} <Arrow />

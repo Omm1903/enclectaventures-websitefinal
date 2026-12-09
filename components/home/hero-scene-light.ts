@@ -47,8 +47,7 @@ function readPalette() {
     blue700: v("--brand-blue-700", "#001fbd"),
     blue500: v("--brand-blue-500", "#0131ff"),
     white: v("--brand-white", "#ffffff"),
-    // same token the header's logo uses for "Ventures" — keeps the wordmark
-    // and the title's first line exactly in sync (see globals.css)
+    // the title's first-line colour (see globals.css)
     titleAccent: v("--hero-title-accent", "#386cfc"),
   };
 }
@@ -64,8 +63,8 @@ function hexToRgba(hex: string, alpha: number) {
  *  The laptop types the same words on ONE line (next to a search icon), and at the
  *  hand-off each word group flies from the laptop to its own spot in the title.
  *  Change the words here. */
-const TITLE_LINE_1 = "Product Development";
-const TITLE_LINE_2 = "Company";
+const TITLE_LINE_1 = "Software built around";
+const TITLE_LINE_2 = "your business";
 
 /** what the laptop types — always the two title lines joined */
 const HERO_HEADLINE = `${TITLE_LINE_1} ${TITLE_LINE_2}`;
@@ -74,11 +73,6 @@ const HERO_HEADLINE = `${TITLE_LINE_1} ${TITLE_LINE_2}`;
    LIGHT THEME — EDIT COLOURS HERE
    ========================================================= */
 
-/** line2's colour, sampled from the approved light-theme reference image.
- *  "Company" on the screen + "Ventures" on the lid back. line1's colour
- *  ("Website Development" / "Enclecta") is P.titleAccent, above — the same
- *  token the header's logo uses, so the two always match. */
-const LINE2_COLOR = "#a0ec4c"
 /** SUN + RAYS BACKGROUND — everything you would want to tweak lives here. */
 const SKY = {
   top: "#e3f2fb", // soft sky blue at the top of the hero
@@ -97,12 +91,12 @@ const SKY = {
 };
 
 /** Title position. The floor tiles start at the horizon, which sits at about the
- *  vertical middle of the hero. The title block is placed so "Product
- *  Development" sits just above the tiles, "Company" starts right at the top
+ *  vertical middle of the hero. The title block is placed so the first line
+ *  sits just above the tiles and the second starts right at the top
  *  edge of the tiles, and the subtitle follows on the tiles at its normal
  *  spacing. */
 const TITLE_CENTERED = true;
-/** gap in px between the top of the last line ("Company") and the top edge of
+/** gap in px between the top of the last title line and the top edge of
  *  the tiles — raise it to lift the whole title block higher, lower it (or go
  *  negative) to bring it further down onto the tiles */
 const TITLE_LAST_LINE_ABOVE_TILES_PX = 44;
@@ -119,7 +113,7 @@ function hexToVec3(hex: string) {
 
 /** Keep the navbar's "Ventures" wordmark on the exact same green as the
  * laptop lid and the second hero title line. This is intentionally scoped
- * to the header so "Website Development" remains blue. */
+ * to the header so the first title line remains blue. */
 function syncNavbarVenturesColor(color: string) {
   const header = document.querySelector("header");
   if (!header) return;
@@ -630,35 +624,10 @@ export function createHeroScene({
   camera.position.copy(camPos);
   camera.lookAt(camLook);
 
-  /* ---------- brand name on the back of the lid ---------- */
+  /* ---------- approved logo on the back of the lid ---------- */
   function buildBrandMark() {
-    const cv = document.createElement("canvas");
-    cv.width = 1024;
-    cv.height = 256;
-    const c = cv.getContext("2d") as CanvasRenderingContext2D;
-    c.font = `600 84px ${displayFamily}`;
-    c.textAlign = "left";
-    c.textBaseline = "middle";
-    const w1 = c.measureText("Enclecta ").width;
-    const w2 = c.measureText("Ventures").width;
-    const x = (1024 - (w1 + w2)) / 2;
-    const words = [
-      { text: "Enclecta ", x, color: P.titleAccent },
-      { text: "Ventures", x: x + w1, color: LINE2_COLOR },
-    ];
-    words.forEach((wd) => {
-      c.shadowColor = hexToRgba(wd.color, 0.55);
-      c.shadowBlur = 22;
-      c.fillStyle = wd.color;
-      c.fillText(wd.text, wd.x, 128);
-    });
-    c.shadowBlur = 0;
-    words.forEach((wd) => {
-      c.fillStyle = wd.color;
-      c.fillText(wd.text, wd.x, 128);
-    });
-
-    const tex = new THREE.CanvasTexture(cv);
+    const tex = new THREE.TextureLoader().load("/brand/enclecta-ventures.png");
+    tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const mat = new THREE.MeshBasicMaterial({
       map: tex,
@@ -669,7 +638,7 @@ export function createHeroScene({
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     });
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.375), mat);
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.5), mat);
     mark.rotation.y = Math.PI;
     mark.position.set(0, LID_H / 2, -LID_T + 0.02 - 0.003);
     screenHinge.add(mark);
@@ -860,10 +829,8 @@ export function createHeroScene({
         padL,
         above,
         full: txt,
-        // both title lines now share the same colour (titleAccent) — Company
-        // used to be LINE2_COLOR (green) but that's kept only for the small
-        // lid brand-mark elsewhere, not the main title anymore.
-        color: i === 1 ? LINE2_COLOR : P.titleAccent,
+        // Keep the second line in the light theme's orange accent.
+        color: i === 1 ? P.accentWarm : P.titleAccent,
         Wu,
         textW: m.measureText(txt).width,
         ox: (padL - Wu / 2) * U,
@@ -946,7 +913,7 @@ export function createHeroScene({
         padL,
         above,
         full: txt,
-        color: i === 1 ? LINE2_COLOR : P.titleAccent,
+        color: i === 1 ? P.accentWarm : P.titleAccent,
         Wu,
         ox: (padL - Wu / 2) * U,
         oy: (Hu / 2 - above) * U,
@@ -981,7 +948,7 @@ export function createHeroScene({
       const rect = el.getBoundingClientRect();
       const probe = el.querySelector(".baseline-probe") as HTMLElement;
       const baseY = probe.getBoundingClientRect().top;
-      // line 2 ("Company") is centred underneath line 1 ("IT Solutions")
+      // line 2 is centred underneath line 1
       let left = rect.left;
       if (i === 1) {
         const l1 = lineEls[0].getBoundingClientRect().left;
@@ -1003,21 +970,27 @@ export function createHeroScene({
   }
 
   /* ---------- resize ---------- */
+  let lastWidth = hero.clientWidth;
+  let lastHeight = hero.clientHeight;
   function onResize() {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
     if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    layoutSky();
+    if (w !== lastWidth || h !== lastHeight) {
+      lastWidth = w;
+      lastHeight = h;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      layoutSky();
+    }
     centerTitleInHero();
     if (titleLanded) layoutTitleInstant();
   }
-  window.addEventListener("resize", onResize);
   const resizeObserver =
     typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
-  resizeObserver?.observe(hero);
+  if (resizeObserver) resizeObserver.observe(hero);
+  else window.addEventListener("resize", onResize);
 
   /* ---------- typing animation ---------- */
   function typeText(onDone: () => void) {
@@ -1102,7 +1075,7 @@ export function createHeroScene({
     titleDepth = -textLines[0].mesh.position.z;
 
     // Swap the single laptop line for the two title lines, in exactly the same
-    // place on screen (line 2 starts where the word "Company" sits in the typed
+    // place on screen (line 2 starts where its words sit in the typed
     // line), so nothing visibly changes — then each line flies to its own spot.
     const src = textLines[0];
     const s0 = src.mesh.scale.x;
@@ -1306,8 +1279,13 @@ export function createHeroScene({
   /* ---------- render loop ---------- */
   const clock = new THREE.Clock();
   let rafId = 0;
+  let inViewport = true;
 
   function animate() {
+    if (disposed || !inViewport || document.hidden) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
@@ -1338,6 +1316,23 @@ export function createHeroScene({
     renderer.render(scene, camera);
   }
   animate();
+  function syncRenderLoop() {
+    if (disposed) return;
+    if (!inViewport || document.hidden) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!rafId) {
+      animate();
+    }
+  }
+  const viewportObserver = typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(([entry]) => {
+        inViewport = entry.isIntersecting;
+        syncRenderLoop();
+      })
+    : null;
+  viewportObserver?.observe(hero);
+  document.addEventListener("visibilitychange", syncRenderLoop);
 
   /* ---------- teardown (React strict mode / route change) ---------- */
   return {
@@ -1346,7 +1341,9 @@ export function createHeroScene({
       shiftEl?.style.removeProperty("translate"); // hand the layout back untouched
       cancelAnimationFrame(rafId);
       timelines.forEach((tl) => tl.kill());
-      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", syncRenderLoop);
+      viewportObserver?.disconnect();
+      if (!resizeObserver) window.removeEventListener("resize", onResize);
       resizeObserver?.disconnect();
       scene.traverse((o: any) => {
         if (o.geometry) o.geometry.dispose();

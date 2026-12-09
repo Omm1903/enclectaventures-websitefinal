@@ -257,20 +257,20 @@ type Service = {
 const SERVICES: Service[] = [
   {
     index: "01",
-    title: "Website Development",
-    tagline: "Engage your users",
+    title: "Industrial Software",
+    tagline: "Connect daily operations",
     description:
-      "Fast, responsive websites and e-commerce, built around your brand and business goals.",
-    href: "/services/website-development",
+      "Custom tools for production, inventory, billing, quotations and reporting, designed around how your team works.",
+    href: "/services/industrial-software",
     accent: "#3b82f6",
     icon: IconWebsite,
   },
   {
     index: "02",
     title: "AI & Automation",
-    tagline: "Intelligence at scale",
+    tagline: "Reduce repetitive work",
     description:
-      "LLM copilots to production ML pipelines: intelligence embedded in your product.",
+      "Use AI and automation to handle repetitive tasks, surface information and keep people in control of decisions.",
     href: "/services/ai-automation",
     accent: "#22c55e",
     icon: IconAI,
@@ -278,19 +278,19 @@ const SERVICES: Service[] = [
   {
     index: "03",
     title: "SaaS Development",
-    tagline: "Turnkey SaaS platforms",
+    tagline: "Build your SaaS product",
     description:
-      "Secure, scalable multi-tenant SaaS with subscriptions and analytics dashboards.",
+      "We design and develop SaaS platforms for clients, from an initial release to subscriptions, user roles and reporting.",
     href: "/services/saas-development",
     accent: "#7c5cff",
     icon: IconSaaS,
   },
   {
     index: "04",
-    title: "Product Engineering",
-    tagline: "Built to last",
+    title: "Custom Software",
+    tagline: "Fit the way you operate",
     description:
-      "Full-stack teams turning ideas into polished products, with clean architecture from day one.",
+      "Business applications and integrations that replace disconnected spreadsheets and manual handoffs.",
     href: "/services/product-engineering",
     accent: "#f97316",
     icon: IconProduct,
@@ -298,20 +298,20 @@ const SERVICES: Service[] = [
   {
     index: "05",
     title: "Data & Analytics",
-    tagline: "Signal over noise",
+    tagline: "Make information usable",
     description:
-      "Real-time pipelines, clear data models and dashboards that turn raw data into decisions.",
+      "Dashboards and reports that bring operational data together so teams can see what needs attention.",
     href: "/services/data-analytics",
     accent: "#ec4899",
     icon: IconData,
   },
   {
     index: "06",
-    title: "Social Media Management",
-    tagline: "Build your brand",
+    title: "Websites & E-commerce",
+    tagline: "Support your digital presence",
     description:
-      "Content, scheduling, community and analytics, built to deliver growth you can point to.",
-    href: "/services/social-media-management",
+      "Responsive company websites and online stores that make it easy to enquire, browse and buy.",
+    href: "/services/website-development",
     accent: "#06b6d4",
     icon: IconSocial,
   },
@@ -489,7 +489,20 @@ export default function WhatWeDo() {
   // card's orbit is paused (see .wwd-plane[data-frozen] in the CSS) and a
   // dimmed backdrop appears behind the active card to catch outside clicks
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [inView, setInView] = useState(false);
   const close = () => setActiveIndex(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   // laptop only (the CSS ignores these vars below 1024px): gently tilt the
   // whole ring towards the mouse so the section reads as one 3D object
@@ -520,6 +533,7 @@ export default function WhatWeDo() {
             ref={planeRef}
             className="wwd-plane"
             data-frozen={activeIndex !== null}
+            data-in-view={inView}
           >
             {/* dashed orbit behind the cards (laptop only) — a true circle;
                 the stage itself is square (see .wwd-plane) so this lines up
@@ -546,8 +560,8 @@ export default function WhatWeDo() {
                 <span className="wwd-accent">Build</span>
               </h2>
               <p className="wwd-hub-desc">
-                From idea to launch, we create modern digital experiences that
-                help your business grow.
+                For businesses in India and worldwide, we build software that
+                connects operations, reduces manual work and makes data useful.
               </p>
             </div>
 

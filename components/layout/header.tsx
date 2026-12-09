@@ -18,7 +18,7 @@ type HeaderProps = {
   variant?: "solid" | "overlay";
   /** overlay only: the hero fades the header in once its intro animation lands */
   revealed?: boolean;
-  /** show the "Start a project" button in the header (off by default) */
+  /** show the "Discuss Your Project" button in the header (off by default) */
   showCta?: boolean;
 };
 
@@ -128,7 +128,7 @@ export default function Header({
         width="wide"
         className="flex h-14 items-center justify-between lg:h-[4.25rem]"
       >
-        <Logo tone={overlay ? "light" : "auto"} />
+        <Logo priority />
 
         {/* desktop navigation */}
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -162,12 +162,12 @@ export default function Header({
               copy inside the mobile panel below */}
           {showCta && (
             <Button
-              href="/contact"
+              href="/contact#contact-form"
               size="sm"
               variant={overlay ? "neon" : "primary"}
               className="hidden md:inline-flex"
             >
-              Start a project
+              Discuss Your Project
             </Button>
           )}
 
@@ -335,7 +335,7 @@ export default function Header({
 
               {showCta && (
                 <Button
-                  href="/contact"
+                  href="/contact#contact-form"
                   size="md"
                   fullWidth
                   tabIndex={open ? 0 : -1}
@@ -343,7 +343,7 @@ export default function Header({
                   onClick={() => setOpen(false)}
                   className="mt-3"
                 >
-                  Start a project
+                  Discuss Your Project
                 </Button>
               )}
 
