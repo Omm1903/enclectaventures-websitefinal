@@ -1,14 +1,12 @@
 /**
  * ALL projects shown on the Portfolio page and on their own pages (/portfolio/<slug>).
- * The first 3 are the big "Featured projects" cards, the last 3 are the small "Explore other projects" cards.
+ * Documented case studies are large featured cards; shorter project entries are smaller cards.
  * Every card and every project page reads from this one file, so edit text here.
  *
- * Photos: put images in /public/portfolio/ and set the path (e.g. "/portfolio/vastaad-hero.png").
- * Without an image a coloured placeholder with the project name is shown.
- *
- * !! Anything starting with "EDIT:" is a placeholder: replace it before going live.
- * !! Vastaad's text and numbers come from your reference design. Check them, and replace the result numbers
- *    (+42%, 3x, 25K+, 40%) with real ones, or remove them.
+ * Project visuals: put images in /public/portfolio/ and set the path (e.g. "/portfolio/logos/vastaad.png").
+ * Only confirmed client projects belong in this file. Keep proposed work elsewhere.
+ * Vastaad's listed project details and the scope of Rudra, Kanushree and Adinath
+ * were confirmed by the site owner on 9 December 2026.
  */
 
 export type FeatureIcon = "grid" | "lock" | "devices" | "heart" | "cart" | "bolt" | "users" | "star";
@@ -20,8 +18,12 @@ export type Work = {
   tags: string[]; // small pills, e.g. "Web Design"
   summary: string; // 1 to 3 sentences (card + page hero)
   stack: string[]; // tools shown as chips on the big card
-  image?: string; // main photo (big card, small card, page hero)
+  image?: string; // main visual (logo or photo) on cards and the page hero
   image2?: string; // optional phone screen shown in front on the big card
+  liveUrl?: string; // public URL confirmed by the site owner; omit private links
+  enquiryService?: "custom-software" | "website-development";
+  caseStudy: boolean; // true only when the requirement and delivered work are documented
+  serviceSlugs: string[];
   theme: {
     light: boolean; // big card only: true = light card with the photo on the left
     dark: string; // deep colour: card / page background and buttons
@@ -36,45 +38,44 @@ export type Work = {
     design: { text: string; images: [string?, string?] }; // [laptop / wide, phone / tall]
     features: { title: string; text: string; icon: FeatureIcon }[]; // 4
     tech: { name: string; role: string }[]; // 4 (top strip and "Technologies used")
-    gallery: [string?, string?, string?]; // [big, small, small]
+    gallery: { src: string; alt: string }[]; // approved screenshots only
     results: { text: string; stats: { value: string; label: string }[] }; // 4 stats
   };
 };
 
-const e = (what: string) => `EDIT: ${what}`;
-
-/** placeholder page content for projects that are not written yet */
-const todoDetail = (): Work["detail"] => ({
-  overview: e("2 to 3 sentences: what the project is, who it is for and what we built."),
-  challenge: [e("first challenge"), e("second challenge"), e("third challenge")],
-  solution: [e("first part of the solution"), e("second part of the solution"), e("third part of the solution")],
-  design: { text: e("how the design approach worked and why."), images: [undefined, undefined] },
-  features: [
-    { title: e("feature 1"), text: e("short line"), icon: "grid" },
-    { title: e("feature 2"), text: e("short line"), icon: "lock" },
-    { title: e("feature 3"), text: e("short line"), icon: "devices" },
-    { title: e("feature 4"), text: e("short line"), icon: "heart" },
-  ],
-  tech: [
-    { name: e("tool 1"), role: e("role") },
-    { name: e("tool 2"), role: e("role") },
-    { name: e("tool 3"), role: e("role") },
-    { name: e("tool 4"), role: e("role") },
-  ],
-  gallery: [undefined, undefined, undefined],
-  results: {
-    text: e("what the project achieved."),
-    stats: [
-      { value: "--", label: e("metric 1") },
-      { value: "--", label: e("metric 2") },
-      { value: "--", label: e("metric 3") },
-      { value: "--", label: e("metric 4") },
-    ],
-  },
-});
-
 export const WORKS: Work[] = [
-  /* ---------------- the big three ---------------- */
+  /* ---------------- documented case studies ---------------- */
+  {
+    slug: "rudra-arts",
+    name: "Rudra Arts & Handicrafts",
+    subtitle: "E-commerce website and business management system",
+    tags: ["E-commerce", "Business Software"],
+    summary: "An e-commerce website and a business management system for Rudra Arts & Handicrafts LLP.",
+    stack: [],
+    image: "/portfolio/logos/rudra-arts.png",
+    liveUrl: "https://www.rudraartsandhandicrafts.in/",
+    enquiryService: "custom-software",
+    caseStudy: true,
+    serviceSlugs: ["product-engineering", "website-development"],
+    theme: { light: true, dark: "#2b1f5c", b1: "#8b6bff", b2: "#c9b8ff" },
+    detail: {
+      overview: "Rudra Arts & Handicrafts LLP presents and sells handcrafted products inspired by Indian history and heritage. The project covered both its public e-commerce website and a separate system for managing the business.",
+      challenge: ["Present the handcrafted product range online", "Support online commerce", "Provide a system for managing the business"],
+      solution: ["E-commerce website with product pages", "Brand and product information on the public site", "A separate business management system"],
+      design: { text: "The live site uses product imagery and heritage-led copy to give context to the craft and the items on display.", images: [undefined, undefined] },
+      features: [
+        { title: "E-commerce website", text: "The public site presents products for online customers.", icon: "cart" },
+        { title: "Product pages", text: "Visitors can explore individual handcrafted items.", icon: "grid" },
+        { title: "Business management", text: "A separate system supports the business's internal operations.", icon: "devices" },
+        { title: "Brand story", text: "The public site introduces the craft and the business.", icon: "heart" },
+      ],
+      tech: [],
+      gallery: [
+        { src: "/portfolio/screenshots/rudra-website.png", alt: "Rudra Arts and Handicrafts website homepage with its collection hero" },
+      ],
+      results: { text: "", stats: [] },
+    },
+  },
   {
     slug: "vastaad",
     name: "Vastaad",
@@ -83,11 +84,15 @@ export const WORKS: Work[] = [
     summary:
       "An e-commerce platform for traditional Indian akhada fitness equipment like mudgar, gada, nal and push-up patti. Built with Next.js, Tailwind and Framer Motion.",
     stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-    image: undefined,
+    image: "/portfolio/logos/vastaad.png",
+    liveUrl: "https://vastaad.com/",
+    enquiryService: "website-development",
+    caseStudy: true,
+    serviceSlugs: ["website-development"],
     theme: { light: false, dark: "#24150e", b1: "#c27a3c", b2: "#7a4a2a" },
     detail: {
       overview:
-        "Vastaad is a modern e-commerce platform dedicated to traditional Indian fitness equipment, designed to bring the legacy of akhada culture to modern fitness enthusiasts. The platform combines cultural heritage with a clean, minimal and modern shopping experience.",
+        "Vastaad offers traditional Indian strength-training equipment, including mudgar, gada and push-up patti. Its online store gives shoppers product information alongside the brand's akhada heritage.",
       challenge: [
         "Modernize a traditional concept for a digital audience",
         "Showcase unique products with rich cultural context",
@@ -114,90 +119,79 @@ export const WORKS: Work[] = [
         { name: "Tailwind CSS", role: "Styling" },
         { name: "Framer Motion", role: "Animations" },
       ],
-      gallery: [undefined, undefined, undefined],
-      results: {
-        text: "The platform successfully brought a traditional fitness concept into the digital space, helping more people discover and buy Indian fitness equipment.",
-        stats: [
-          { value: "+42%", label: "Engagement" },
-          { value: "3x", label: "Faster Experience" },
-          { value: "25K+", label: "Users" },
-          { value: "40%", label: "Conversion Increase" },
-        ],
-      },
+      gallery: [
+        { src: "/portfolio/screenshots/vastaad-storefront.png", alt: "Vastaad online storefront showing traditional fitness equipment product cards" },
+      ],
+      results: { text: "", stats: [] },
     },
   },
   {
-    slug: "rudra-arts",
-    name: "Rudra Arts",
-    subtitle: e("one line about Rudra Arts"),
-    tags: [],
-    summary: e("one to three sentences about this project, what we built and for whom."),
+    slug: "kanushree-wooden-arts",
+    name: "Kanushree Wooden Arts",
+    subtitle: "Semi e-commerce website",
+    tags: ["Website", "Semi e-commerce"],
+    summary: "A semi e-commerce website for Kanushree Wooden Arts.",
     stack: [],
-    image: undefined,
-    theme: { light: true, dark: "#2b1f5c", b1: "#8b6bff", b2: "#c9b8ff" },
-    detail: todoDetail(),
-  },
-  {
-    slug: "serynsinth",
-    name: "Serynsinth",
-    subtitle: e("one line about Serynsinth"),
-    tags: [],
-    summary: e("one to three sentences about this project, what we built and for whom."),
-    stack: [],
-    image: undefined,
+    image: "/portfolio/logos/kanushree-wooden-arts.png",
+    liveUrl: "https://www.kanushreewoodenarts.com/",
+    enquiryService: "website-development",
+    caseStudy: false,
+    serviceSlugs: ["website-development"],
     theme: { light: false, dark: "#150f33", b1: "#7a5cff", b2: "#c36bff" },
-    detail: todoDetail(),
+    detail: {
+      overview: "Enclecta built a semi e-commerce website for Kanushree Wooden Arts.",
+      challenge: [],
+      solution: [],
+      design: { text: "", images: [undefined, undefined] },
+      features: [],
+      tech: [],
+      gallery: [],
+      results: { text: "", stats: [] },
+    },
   },
-
-  /* ---------------- the three small cards (rename these, and change the slugs to match) ---------------- */
   {
-    slug: "project-4",
-    name: "Project 4",
-    subtitle: e("one line about this project"),
-    tags: [],
-    summary: e("one to three sentences about this project."),
+    slug: "adinath-healing-pune",
+    name: "Adinath Healing Pune",
+    subtitle: "Landing page, payment gateway and dashboard",
+    tags: ["Landing Page", "Payments", "Dashboard"],
+    summary: "A landing page with payment gateway integration and a dashboard for Adinath Healing Pune.",
     stack: [],
-    image: undefined,
+    image: "/portfolio/logos/adinath-healing-pune.png",
+    liveUrl: "https://www.adinathhealingpune.com/",
+    enquiryService: "website-development",
+    caseStudy: false,
+    serviceSlugs: ["website-development"],
     theme: { light: false, dark: "#10243a", b1: "#3fa2ff", b2: "#6bd0ff" },
-    detail: todoDetail(),
-  },
-  {
-    slug: "project-5",
-    name: "Project 5",
-    subtitle: e("one line about this project"),
-    tags: [],
-    summary: e("one to three sentences about this project."),
-    stack: [],
-    image: undefined,
-    theme: { light: false, dark: "#10302a", b1: "#2fc79a", b2: "#6be3c0" },
-    detail: todoDetail(),
-  },
-  {
-    slug: "project-6",
-    name: "Project 6",
-    subtitle: e("one line about this project"),
-    tags: [],
-    summary: e("one to three sentences about this project."),
-    stack: [],
-    image: undefined,
-    theme: { light: false, dark: "#34122a", b1: "#e25aa8", b2: "#ff9ad0" },
-    detail: todoDetail(),
+    detail: {
+      overview: "Enclecta built a landing page, integrated a payment gateway and developed a dashboard for Adinath Healing Pune. The public link opens the website; the dashboard is not publicly linked.",
+      challenge: [],
+      solution: [],
+      design: { text: "", images: [undefined, undefined] },
+      features: [
+        { title: "Landing page", text: "A public page for Adinath Healing Pune.", icon: "devices" },
+        { title: "Payment gateway", text: "Payment functionality integrated into the project.", icon: "lock" },
+        { title: "Dashboard", text: "A separate dashboard built as part of the project.", icon: "grid" },
+      ],
+      tech: [],
+      gallery: [],
+      results: { text: "", stats: [] },
+    },
   },
 ];
 
-export const FEATURED = WORKS.slice(0, 3);
-export const OTHERS = WORKS.slice(3);
+export const PUBLISHED_WORKS = WORKS;
+export const FEATURED = PUBLISHED_WORKS.filter((work) => work.caseStudy);
+export const OTHERS = PUBLISHED_WORKS.filter((work) => !work.caseStudy);
 
-export const getWork = (slug: string) => WORKS.find((w) => w.slug === slug);
+export const getWork = (slug: string) => PUBLISHED_WORKS.find((w) => w.slug === slug);
 /** the project after this one (wraps around to the first) */
 export const nextWork = (slug: string) => {
-  const i = WORKS.findIndex((w) => w.slug === slug);
-  return WORKS[(i + 1) % WORKS.length];
+  const i = PUBLISHED_WORKS.findIndex((w) => w.slug === slug);
+  return PUBLISHED_WORKS[(i + 1) % PUBLISHED_WORKS.length];
 };
 
 /** "Technologies we work with" (the two moving rows). Edit freely. */
 export const TECH = [
-  "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Node.js", "PostgreSQL",
-  "REST API", "Headless CMS", "Image CDN", "Vercel", "AWS", "Stripe", "Webhooks", "Chart.js",
-  "React Native", "Expo", "Push notifications", "App Store", "Play Store", "CI/CD", "Monitoring",
+  "Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS",
+  "Framer Motion", "GSAP", "Node.js", "HTML", "CSS",
 ];

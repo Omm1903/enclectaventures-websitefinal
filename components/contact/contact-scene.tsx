@@ -33,7 +33,7 @@ export default function ContactScene() {
           ))}
         </div>
         <span className="ct-float ct-float-1">Free intro call</span>
-        <span className="ct-float ct-float-2">Reply in 1 day</span>
+        <span className="ct-float ct-float-2">Project brief</span>
         <span className="ct-float ct-float-3">Fixed price</span>
       </div>
     </div>

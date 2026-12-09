@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Container from "./container";
+import Logo from "./logo";
 import Button from "@/components/ui/button";
 import { Subtitle } from "@/components/ui/typography";
 import { siteConfig, socialLinks, footerNav, legalNav } from "@/lib/site";
@@ -35,9 +36,7 @@ const columns = [
   footerNav[1],
 ];
 
-/* the phone in lib/site.ts is a placeholder until NEXT_PUBLIC_CONTACT_PHONE is set; never show 0000 numbers */
-const phoneDigits = siteConfig.phone.replace(/\D/g, "");
-const hasRealPhone = !/^(91)?0+$/.test(phoneDigits);
+const hasRealPhone = Boolean(siteConfig.phone);
 
 /* =========================================================
    SMALL PIECES
@@ -464,8 +463,8 @@ export default function Footer() {
           </Subtitle>
 
           <div className="enc-cta-buttons">
-            <Button href={onContact ? "#contact-form" : "/contact"} size="lg" variant="neon">
-              Start a project
+            <Button href={onContact ? "#contact-form" : "/contact#contact-form"} size="lg" variant="neon">
+              Discuss Your Project
             </Button>
             <Button href="/portfolio" size="lg" variant="hero-outline">
               See our work
@@ -480,9 +479,7 @@ export default function Footer() {
           <div className="enc-footer-content">
             {/* BRAND */}
             <div className="enc-footer-brand">
-              <Link href="/" className="enc-footer-logo" aria-label="Enclecta Ventures — home">
-                <span className="heading-font">Enclecta Ventures</span>
-              </Link>
+              <Logo className="enc-footer-logo" />
 
               <p className="enc-footer-tagline">
                 Turning your ideas into powerful digital experiences.
@@ -528,20 +525,20 @@ export default function Footer() {
               <h3 className="heading-font">Stay Connected</h3>
               <p>Have a project or question? Reach out to our team.</p>
 
-              <div className="enc-footer-newsletter">
+              {siteConfig.email && <div className="enc-footer-newsletter">
                 <span className="enc-footer-mail">
                   <MailIcon />
                 </span>
                 <a href={`mailto:${siteConfig.email}`} className="enc-footer-email-cta">Email us</a>
-              </div>
+              </div>}
 
               <div className="enc-footer-reach">
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                {siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
                 {hasRealPhone && (
                   <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}>{siteConfig.phone}</a>
                 )}
-                <span>{siteConfig.address}</span>
-                <Link href="/contact">Send us a message</Link>
+                {siteConfig.address && <span>{siteConfig.address}</span>}
+                <Link href="/contact#contact-form">Discuss Your Project</Link>
               </div>
             </div>
           </div>

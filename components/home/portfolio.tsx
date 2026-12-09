@@ -69,7 +69,9 @@ export default function Portfolio() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const step = useCallback((d: number) => setPos((p) => ({ active: (p.active + d + N) % N, prev: p.active })), []);
+  const step = useCallback((d: number) => {
+    if (N > 1) setPos((p) => ({ active: (p.active + d + N) % N, prev: p.active }));
+  }, []);
 
   /* ---------- auto-advance ----------
      Moves to the next card every AUTOPLAY_MS. Pauses while the stage has keyboard
@@ -86,7 +88,7 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (paused || !inView || reduceMotion) return;
+    if (N < 2 || paused || !inView || reduceMotion) return;
     const id = window.setTimeout(() => {
       if (!document.hidden) step(1);
     }, AUTOPLAY_MS);
@@ -120,9 +122,9 @@ export default function Portfolio() {
         {/* ---------- heading ---------- */}
         <Reveal className="mx-auto mb-4 max-w-[44rem] text-center md:mb-6">
           <p className="subtitle-font mb-3 text-[length:var(--text-label)] tracking-[0.32em] text-foreground-muted">OUR WORK</p>
-          <Heading level={1}>Ideas we&rsquo;ve brought to life</Heading>
+          <Heading level={2}>Selected work</Heading>
           <span className="mx-auto mt-5 block h-[2px] w-14 rounded-full" style={{ background: "var(--portfolio-accent)" }} />
-          <Subtitle className="mx-auto mt-5 max-w-[32rem]">Websites we designed and built, from first sketch to launch.</Subtitle>
+          <Subtitle className="mx-auto mt-5 max-w-[32rem]">Projects from our work. Tell us about the software you need to build.</Subtitle>
         </Reveal>
 
         {/* ---------- 3D stage ---------- */}
@@ -130,8 +132,8 @@ export default function Portfolio() {
           ref={stageRef}
           tabIndex={0}
           role="group"
-          aria-roledescription="carousel"
-          aria-label="Our work. Use the left and right arrow keys to browse."
+          aria-roledescription={N > 1 ? "carousel" : undefined}
+          aria-label={N > 1 ? "Our work. Use the left and right arrow keys to browse." : "Featured project"}
           onKeyDown={(e) => {
             if (e.key === "ArrowLeft") step(-1);
             if (e.key === "ArrowRight") step(1);
@@ -256,7 +258,7 @@ export default function Portfolio() {
 
         {/* ---------- controls ---------- */}
         <div className="mt-3 flex flex-col items-center gap-5 text-center md:mt-5">
-          <div className="flex items-center gap-4">
+          {N > 1 && <div className="flex items-center gap-4">
             <button type="button" aria-label="Previous project" onClick={() => step(-1)} className={arrowBtn}>
               <Chevron dir="l" />
             </button>
@@ -270,14 +272,14 @@ export default function Portfolio() {
             <button type="button" aria-label="Next project" onClick={() => step(1)} className={arrowBtn}>
               <Chevron dir="r" />
             </button>
-          </div>
+          </div>}
 
           <p aria-live="polite" className="sr-only">
             {current.title}
           </p>
 
           <Button href="/portfolio" size="lg" variant="hero-outline">
-            View all work
+            Explore Our Work
           </Button>
         </div>
       </div>

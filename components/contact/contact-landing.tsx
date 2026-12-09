@@ -30,9 +30,7 @@ const Arrow = () => (
 );
 
 const digits = siteConfig.phone.replace(/\D/g, "");
-/* lib/site.ts ships a placeholder phone (+91 00000 00000) until NEXT_PUBLIC_CONTACT_PHONE is set;
-   the Call and WhatsApp cards stay hidden until then, so nobody dials a fake number */
-const hasRealPhone = !/^(91)?0+$/.test(digits);
+const hasRealPhone = Boolean(siteConfig.phone);
 
 const REACH: { title: string; value: string; href: string; tone: string; label: string; external?: boolean; icon: React.ReactNode }[] = [
   {
@@ -53,7 +51,7 @@ const REACH: { title: string; value: string; href: string; tone: string; label: 
   },
   {
     title: "WhatsApp",
-    value: "Message us any time and we reply during working hours.",
+    value: "Message us about your project.",
     href: `https://wa.me/${digits}`,
     tone: "pink",
     label: "Chat with us on WhatsApp",
@@ -61,30 +59,30 @@ const REACH: { title: string; value: string; href: string; tone: string; label: 
     icon: svg(<path d="M4 5h16v11H9l-5 4V5Z" />),
   },
   {
-    title: "Visit us",
+    title: "Location",
     value: siteConfig.address,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`,
     tone: "orange",
-    label: "Open our location in Maps",
+    label: "View location in Maps",
     external: true,
     icon: svg(<><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.4" /></>),
   },
 ];
 
-const FACTS = ["A reply within one working day", "A free intro call, no obligation", "A written quote with a fixed price"];
+const FACTS = ["Tell us the business problem", "Include current tools or systems", "Share the users and timeline you have in mind"];
 
 const NEXT_STEPS = [
-  { title: "We read it", text: "A person on the team reads every message, never a bot, and replies within one working day.", tone: "blue" },
-  { title: "We talk it through", text: "A short, free call to agree on goals, audience and scope. Bring questions, not a finished brief.", tone: "violet" },
-  { title: "You get a quote", text: "A written quote and timeline with a fixed price, so there are no surprise invoices later.", tone: "pink" },
+  { title: "We review the brief", text: "We look at the users, workflow and systems you describe and identify questions to discuss.", tone: "blue" },
+  { title: "We discuss the scope", text: "We clarify priorities, constraints and what a useful first release would include.", tone: "violet" },
+  { title: "We propose next steps", text: "When there is enough detail, we outline an approach and a project quote.", tone: "pink" },
 ];
 
 const FAQ = [
-  { q: "How quickly will you reply?", a: "Within one working day. If your message arrives on a weekend or holiday, expect an answer on the next working day." },
-  { q: "Is the first call really free?", a: "Yes. The intro call and the rough quote cost nothing and carry no obligation." },
-  { q: "What should I put in my message?", a: "What you want to build, who it is for, and when you need it. A budget range and links to sites you like help us quote faster." },
-  { q: "Can you work with my existing website or team?", a: "Yes. We can improve a site you already have, or work next to your in-house developers and designers." },
-  { q: "Who owns the finished work?", a: "You do. Code, designs, domains and accounts are handed over in your name." },
+  { q: "What should I include in the enquiry?", a: "Describe who will use the software, the process you want to improve and the tools or data it must connect to. A rough timeline or budget helps with scoping." },
+  { q: "Can you work with our existing systems?", a: "We can review an existing website, application or data source. Whether an integration is practical depends on the access and interfaces available." },
+  { q: "Do you work with businesses outside India?", a: "Yes. We can discuss projects with businesses in India and internationally. We agree communication, delivery and support needs during scoping." },
+  { q: "Can we start with one workflow?", a: "Yes. A focused first release can cover a single process, such as quotations or reporting, before wider work is planned." },
+  { q: "How will you quote the project?", a: "We need to understand the scope, integrations and review process first. We then propose a quote for the agreed work." },
 ];
 
 export default function ContactLanding() {
@@ -99,7 +97,7 @@ export default function ContactLanding() {
         <div className="sv-hero-top">
           <span className="sv-pill">Enclecta Ventures</span>
           <p className="body-font sv-hero-lead">
-            Tell us what you want to build. A real person replies within one working day.
+            Discuss industrial software, a custom application, SaaS development, AI automation or a website with us.
           </p>
         </div>
 
@@ -119,13 +117,11 @@ export default function ContactLanding() {
         <Container>
           <Reveal className="sv-head">
             <h2 id="ct-reach-title" className="heading-font sv-h2">Pick the way that suits you.</h2>
-            <p className="body-font sv-sub">
-              Write, call, message us on WhatsApp or drop by. Every route reaches the same small team.
-            </p>
+            <p className="body-font sv-sub">Use the project form below, or choose a configured contact channel.</p>
           </Reveal>
 
           <div className="sv-grid ct-reach">
-            {REACH.filter((r) => hasRealPhone || !(r.href.startsWith("tel:") || r.href.includes("wa.me"))).map((r, i) => (
+            {REACH.filter((r) => (r.title === "Email us" && siteConfig.email) || (r.title === "Location" && siteConfig.address) || (hasRealPhone && (r.title === "Call us" || r.title === "WhatsApp"))).map((r, i) => (
               <Reveal key={r.title} delay={(i % 4) * 90} className="h-full">
                 <article className={`sv-card sv-card-${r.tone}`}>
                   <span className={`sv-tile sv-tile-${r.tone}`}>{r.icon}</span>
@@ -143,6 +139,7 @@ export default function ContactLanding() {
               </Reveal>
             ))}
           </div>
+          {!siteConfig.email && !hasRealPhone && !siteConfig.address && <Link href="#contact-form" className="sv-btn">Discuss Your Project</Link>}
 
           {socialLinks.length > 0 && <Reveal>
             <ul className="ct-socials" aria-label="Our social profiles">
@@ -165,7 +162,7 @@ export default function ContactLanding() {
             <Reveal className="ct-copy">
               <h2 id="ct-form-title" className="heading-font sv-h2">Tell us about your project.</h2>
               <p className="body-font sv-sub">
-                A few lines is enough. We will come back with questions, ideas and a rough quote.
+                A few lines about the users, workflow and current tools are enough to start a useful discussion.
               </p>
               <ContactScene />
               <ul className="ct-facts">

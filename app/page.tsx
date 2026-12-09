@@ -1,21 +1,35 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/hero";
-import TemplateShowcase from "@/components/home/template-showcase";
 import WhatWeDo from "@/components/home/what-we-do";
 import Process from "@/components/home/process";
 import WhyEnclecta from "@/components/home/why-enclecta";
 import Portfolio from "@/components/home/portfolio";
 import Pricing from "@/components/home/pricing";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: "Enclecta Ventures LLP | Custom Software, SaaS & AI Automation" },
+  description: `${siteConfig.description} Build connected workflows for production, inventory, billing, quotations and reporting.`,
+};
 
 export default function HomePage() {
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    description: siteConfig.description,
+    ...(siteConfig.url ? { url: siteConfig.url } : {}),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       <Hero />
-      <TemplateShowcase />
       <WhatWeDo />
       <Process />
       <Portfolio />
-      <WhyEnclecta />
       <Pricing />
+      <WhyEnclecta />
     </>
   );
 }

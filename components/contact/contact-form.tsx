@@ -2,17 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  BUDGET_OPTIONS,
   EMPTY_CONTACT,
   MESSAGE_MAX,
+  SERVICE_FROM_SLUG,
   SERVICE_OPTIONS,
   validateContact,
   type ContactErrors,
   type ContactValues,
 } from "@/lib/contact";
 import { siteConfig } from "@/lib/site";
-import { SERVICES } from "@/lib/services-data";
-import { PLANS } from "@/components/home/pricing-data";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -20,6 +18,7 @@ const FIELD_ORDER: (keyof ContactValues)[] = ["name", "email", "phone", "company
 
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement | null>(null);
+  const submittingRef = useRef(false);
   const [values, setValues] = useState<ContactValues>(EMPTY_CONTACT);
   const [touched, setTouched] = useState<Partial<Record<keyof ContactValues, boolean>>>({});
   const [serverErrors, setServerErrors] = useState<ContactErrors>({});
@@ -27,16 +26,15 @@ export default function ContactForm() {
   const [errorMsg, setErrorMsg] = useState("");
   const [sentTo, setSentTo] = useState("");
 
-  /* arriving from a service page (?service=<slug>) or the pricing section (?plan=<id>) pre-fills the form */
+  /* arriving from a service page (?service=<slug>) pre-fills the form */
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const svc = SERVICES.find((s) => s.slug === q.get("service"));
-    const plan = PLANS.find((p) => p.id === q.get("plan"));
-    if (!svc && !plan) return;
+    const requestedService = q.get("service") ?? "";
+    const selectedService = SERVICE_FROM_SLUG[requestedService];
+    if (!selectedService) return;
     setValues((p) => ({
       ...p,
-      service: p.service || (svc ? svc.name : "Website Development"),
-      message: p.message || (plan ? `I am interested in the ${plan.name} plan. ` : ""),
+      service: p.service || selectedService,
     }));
   }, []);
 
@@ -55,7 +53,7 @@ export default function ContactForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "loading") return;
+    if (submittingRef.current) return;
 
     const errs = validateContact(values);
     if (Object.keys(errs).length) {
@@ -64,6 +62,7 @@ export default function ContactForm() {
       return;
     }
 
+    submittingRef.current = true;
     setStatus("loading");
     setErrorMsg("");
     try {
@@ -76,9 +75,9 @@ export default function ContactForm() {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: ContactErrors };
 
       if (res.ok && data.ok) {
-        setSentTo(values.email.trim());
+        setSentTo(values.email.trim() || values.phone.trim());
         setStatus("success");
-        setValues(EMPTY_CONTACT);
+        setValues({ ...EMPTY_CONTACT, service: values.service });
         setTouched({});
         setServerErrors({});
         return;
@@ -93,6 +92,8 @@ export default function ContactForm() {
     } catch {
       setErrorMsg("We could not reach the server. Check your connection and try again.");
       setStatus("error");
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -105,9 +106,9 @@ export default function ContactForm() {
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h3 className="heading-font ct-done-title">Message sent</h3>
+        <h3 className="heading-font ct-done-title">Enquiry accepted</h3>
         <p className="body-font sv-card-text">
-          Thanks. We will reply to <strong>{sentTo}</strong> within one working day with next steps and a rough quote.
+          Thanks. Your project details were accepted. We can use <strong>{sentTo}</strong> to discuss next steps.
         </p>
         <button type="button" className="sv-btn ct-btn" onClick={() => setStatus("idle")}>
           Send another message
@@ -121,7 +122,7 @@ export default function ContactForm() {
     name: k,
     value: values[k],
     "aria-invalid": errorFor(k) ? (true as const) : undefined,
-    "aria-describedby": errorFor(k) ? `ct-${k}-err` : undefined,
+    "aria-describedby": [k === "email" || k === "phone" ? "ct-contact-help" : "", errorFor(k) ? `ct-${k}-err` : ""].filter(Boolean).join(" ") || undefined,
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => set(k, e.target.value),
     onBlur: () => blur(k),
     disabled: status === "loading",
@@ -141,14 +142,15 @@ export default function ContactForm() {
       {status === "error" && (
         <div className="ct-alert body-font" role="alert">
           <strong>Your message was not sent.</strong> {errorMsg}{" "}
-          <a href={`mailto:${siteConfig.email}`}>Email us directly</a> if it keeps happening.
+          {siteConfig.email && <> <a href={`mailto:${siteConfig.email}`}>Email us directly</a> if it keeps happening.</>}
         </div>
       )}
 
       <div className="ct-grid2">
+        <p id="ct-contact-help" className="body-font ct-note ct-span">Provide an email address or phone number so we can reach you.</p>
         <div className="ct-field">
           <label htmlFor="ct-name" className="body-font ct-label">Your name</label>
-          <input {...field("name")} type="text" autoComplete="name" className="body-font ct-input" placeholder="Priya Sharma" />
+          <input {...field("name")} type="text" autoComplete="name" className="body-font ct-input" placeholder="Your name" />
           <Err k="name" />
         </div>
 
@@ -159,8 +161,8 @@ export default function ContactForm() {
         </div>
 
         <div className="ct-field">
-          <label htmlFor="ct-phone" className="body-font ct-label">Phone <span className="ct-opt">optional</span></label>
-          <input {...field("phone")} type="tel" inputMode="tel" autoComplete="tel" className="body-font ct-input" placeholder="+91 98765 43210" />
+          <label htmlFor="ct-phone" className="body-font ct-label">Phone</label>
+          <input {...field("phone")} type="tel" inputMode="tel" autoComplete="tel" className="body-font ct-input" placeholder="Include your country code if outside India" />
           <Err k="phone" />
         </div>
 
@@ -181,15 +183,12 @@ export default function ContactForm() {
 
         <div className="ct-field">
           <label htmlFor="ct-budget" className="body-font ct-label">Budget <span className="ct-opt">optional</span></label>
-          <select {...field("budget")} className="body-font ct-input">
-            <option value="">Not decided</option>
-            {BUDGET_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
+          <input {...field("budget")} type="text" className="body-font ct-input" placeholder="If you have a range in mind" />
           <Err k="budget" />
         </div>
 
         <div className="ct-field ct-span">
-          <label htmlFor="ct-message" className="body-font ct-label">About your project</label>
+          <label htmlFor="ct-message" className="body-font ct-label">Short project description</label>
           <textarea
             {...field("message")}
             rows={5}
@@ -210,6 +209,7 @@ export default function ContactForm() {
       </div>
 
       <div className="ct-actions">
+        {status === "loading" && <p className="body-font ct-note" role="status">Sending your enquiry. Please wait.</p>}
         <button type="submit" className="sv-btn ct-btn" disabled={status === "loading"}>
           {status === "loading" ? (
             <>
@@ -217,14 +217,14 @@ export default function ContactForm() {
             </>
           ) : (
             <>
-              Send message
+              Discuss Your Project
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" />
               </svg>
             </>
           )}
         </button>
-        <p className="body-font ct-note">We reply within one working day. Your details are only used to answer this enquiry.</p>
+        <p className="body-font ct-note">We use your details to respond to this enquiry.</p>
       </div>
     </form>
   );

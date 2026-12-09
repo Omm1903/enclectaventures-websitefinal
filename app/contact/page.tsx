@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ContactLanding from "@/components/contact/contact-landing";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Discuss Your Software Project",
   description:
-    "Tell us what you want to build. Email, call, message us on WhatsApp or send the project form. We reply within one working day.",
+    "Tell Enclecta Ventures LLP about your industrial software, custom application, SaaS, AI automation, website or e-commerce project.",
 };
 
 export default function ContactPage() {

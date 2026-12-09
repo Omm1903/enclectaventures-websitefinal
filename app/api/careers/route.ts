@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { siteConfig } from "@/lib/site";
 import { ROLE_OPTIONS } from "@/lib/careers-data";
 import { normalizeUrl, validateApply, type ApplyValues } from "@/lib/careers";
 
@@ -7,8 +6,7 @@ export const runtime = "nodejs";
 
 /*
  * Job applications: emailed to your inbox through Resend, exactly like /api/contact.
- * Uses the same env vars. Optional extra:
- *   CAREERS_TO_EMAIL=careers@enclecta.com   (defaults to CONTACT_TO_EMAIL, then siteConfig.email)
+ * Uses RESEND_API_KEY and CONTACT_FROM_EMAIL. Set CAREERS_TO_EMAIL or CONTACT_TO_EMAIL for delivery.
  */
 
 const esc = (s: string) =>
@@ -26,14 +24,10 @@ function limited(ip: string) {
 }
 
 async function sendApplication(v: ApplyValues) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    if (process.env.NODE_ENV !== "production") {
-      console.log("[careers] RESEND_API_KEY not set. Application (dev only, not emailed):", v);
-      return;
-    }
-    throw new Error("Email is not configured on the server.");
-  }
+  const key = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.CONTACT_FROM_EMAIL?.trim();
+  const to = (process.env.CAREERS_TO_EMAIL ?? process.env.CONTACT_TO_EMAIL)?.trim();
+  if (!key || !from || !to) throw new Error("Email is not configured on the server.");
 
   const rows: [string, string][] = [
     ["Name", v.name],
@@ -48,8 +42,8 @@ async function sendApplication(v: ApplyValues) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL ?? `${siteConfig.name} <onboarding@resend.dev>`,
-      to: [process.env.CAREERS_TO_EMAIL ?? process.env.CONTACT_TO_EMAIL ?? siteConfig.email],
+      from,
+      to: [to],
       reply_to: v.email,
       subject: `New application: ${v.role} · ${v.name}`,
       text: rows.map(([k, val]) => `${k}: ${val}`).join("\n") + `\n\n${v.message}`,
@@ -60,6 +54,10 @@ async function sendApplication(v: ApplyValues) {
     }),
   });
   if (!res.ok) throw new Error(`Resend responded ${res.status}`);
+  const accepted: unknown = await res.json().catch(() => null);
+  if (!accepted || typeof accepted !== "object" || !("id" in accepted) || typeof accepted.id !== "string" || !accepted.id) {
+    throw new Error("Email provider did not confirm acceptance.");
+  }
 }
 
 export async function POST(req: Request) {
@@ -78,9 +76,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: "That request could not be read." }, { status: 400 });
   }
 
-  // honeypot: real people never see this field
+  // A honeypot response must never be mistaken for confirmed delivery.
   if (typeof body.website === "string" && body.website.trim() !== "") {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: false, message: "This application could not be accepted." }, { status: 400 });
   }
 
   const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string) : "");
@@ -112,8 +110,8 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[careers] send failed:", err);
     return NextResponse.json(
-      { ok: false, message: `We could not send your application. Please email us at ${siteConfig.email}.` },
-      { status: 500 },
+      { ok: false, message: "Your application was not sent. Please try again later." },
+      { status: 502 },
     );
   }
 }

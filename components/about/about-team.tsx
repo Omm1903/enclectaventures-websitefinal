@@ -35,40 +35,8 @@ type Person = {
   photo?: string;
 };
 
-const TEAM: Person[] = [
-  {
-    name: "Team Member One",
-    role: "Founder & CEO",
-    bio: "Leads strategy and keeps every project honest, on time and on budget.",
-    skills: ["Strategy", "Planning", "Clients"],
-    tint: "#efb9d0",
-    photo: undefined,
-  },
-  {
-    name: "Team Member Two",
-    role: "Lead Developer",
-    bio: "Turns designs into fast, tidy code that is easy to hand over.",
-    skills: ["Next.js", "Performance", "APIs"],
-    tint: "#cfd9db",
-    photo: undefined,
-  },
-  {
-    name: "Team Member Three",
-    role: "UI / UX Designer",
-    bio: "Sketches, tests and polishes until the screen feels obvious.",
-    skills: ["Interface", "Prototyping", "Brand"],
-    tint: "#e4e0d6",
-    photo: undefined,
-  },
-  {
-    name: "Team Member Four",
-    role: "Project Manager",
-    bio: "Your one point of contact from the first call to launch day.",
-    skills: ["Scheduling", "Reviews", "Support"],
-    tint: "#f0c84f",
-    photo: undefined,
-  },
-];
+// The team section is not mounted until names, roles and photos are approved.
+const TEAM: Person[] = [];
 
 /* ---------- timings (ms) ---------- */
 const OPEN_MS = 1900;    // how long one card takes to open

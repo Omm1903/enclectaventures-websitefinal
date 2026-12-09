@@ -187,6 +187,8 @@
 .pd-tall { aspect-ratio: 3 / 4; }
 .pd-gal { display: grid; gap: 1.1rem; }
 .pd-gal .pd-shot { aspect-ratio: 16 / 10; }
+.pd-gal .pw-img { object-fit: contain; }
+.pd-gal.pd-gal-single .pd-shot { aspect-ratio: 2 / 1; }
 
 /* ---------- key features ---------- */
 .pd-list { display: grid; gap: 0 3rem; }
@@ -243,6 +245,9 @@
 }
 .pd-cta > :not(.pd-deco) { position: relative; z-index: 1; }
 .pd-cta-copy { display: grid; gap: 0.7rem; }
+.pd-related { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.pd-related a { color: var(--pd-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pd-related a:focus-visible { outline: 2px solid var(--pd-accent); outline-offset: 3px; }
 
 /* ---------- buttons on these pages ---------- */
 .pd-page .pd-btn { background: var(--pd-btn-bg); color: var(--pd-btn-ink); }
@@ -265,6 +270,8 @@
   .pd-gal { grid-template-columns: 1.6fr 1fr; grid-template-rows: repeat(2, 1fr); }
   .pd-gal .pd-shot { aspect-ratio: auto; min-height: 10rem; }
   .pd-gal .pd-shot:first-child { grid-row: span 2; min-height: 21rem; }
+  .pd-gal.pd-gal-single { grid-template-columns: 1fr; grid-template-rows: none; }
+  .pd-gal.pd-gal-single .pd-shot:first-child { grid-row: auto; min-height: 0; aspect-ratio: 2 / 1; }
 }
 @media (min-width: 960px) { .pd-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
 @media (max-width: 639px) {

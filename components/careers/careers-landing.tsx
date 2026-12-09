@@ -154,14 +154,14 @@ export default function CareersLanding() {
 
             <div className="cr-b" data-no-reveal>
               <article className="cr-bt cr-bt-stat cr-t-blue">
-                <strong className="heading-font">100%</strong>
-                <span className="body-font">Remote, from anywhere in India</span>
+                <strong className="heading-font">Remote</strong>
+                <span className="body-font">Working online across India</span>
               </article>
             </div>
 
             <div className="cr-b" data-no-reveal>
               <article className="cr-bt cr-bt-stat cr-t-orange">
-                <strong className="heading-font">1 team</strong>
+                <strong className="heading-font">Team</strong>
                 <span className="body-font">Connected online, every single day</span>
               </article>
             </div>
@@ -241,7 +241,7 @@ export default function CareersLanding() {
                 Four steps, all online.
               </h2>
             </div>
-            <p className="body-font sv-sub">Simple, friendly and usually finished within two weeks.</p>
+            <p className="body-font sv-sub">The steps and timing depend on the role and will be shared during the process.</p>
           </Reveal>
           <Reveal delay={90}>
             <CareersSteps items={STEPS} />
@@ -265,9 +265,9 @@ export default function CareersLanding() {
                 <CareersTrigger jobId={null} mode="apply" className="sv-btn cr-btn">
                   Send your profile <Arrow />
                 </CareersTrigger>
-                <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Careers at Enclecta")}`} className="cr-ghost body-font">
+                {siteConfig.email && <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Careers at Enclecta")}`} className="cr-ghost body-font">
                   Email us instead
-                </a>
+                </a>}
               </div>
             </div>
 

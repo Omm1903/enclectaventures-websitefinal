@@ -265,22 +265,14 @@
 .enc-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--f-navy);
+  max-width: 100%;
   text-decoration: none;
 }
 
-.enc-footer-logo span {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.enc-logo-mark {
-  width: 3.1rem;
-  height: 2.6rem;
-  color: var(--f-orange);
+.enc-footer-logo img {
+  width: clamp(10rem, 19vw, 13rem);
+  max-width: 100%;
+  height: auto;
 }
 
 .enc-footer-tagline {
@@ -600,18 +592,6 @@
 }
 
 /* Reference typography is compact, airy and slightly softer. */
-.enc-footer-logo {
-  gap: 0.65rem;
-}
-
-.enc-footer-logo span {
-  font-size: clamp(1.8rem, 2vw, 2.05rem);
-}
-
-.enc-logo-mark {
-  width: 2.9rem;
-  height: 2.45rem;
-}
 
 .enc-footer-tagline {
   max-width: 19rem;

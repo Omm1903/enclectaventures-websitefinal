@@ -165,12 +165,12 @@ export default function CareersDialog() {
         setValues(EMPTY_APPLY);
       } else {
         setStatus("error");
-        setServerMsg(data.message ?? `Something went wrong. Please email us at ${siteConfig.email}.`);
+        setServerMsg(data.message ?? "Something went wrong. Please try again later.");
         if (data.errors) setErrors(data.errors);
       }
     } catch {
       setStatus("error");
-      setServerMsg(`Network problem. Please try again, or email us at ${siteConfig.email}.`);
+      setServerMsg("Network problem. Please try again later.");
     }
   }
 
@@ -327,9 +327,9 @@ export default function CareersDialog() {
                     <button type="submit" className="sv-btn cr-btn" disabled={status === "sending"}>
                       {status === "sending" ? "Sending…" : "Submit application"}
                     </button>
-                    <a className="cr-ghost body-font" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Application: ${values.role || "Enclecta"}`)}`}>
+                    {siteConfig.email && <a className="cr-ghost body-font" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Application: ${values.role || "Enclecta"}`)}`}>
                       Or email us
-                    </a>
+                    </a>}
                   </div>
                 </form>
               </>

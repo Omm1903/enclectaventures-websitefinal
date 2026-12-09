@@ -12,7 +12,7 @@ const PILLARS: {
   numeral: string;
   title: string;
   description: string;
-  points: string[]; // placeholder copy, replace with your own
+  points: string[];
   kind: Kind;
   accentL: string;
   accentD: string;
@@ -21,13 +21,13 @@ const PILLARS: {
 }[] = [
   {
     numeral: "I",
-    title: "Precision over volume",
+    title: "Start with the workflow",
     description:
-      "We take on fewer engagements so we can do each one properly. Our teams go deep, not wide.",
+      "We begin with the people, information and handoffs involved in the work you want to improve.",
     points: [
-      "Small, senior team on every build",
-      "One lead who owns the outcome",
-      "Capacity capped so nothing is rushed",
+      "Map current steps and bottlenecks",
+      "Define the users and their decisions",
+      "Agree on a useful first release",
     ],
     kind: "precision",
     accentL: "#7c5cf0",
@@ -37,13 +37,13 @@ const PILLARS: {
   },
   {
     numeral: "II",
-    title: "Long-term partnership",
+    title: "Built for your business",
     description:
-      "We measure success in years, not projects. Our goal is to be the tech partner you never have to replace.",
+      "The software should fit your operations and give your team room to adapt as requirements change.",
     points: [
-      "Support and roadmap after launch",
-      "Same team from kickoff to year three",
-      "Planned upgrades, not surprise rebuilds",
+      "Custom screens and permissions",
+      "Connections to existing systems",
+      "Support for future improvements",
     ],
     kind: "partnership",
     accentL: "#ef4f8b",
@@ -53,13 +53,13 @@ const PILLARS: {
   },
   {
     numeral: "III",
-    title: "Radical transparency",
+    title: "Clear decisions",
     description:
-      "No hidden costs, no scope creep surprises. You see everything — timelines, trade-offs, risks.",
+      "A defined scope and regular reviews help everyone understand progress, trade-offs and next steps.",
     points: [
-      "Itemised scopes and fixed estimates",
-      "Weekly progress and risk updates",
-      "Trade-offs explained before decisions",
+      "Written project scope",
+      "Review points during the build",
+      "Changes discussed before implementation",
     ],
     kind: "transparency",
     accentL: "var(--tech-bright-blue)", // from globals.css
@@ -69,13 +69,13 @@ const PILLARS: {
   },
   {
     numeral: "IV",
-    title: "Engineering rigour",
+    title: "Reliable delivery",
     description:
-      "Code review, test coverage, CI/CD, observability — these aren't optional extras. They're how we work.",
+      "We plan for testing, handover and the day-to-day use of the software from the start.",
     points: [
-      "Peer-reviewed code on every change",
-      "Automated tests and CI/CD pipelines",
-      "Monitoring and alerts from day one",
+      "Test core workflows",
+      "Check mobile and desktop use",
+      "Document what the team needs to run it",
     ],
     kind: "rigour",
     accentL: "#e8920a",

@@ -14,6 +14,7 @@ import "./service-detail.css";
    dark theme keeps the original muted accent from services-data.ts. */
 const BRIGHT: Record<string, [string, string]> = {
   // [main colour, second colour for the soft two-tone gradients]
+  "industrial-software": ["#3fb6ff", "#a2ebf3"],
   "website-development": ["#ffab85", "#ffd3c2"], // lighter peach-orange
   "ai-automation": ["#3fb6ff", "#a2ebf3"], // sky
   "saas-development": ["#ff6fae", "#ffc9b9"], // bubblegum
@@ -59,8 +60,8 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
               </h1>
               <p className="body-font sd-text sd-hero-lead sd-in" style={k(3)}>{s.heroText}</p>
               <div className="sd-actions sd-in" style={k(4)}>
-                <Button href="#sd-how" variant="neon" size="lg" className="sd-btn">
-                  See how we work
+                <Button href={`/contact?service=${s.slug}#contact-form`} variant="neon" size="lg" className="sd-btn">
+                  Discuss Your Project
                 </Button>
               </div>
             </div>
@@ -153,7 +154,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       {/* 5 · Outcomes */}
       <section className="sd-section sd-band" aria-labelledby="sd-out-h">
         <Container>
-          <Head id="sd-out-h" title="What you can expect" />
+          <Head id="sd-out-h" title="What we can plan for" />
           <ul className="sd-outcomes">
             {s.outcomes.map(([title, text], i) => (
               <li key={title}>
@@ -195,7 +196,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
                 <p className="body-font sd-text">{s.cta[1]}</p>
               </div>
               <Button href={`/contact?service=${s.slug}#contact-form`} variant="neon" size="lg" className="sd-btn">
-                Get a free quote
+                Discuss Your Project
               </Button>
             </div>
           </Reveal>

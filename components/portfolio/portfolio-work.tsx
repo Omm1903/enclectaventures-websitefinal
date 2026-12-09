@@ -2,14 +2,14 @@ import Link from "next/link";
 import Reveal from "@/components/ui/reveal";
 import Tilt from "./tilt";
 
-/* "What we can build": the services only (no project examples). Edit the copy here.
-   Every card links to the main services page. */
+/* "What we can build": offered services, separate from delivered projects. */
 const ip = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
+const SERVICES: { name: string; slug: string; text: string; icon: React.ReactNode }[] = [
   {
-    name: "Websites",
-    text: "Fast, good-looking company and brand sites that make the next step obvious.",
+    name: "Industrial software",
+    slug: "industrial-software",
+    text: "Connect production, inventory, quotations, billing and reporting for industrial teams.",
     icon: (
       <svg {...ip}>
         <rect x="3" y="4.5" width="18" height="15" rx="3" />
@@ -20,8 +20,9 @@ const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    name: "E-commerce",
-    text: "Online stores with a clean catalogue, quick checkout and an easy admin.",
+    name: "Custom business software",
+    slug: "product-engineering",
+    text: "Build applications around your approvals, data and daily operations.",
     icon: (
       <svg {...ip}>
         <path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.3h7.7a1.5 1.5 0 0 0 1.45-1.1L20 8H6.2" />
@@ -31,8 +32,9 @@ const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    name: "Web applications",
-    text: "Dashboards and internal tools that put your data and workflows on one screen.",
+    name: "SaaS development",
+    slug: "saas-development",
+    text: "Plan and build a software service for your customers, from first release onward.",
     icon: (
       <svg {...ip}>
         <rect x="4" y="4.5" width="7" height="6" rx="1.5" />
@@ -43,8 +45,9 @@ const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    name: "Mobile apps",
-    text: "iOS and Android apps from one codebase that feel simple to use.",
+    name: "AI & automation",
+    slug: "ai-automation",
+    text: "Explore ways to reduce repetitive document, enquiry and reporting work.",
     icon: (
       <svg {...ip}>
         <rect x="7" y="3" width="10" height="18" rx="2.5" />
@@ -53,8 +56,9 @@ const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    name: "UI/UX design",
-    text: "Layouts and visual direction you approve before any code is written.",
+    name: "Data & analytics",
+    slug: "data-analytics",
+    text: "Bring operational information together for dashboards and useful reports.",
     icon: (
       <svg {...ip}>
         <path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6" />
@@ -62,8 +66,9 @@ const SERVICES: { name: string; text: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    name: "Product development",
-    text: "From first idea to a launched product, built and improved in short cycles.",
+    name: "Websites & e-commerce",
+    slug: "website-development",
+    text: "Help customers find information, enquire, browse products and buy online.",
     icon: (
       <svg {...ip}>
         <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" />
@@ -78,7 +83,7 @@ export default function PortfolioWork() {
       {SERVICES.map((s, i) => (
         <Reveal key={s.name} delay={(i % 3) * 90} className="pw-svc-cell">
           <Tilt className="pw-svc-tilt" max={9}>
-            <Link href="/services" className="pw-svc">
+            <Link href={`/services/${s.slug}`} className="pw-svc">
               <span className={`pw-svc-ic pw-svc-ic-${i % 6}`}>{s.icon}</span>
               <h3 className="heading-font pw-svc-name">{s.name}</h3>
               <p className="body-font pw-svc-text">{s.text}</p>

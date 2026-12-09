@@ -1,7 +1,4 @@
-/* All copy for the six service pages lives here. Edit text freely; the design is shared.
-   - `slug` MUST match the href on each homepage card (components/home/services.tsx → /services/<slug>)
-     and is also the ?service= value used by /contact.
-   - `glance` values are placeholders — replace with your real timelines. */
+/* Service page copy. Slugs are established URLs and contact form values. */
 
 type Pair = [title: string, text: string];
 type Item = [icon: string, title: string, text: string];
@@ -20,11 +17,49 @@ export type Service = {
   steps: Pair[]; // 4
   tools: [group: string, items: string[]][];
   outcomes: Pair[]; // 3
-  faqs: Pair[]; // 4
+  faqs: Pair[]; // buyer questions
   cta: Pair;
 };
 
 export const SERVICES: Service[] = [
+  {
+    slug: "industrial-software",
+    name: "Industrial Software",
+    icon: "gear",
+    accent: "#5f9bea",
+    tagline: "Connect operations",
+    heroTitle: ["Software for", "industrial workflows."],
+    heroText: "For manufacturers and industrial teams that need production, inventory, quotations, billing and reporting to work together instead of living in separate sheets.",
+    glance: [
+      ["For", "Manufacturers and industrial teams"],
+      ["Common workflows", "Production, stock and billing"],
+      ["Approach", "Scope around your existing process"],
+    ],
+    intro: ["Make daily work easier to track.", "We map how orders, materials and information move through your business, then design software around the steps that need a clearer handoff or a shared view."],
+    deliver: [
+      ["gear", "Production tracking", "Record jobs, stages and status in one place."],
+      ["layers", "Inventory workflows", "Track materials, stock movements and reorder information."],
+      ["doc", "Quotations and billing", "Connect estimates, approvals and invoices to the underlying work."],
+      ["chart", "Operational reporting", "See the information managers need without compiling spreadsheets by hand."],
+      ["refresh", "System integrations", "Link suitable existing tools and reduce duplicate entry."],
+      ["users", "Role-based access", "Give each team a view suited to its responsibilities."],
+    ],
+    steps: [
+      ["Map the workflow", "Review the current process, users, data and bottlenecks."],
+      ["Prioritise", "Agree on the first useful release and required integrations."],
+      ["Build and review", "Test the workflow with the people who will use it."],
+      ["Roll out", "Plan data migration, training and support around the agreed scope."],
+    ],
+    tools: [["Application", ["Web apps", "Role-based access", "APIs"]], ["Data", ["Databases", "Reporting", "Exports"]], ["Integration", ["Existing systems", "Import workflows", "Automation"]]],
+    outcomes: [["Shared status", "A place to review production and order progress."], ["Less duplicate entry", "Connected steps can reduce repeated data entry."], ["Useful reporting", "Reports based on the information your team records."]],
+    faqs: [
+      ["Can this work with our current ERP or spreadsheets?", "We first review your systems and data. The integration or migration plan depends on what those tools allow and which records you need to keep."],
+      ["Do we need to replace everything at once?", "No. We can scope an initial workflow, such as quotations or inventory, and plan later phases around what the team learns."],
+      ["Can shop-floor and office teams use different views?", "Yes. We can define roles and screens around each team's tasks, then test them with actual users."],
+      ["How is a project priced?", "We review the workflows and integrations first, then provide a scope and quote for the work agreed."],
+    ],
+    cta: ["Discuss your industrial workflow", "Tell us which process is slowing your team down and what systems you use today."],
+  },
   {
     slug: "website-development",
     name: "Website Development",
@@ -33,21 +68,21 @@ export const SERVICES: Service[] = [
     tagline: "Engage your users",
     heroTitle: ["Websites that", "work for your business."],
     heroText:
-      "Responsive, high-performance websites built around your brand, from sleek landing pages to full e-commerce platforms, with clean, maintainable code behind pixel-perfect design.",
+      "For businesses that need a clear online presence or a store: responsive websites and e-commerce experiences that help visitors understand, enquire and buy.",
     glance: [
-      ["Typical timeline", "3 to 8 weeks"],
+      ["For", "Businesses and online sellers"],
       ["Built with", "Next.js, React, TypeScript"],
       ["Ownership", "Code and accounts in your name"],
     ],
     intro: [
       "A site your team can run and your customers enjoy.",
-      "We build for a real goal, whether that is enquiries, sales or credibility, then make sure the site loads fast, ranks well and is easy to update.",
+      "We plan the site around what visitors need to know and the action they should take. Content structure, performance and editing needs are part of the scope.",
     ],
     deliver: [
       ["monitor", "Company sites and landing pages", "Focused pages that explain what you do and make the next step obvious."],
       ["layers", "E-commerce", "Catalogues, carts and checkout that stay quick on every device."],
       ["pen", "Design to code", "Your designs, or ours, built precisely on a reusable component library."],
-      ["search", "SEO foundations", "Clean markup, metadata and Core Web Vitals handled from day one."],
+      ["search", "SEO foundations", "Plan clear page structure, metadata and performance checks as part of the build."],
       ["doc", "Easy content updates", "A CMS your team can use without calling a developer."],
       ["shield", "Secure launch and handover", "Deployed, monitored and handed over with full documentation."],
     ],
@@ -63,35 +98,35 @@ export const SERVICES: Service[] = [
       ["Hosting", ["Vercel", "AWS", "CI/CD"]],
     ],
     outcomes: [
-      ["Pages that load quickly", "Performance is a requirement from the first sprint, not a cleanup task at the end."],
+      ["Performance planning", "Review page weight and loading behaviour during development."],
       ["Content you control", "Update copy, images and pages yourself, safely."],
       ["No lock-in", "Standard tools your next developer will recognise."],
     ],
     faqs: [
-      ["How long does a website take?", "Most company sites take three to eight weeks. E-commerce and custom features take longer, and we give a timeline in writing before we start."],
-      ["Can you redesign my existing site?", "Yes. We review what works today, keep the content and rankings that matter, and rebuild the rest."],
+      ["How long does a website take?", "It depends on the content, integrations and review process. We set milestones after agreeing the scope."],
+      ["Can you redesign my existing site?", "Yes. We review existing content, URLs and search traffic before planning changes to the site."],
       ["Will I be able to edit the content?", "Yes. We set up a CMS suited to your team and show you how to use it."],
       ["Do you look after the site after launch?", "If you want us to. We offer ongoing updates and improvements, or hand everything over cleanly."],
     ],
-    cta: ["Ready to build a faster website?", "Tell us about your project and we will reply within one working day with next steps and a rough quote."],
+    cta: ["Discuss your website or store", "Tell us what visitors need to do and which parts of the current experience are getting in the way."],
   },
   {
     slug: "ai-automation",
     name: "AI & Automation",
     icon: "sparkle",
     accent: "#5f9bea",
-    tagline: "Intelligence at scale",
-    heroTitle: ["Intelligence built", "into your product."],
+    tagline: "Practical workflow automation",
+    heroTitle: ["AI and automation", "for everyday work."],
     heroText:
-      "From LLM-powered copilots to production ML pipelines, we embed intelligence into your product so it learns, adapts and delivers results you can measure.",
+      "For teams repeating document, enquiry or reporting tasks: we assess where automation or AI can help, what data it needs and where a person should stay in control.",
     glance: [
-      ["Typical timeline", "4 to 10 weeks to first release"],
-      ["Built with", "Python, LLMs, vector databases"],
-      ["Approach", "Measured against your own KPIs"],
+      ["For", "Teams with repetitive workflows"],
+      ["Use cases", "Documents, enquiries and reporting"],
+      ["Approach", "Test on your real examples"],
     ],
     intro: [
       "Practical AI, shipped to production.",
-      "We start with a business problem, not a model. Every project has a clear metric, an evaluation plan and a route to production.",
+      "We start with the task and its failure points. A small test with your own examples helps decide whether a rule-based workflow, an AI assistant or a combination makes sense.",
     ],
     deliver: [
       ["sparkle", "LLM copilots and assistants", "Assistants grounded in your own documents, data and workflows."],
@@ -113,39 +148,39 @@ export const SERVICES: Service[] = [
       ["Delivery", ["APIs", "CI/CD", "Observability"]],
     ],
     outcomes: [
-      ["Less manual work", "Routine tasks move off your team's desk and stay accurate."],
-      ["Answers you can trust", "Responses are grounded in your content and traceable to a source."],
-      ["Costs and quality you can see", "Dashboards show accuracy, usage and spend."],
+      ["Less repetitive work", "Identify steps suitable for automation and keep review where needed."],
+      ["Checkable answers", "Where appropriate, show the source behind an answer so staff can verify it."],
+      ["Visible operating costs", "Plan how usage, errors and model spend will be monitored."],
     ],
     faqs: [
-      ["Do we need a lot of data to start?", "Not always. Many useful assistants work from the documents you already have. We assess your data in the first week."],
+      ["Do we need a lot of data to start?", "Not necessarily. We review the documents, examples and systems you already have before recommending an approach."],
       ["Which models do you use?", "We choose per use case, weighing quality, cost, speed and privacy, and design so models can be swapped later."],
       ["How do you handle sensitive data?", "We agree data handling rules up front and can use private deployments or providers that do not train on your data."],
-      ["How do you measure success?", "We agree a metric before building, such as hours saved or resolution rate, and report against it."],
+      ["Will AI replace a person approving important work?", "That depends on the task. We identify decisions that need a human check and design the workflow around them."],
     ],
-    cta: ["Ready to put AI to work?", "Describe the problem you want to solve and we will suggest a realistic first project within one working day."],
+    cta: ["Discuss an automation use case", "Describe a repetitive task, the data it uses and where mistakes cause problems."],
   },
   {
     slug: "saas-development",
     name: "SaaS Development",
     icon: "layers",
     accent: "#d46a96",
-    tagline: "Turnkey SaaS platforms",
-    heroTitle: ["A SaaS platform", "ready to grow."],
+    tagline: "SaaS development for clients",
+    heroTitle: ["Build your", "SaaS platform."],
     heroText:
-      "Secure, scalable SaaS applications built from the ground up, with multi-tenant architecture, subscription management and analytics dashboards, so you can focus on the business.",
+      "For founders and businesses building a software service for their own customers. We can plan and develop accounts, permissions, billing and reporting around your product idea.",
     glance: [
-      ["Typical timeline", "8 to 14 weeks to MVP"],
-      ["Built with", "Next.js, Node.js, Postgres"],
-      ["Includes", "Billing, roles and analytics"],
+      ["For", "Founders and product teams"],
+      ["First step", "Define a useful first release"],
+      ["Ownership", "Built for your business"],
     ],
     intro: [
       "The hard parts of SaaS, done properly.",
-      "Tenancy, billing and permissions are difficult to retrofit. We build them in from the start so you can add features without rework.",
+      "We help define what the first release needs and which platform features can wait. The tenancy, access and payment model depends on your users and business model.",
     ],
     deliver: [
-      ["layers", "Multi-tenant architecture", "Customer data kept separate, with a structure that scales from ten accounts to ten thousand."],
-      ["refresh", "Subscriptions and billing", "Plans, trials, upgrades and invoices through Stripe."],
+      ["layers", "Multi-tenant architecture", "Plan how customer accounts and data should be separated as the service grows."],
+      ["refresh", "Subscriptions and billing", "Scope plans, trials, upgrades and invoices where the business model needs them."],
       ["shield", "Authentication and roles", "Secure sign-in, teams and fine-grained permissions."],
       ["chart", "Analytics dashboards", "Usage and revenue metrics for you, and reporting for your customers."],
       ["users", "Admin and customer portals", "Tools to manage accounts, support users and review activity."],
@@ -154,7 +189,7 @@ export const SERVICES: Service[] = [
     steps: [
       ["Scope the MVP", "Decide what the first release must do and what can wait."],
       ["Architect", "Choose the data model, tenancy approach and billing flow."],
-      ["Build and iterate", "Two-week sprints, each ending with a demo."],
+      ["Build and iterate", "Review working features against the agreed scope and user feedback."],
       ["Launch and scale", "Go live with monitoring, then plan the roadmap from real usage."],
     ],
     tools: [
@@ -163,43 +198,44 @@ export const SERVICES: Service[] = [
       ["Cloud", ["AWS", "Vercel", "CI/CD"]],
     ],
     outcomes: [
-      ["A faster path to revenue", "Billing and onboarding work on day one of launch."],
-      ["Room to grow", "Architecture that handles more customers without a rewrite."],
-      ["Security by default", "Access control, audit trails and backups included."],
+      ["A focused first release", "Prioritise the problem customers need solved before adding optional features."],
+      ["A clear account model", "Define how customers, teams and permissions relate to the data."],
+      ["A plan for later stages", "Record what the first release leaves for future work."],
     ],
     faqs: [
-      ["What does an MVP include?", "Sign-up, core features, billing and an admin view. We agree the exact list together and keep it small."],
+      ["What does an MVP include?", "Only the features needed to test the product with intended users. Sign-up, billing and admin tools are scoped when the business model needs them."],
+      ["Do you sell your own SaaS product?", "No. SaaS development is a service for clients building their own platforms."],
       ["Do you build on an existing codebase?", "Yes. We review the code first and tell you honestly whether to extend it or rebuild."],
       ["Who owns the code?", "You do. Code, infrastructure and accounts are set up in your name."],
       ["Can you support us after launch?", "Yes. We offer monthly support and ongoing development."],
     ],
-    cta: ["Ready to launch your platform?", "Share your idea and we will reply within one working day with a proposed MVP scope."],
+    cta: ["Discuss your SaaS idea", "Tell us who the platform serves, the core problem it solves and what you need in the first release."],
   },
   {
     slug: "product-engineering",
-    name: "Product Engineering",
+    name: "Custom Business Software",
     icon: "gear",
     accent: "#8a5fe3",
-    tagline: "Built to last",
-    heroTitle: ["Products built", "to last."],
+    tagline: "Built around your workflow",
+    heroTitle: ["Custom software", "for your business."],
     heroText:
-      "Full-stack teams that turn ideas into polished, performant products, with agile sprints, clean architecture and attention to code quality from day one.",
+      "For businesses whose work has outgrown generic tools. We build applications that connect teams, data and approvals around the way you operate.",
     glance: [
-      ["Working style", "Two-week sprints with demos"],
-      ["Built with", "Next.js, Node.js, TypeScript"],
-      ["Team", "Senior engineers and a design lead"],
+      ["For", "Growing businesses and operations teams"],
+      ["Use cases", "Approvals, billing and reporting"],
+      ["Approach", "Scope around your workflow"],
     ],
     intro: [
       "Engineering that stays maintainable as you grow.",
-      "We write code your team can read, test and extend, and we are open about trade-offs so you always know where the product stands.",
+      "We review the current process and the information each team needs. That gives us a practical scope for replacing manual handoffs or joining systems that do not talk to each other.",
     ],
     deliver: [
-      ["bulb", "Product discovery", "Turn a rough idea into a clear scope, user flows and a plan."],
+      ["bulb", "Workflow discovery", "Turn the current process into user flows, requirements and a plan."],
       ["code", "Full-stack development", "Front end, back end and data layer built by one coordinated team."],
       ["layers", "Architecture", "Simple, well-documented structures that suit your stage."],
       ["shield", "Testing and CI/CD", "Automated tests and deployments so releases are routine."],
       ["bolt", "Performance and reliability", "Profiling, monitoring and alerts from the first release."],
-      ["users", "Team extension", "Embed with your developers to add capacity on an existing product."],
+      ["users", "Existing software", "Extend a current application after reviewing its code and constraints."],
     ],
     steps: [
       ["Align", "Agree goals, constraints and what success looks like."],
@@ -213,17 +249,17 @@ export const SERVICES: Service[] = [
       ["Quality", ["Automated tests", "CI/CD", "Monitoring"]],
     ],
     outcomes: [
-      ["Steady, visible progress", "A working demo at the end of every sprint."],
-      ["Code you can hand on", "Documented, reviewed and tested."],
-      ["Fewer surprises", "Risks and trade-offs raised early."],
+      ["A shared workflow", "Make responsibilities and handoffs clearer across teams."],
+      ["Connected information", "Reduce repeated entry where integrations are practical."],
+      ["A maintainable system", "Plan documentation, testing and handover as part of the scope."],
     ],
     faqs: [
       ["Can you work with our in-house team?", "Yes. We can lead delivery or join your team, using your tools and processes."],
       ["How do you handle changing requirements?", "Priorities are reviewed every sprint. We adjust the plan and explain the effect on time and cost."],
-      ["How do you keep quality high?", "Peer review on every change, automated tests and continuous integration."],
+      ["Can you connect to our accounting or inventory system?", "We review the available APIs, exports and permissions first, then scope what can be connected safely."],
       ["Do you take over an existing product?", "Yes. We start with a short code review and share findings before proposing a plan."],
     ],
-    cta: ["Ready to build your product?", "Tell us what you are making and we will reply within one working day."],
+    cta: ["Discuss your software project", "Tell us what your team does today, which tools it uses and where work gets stuck."],
   },
   {
     slug: "data-analytics",
@@ -233,11 +269,11 @@ export const SERVICES: Service[] = [
     tagline: "Signal over noise",
     heroTitle: ["Data your team", "can act on."],
     heroText:
-      "Data platforms that turn raw streams into decisions, with real-time pipelines, clear data models and dashboards people actually use.",
+      "For managers who need a clearer view of production, sales, inventory or service performance. We connect data sources and build reports around the decisions your team makes.",
     glance: [
-      ["Typical timeline", "4 to 12 weeks"],
-      ["Built with", "Spark, dbt, Snowflake, Kafka"],
-      ["Output", "Trusted metrics and live dashboards"],
+      ["For", "Managers and operations teams"],
+      ["Use cases", "Production and business reporting"],
+      ["Approach", "Start with the decisions"],
     ],
     intro: [
       "One reliable version of the numbers.",
@@ -263,17 +299,17 @@ export const SERVICES: Service[] = [
       ["Reporting", ["Dashboards", "Alerts", "Scheduled reports"]],
     ],
     outcomes: [
-      ["Decisions in hours, not weeks", "Fresh data replaces manual spreadsheets."],
-      ["Numbers everyone trusts", "Shared definitions and automated checks."],
-      ["Insight for non-specialists", "Dashboards written in your business language."],
+      ["Less manual compilation", "Identify reports that can draw from connected sources."],
+      ["Shared definitions", "Agree what each operational measure means before building a dashboard."],
+      ["Readable views", "Present information in terms used by the people making decisions."],
     ],
     faqs: [
       ["Where should we start?", "With the three or four decisions you most need data for. We work backwards to the sources."],
       ["Can you use our existing tools?", "Often yes. We recommend new tools only where they clearly help."],
-      ["How do you keep data accurate?", "Tests run on every load and alert us when something looks wrong."],
+      ["Can reporting include quotations, billing and inventory?", "Yes, if the source systems provide the required data. We check access and data quality before defining the reports."],
       ["Will our team be able to maintain it?", "Yes. We document the models and train your team."],
     ],
-    cta: ["Ready to see your data clearly?", "Tell us which decisions you want to improve and we will reply within one working day."],
+    cta: ["Discuss your reporting needs", "Tell us which reports take the most effort and where their data lives today."],
   },
   {
     slug: "social-media-management",
@@ -281,13 +317,13 @@ export const SERVICES: Service[] = [
     icon: "megaphone",
     accent: "#4452c6",
     tagline: "Build your brand",
-    heroTitle: ["Growth you can", "point to."],
+    heroTitle: ["A clear social", "presence."],
     heroText:
-      "Strategic social media management covering content creation, scheduling, community engagement and analytics, built to deliver growth you can point to.",
+      "For teams that need a consistent social presence. We can plan content, publishing and reporting around the channels your customers use.",
     glance: [
-      ["Cadence", "Monthly plan, weekly reporting"],
-      ["Channels", "Instagram, LinkedIn, X, YouTube"],
-      ["Contract", "Rolling, no long lock-in"],
+      ["For", "Teams managing brand channels"],
+      ["Channels", "Selected for your audience"],
+      ["Approach", "Plan, approve and review"],
     ],
     intro: [
       "A consistent presence that sounds like you.",
@@ -321,9 +357,9 @@ export const SERVICES: Service[] = [
       ["Do I approve posts before they go live?", "Yes. You review the calendar in advance and can request changes."],
       ["Which platforms should we use?", "We recommend based on where your customers are, usually one or two to start."],
       ["How do you measure results?", "We set goals together, such as reach, engagement or enquiries, and report on them monthly."],
-      ["Is there a minimum contract?", "No long lock-in. We work month to month after an initial setup."],
+      ["Can this support a technical or industrial business?", "Yes. We would first agree who the content is for and what information your team can provide and approve."],
     ],
-    cta: ["Ready to grow your audience?", "Tell us about your brand and we will reply within one working day."],
+    cta: ["Discuss your social channels", "Tell us who you need to reach and which channels you manage today."],
   },
 ];
 

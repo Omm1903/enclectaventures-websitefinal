@@ -5,6 +5,7 @@ import Reveal from "@/components/ui/reveal";
 import Button from "@/components/ui/button";
 import Shot from "./shot";
 import { nextWork, type FeatureIcon, type Work } from "@/lib/featured-projects";
+import { getService } from "@/lib/services-data";
 import "./portfolio-v2.css"; // .pw-ph / .pw-img (photo + placeholder)
 import "./project-page.css";
 
@@ -67,12 +68,13 @@ function Head({ id, title, text, icon }: { id: string; title: string; text?: str
   );
 }
 
-/** round badge with the tool's first letters (swap for a real logo if you like) */
-const Badge = ({ name }: { name: string }) => <span className="pd-tech-ic heading-font">{name.replace(/^EDIT:\s*/, "").slice(0, 2)}</span>;
+/** round badge with the tool's first letters */
+const Badge = ({ name }: { name: string }) => <span className="pd-tech-ic heading-font">{name.slice(0, 2)}</span>;
 
 export default function ProjectDetail({ work: w }: { work: Work }) {
   const d = w.detail;
   const next = nextWork(w.slug);
+  const relatedServices = w.serviceSlugs.map(getService).filter((service) => service !== undefined);
   const k = (n: number) => ({ "--k": n }) as CSSProperties;
 
   return (
@@ -103,8 +105,11 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
               <p className="body-font pd-text pd-hero-lead pd-in" style={k(3)}>{w.summary}</p>
               <div className="pd-actions pd-in" style={k(4)}>
                 <Button href="#pd-overview" variant="neon" size="lg" className="pd-btn">
-                  Read the case study
+                  {w.caseStudy ? "Read the case study" : "View project scope"}
                 </Button>
+                {w.liveUrl && <a href={w.liveUrl} target="_blank" rel="noopener noreferrer" className="pd-back body-font" aria-label={`Visit ${w.name} live site (opens in a new tab)`}>
+                  Visit live site <Ico name="arrow" />
+                </a>}
                 <Link href="/portfolio" className="pd-back body-font">
                   <Ico name="back" /> All projects
                 </Link>
@@ -116,43 +121,43 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
               <i className="pd-st-ring pd-st-r1" aria-hidden="true" />
               <i className="pd-st-ring pd-st-r2" aria-hidden="true" />
               <div className="pd-hero-img">
-                <Shot src={w.image} name={w.name} alt={w.name} sizes="(min-width: 900px) 45vw, 100vw" />
+                <Shot src={w.image} name={w.name} alt={`${w.name} ${w.image?.startsWith("/portfolio/logos/") ? "logo" : "project visual"}`} sizes="(min-width: 900px) 45vw, 100vw" />
               </div>
               {d.tech.slice(0, 3).map((t, i) => (
                 <span key={t.name} className={`pd-float pd-float-${i + 1}`} aria-hidden="true">
                   <i />
-                  {t.name.replace(/^EDIT:\s*/, "")}
+                  {t.name}
                 </span>
               ))}
             </div>
           </div>
 
-          <dl className="pd-glance pd-in" style={k(5)}>
+          {d.tech.length > 0 && <dl className="pd-glance pd-in" style={k(5)}>
             {d.tech.map((t) => (
               <div key={t.name} className="pd-glance-item">
                 <dt className="body-font">{t.role}</dt>
                 <dd className="heading-font">{t.name}</dd>
               </div>
             ))}
-          </dl>
+          </dl>}
         </Container>
       </section>
 
       {/* 2 · Overview */}
       <section className="pd-section" id="pd-overview" aria-labelledby="pd-overview-h">
         <Container>
-          <Head id="pd-overview-h" title="Project overview" text={d.overview} />
+          <Head id="pd-overview-h" title={w.caseStudy ? "Client and business context" : "Project scope"} text={d.overview} />
         </Container>
       </section>
 
       {/* 3 · Challenge & solution */}
-      <section className="pd-section pd-band" aria-labelledby="pd-challenge-h">
+      {d.challenge.length > 0 && d.solution.length > 0 && <section className="pd-section pd-band" aria-labelledby="pd-challenge-h">
         <Container>
-          <Head id="pd-challenge-h" title="From problem to solution" text="What we were asked to fix, and how we fixed it." />
+          <Head id="pd-challenge-h" title="Requirement and delivery" text="What the project needed and what Enclecta built." />
           <div className="pd-duo">
             <Reveal className="pd-panel">
               <span className="pd-ic"><Ico name="target" /></span>
-              <h3 className="heading-font">The challenge</h3>
+              <h3 className="heading-font">The requirement</h3>
               <ul className="pd-checks body-font">
                 {d.challenge.map((t) => (
                   <li key={t}>
@@ -164,7 +169,7 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
             </Reveal>
             <Reveal delay={90} className="pd-panel">
               <span className="pd-ic"><Ico name="bulb" /></span>
-              <h3 className="heading-font">Our solution</h3>
+              <h3 className="heading-font">What Enclecta built</h3>
               <ul className="pd-checks body-font">
                 {d.solution.map((t) => (
                   <li key={t}>
@@ -176,27 +181,27 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
             </Reveal>
           </div>
         </Container>
-      </section>
+      </section>}
 
       {/* 4 · Design & UX */}
-      <section className="pd-section" aria-labelledby="pd-design-h">
+      {(d.design.text || d.design.images.some(Boolean)) && <section className="pd-section" aria-labelledby="pd-design-h">
         <Container>
-          <Head id="pd-design-h" title="Design & UX" text={d.design.text} />
-          <div className="pd-design">
-            <Reveal className="pd-shot pd-wide">
+          <Head id="pd-design-h" title="Design approach" text={d.design.text} />
+          {d.design.images.some(Boolean) && <div className="pd-design">
+            {d.design.images[0] && <Reveal className="pd-shot pd-wide">
               <Shot src={d.design.images[0]} name={w.name} alt={`${w.name} on desktop`} sizes="(min-width: 900px) 50vw, 100vw" />
-            </Reveal>
-            <Reveal delay={90} className="pd-shot pd-tall">
+            </Reveal>}
+            {d.design.images[1] && <Reveal delay={90} className="pd-shot pd-tall">
               <Shot src={d.design.images[1]} name={w.name} alt={`${w.name} on mobile`} sizes="(min-width: 900px) 25vw, 60vw" />
-            </Reveal>
-          </div>
+            </Reveal>}
+          </div>}
         </Container>
-      </section>
+      </section>}
 
       {/* 5 · Key features */}
-      <section className="pd-section pd-band" aria-labelledby="pd-features-h">
+      {d.features.length > 0 && <section className="pd-section pd-band" aria-labelledby="pd-features-h">
         <Container>
-          <Head id="pd-features-h" title="Key features" />
+          <Head id="pd-features-h" title="Key workflows and features" />
           <ul className="pd-list">
             {d.features.map((f, i) => (
               <li key={f.title}>
@@ -211,12 +216,12 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
             ))}
           </ul>
         </Container>
-      </section>
+      </section>}
 
       {/* 6 · Technologies */}
-      <section className="pd-section" aria-labelledby="pd-tech-h">
+      {d.tech.length > 0 && <section className="pd-section" aria-labelledby="pd-tech-h">
         <Container>
-          <Head id="pd-tech-h" title="Technologies used" text="Proven tools, each picked for a clear job." />
+          <Head id="pd-tech-h" title="Technologies used" />
           <ul className="pd-techs">
             {d.tech.map((t, i) => (
               <li key={t.name}>
@@ -231,26 +236,26 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
             ))}
           </ul>
         </Container>
-      </section>
+      </section>}
 
       {/* 7 · Media gallery */}
-      <section className="pd-section pd-band" aria-labelledby="pd-gallery-h">
+      {d.gallery.length > 0 && <section className="pd-section pd-band" aria-labelledby="pd-gallery-h">
         <Container>
-          <Head id="pd-gallery-h" title="Media gallery" />
-          <div className="pd-gal">
-            {d.gallery.map((src, i) => (
-              <Reveal key={i} delay={i * 90} className="pd-shot">
-                <Shot src={src} name={w.name} alt={`${w.name} screen ${i + 1}`} sizes={i === 0 ? "(min-width: 760px) 55vw, 100vw" : "(min-width: 760px) 35vw, 100vw"} />
+          <Head id="pd-gallery-h" title="Project screenshots" />
+          <div className={`pd-gal${d.gallery.length === 1 ? " pd-gal-single" : ""}`}>
+            {d.gallery.map((shot, i) => (
+              <Reveal key={shot.src} delay={i * 90} className="pd-shot">
+                <Shot src={shot.src} name={w.name} alt={shot.alt} sizes={i === 0 ? "(min-width: 760px) 55vw, 100vw" : "(min-width: 760px) 35vw, 100vw"} />
               </Reveal>
             ))}
           </div>
         </Container>
-      </section>
+      </section>}
 
       {/* 8 · Results */}
-      <section className="pd-section" aria-labelledby="pd-results-h">
+      {d.results.stats.length > 0 && <section className="pd-section" aria-labelledby="pd-results-h">
         <Container>
-          <Head id="pd-results-h" title="Project results" text={d.results.text} />
+          <Head id="pd-results-h" title="Verified outcomes" text={d.results.text} />
           <ul className="pd-stats">
             {d.results.stats.map((s, i) => (
               <li key={s.label}>
@@ -262,12 +267,12 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
             ))}
           </ul>
         </Container>
-      </section>
+      </section>}
 
       {/* 9 · Next project + CTA */}
       <section className="pd-section pd-cta-sec" aria-labelledby="pd-cta-h">
         <Container>
-          <Reveal>
+          {next.slug !== w.slug && <Reveal>
             <Link href={`/portfolio/${next.slug}`} className="pd-next-card" style={vars(next.theme)}>
               <span className="pd-next-thumb">
                 <Shot src={next.image} name={next.name} sizes="12rem" />
@@ -281,15 +286,18 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
                 <Ico name="arrow" />
               </span>
             </Link>
-          </Reveal>
+          </Reveal>}
           <Reveal delay={90}>
             <div className="pd-cta">
               <div className="pd-cta-copy">
-                <h2 id="pd-cta-h" className="heading-font pd-h2">Have a project in mind?</h2>
-                <p className="body-font pd-text">Let&apos;s create something amazing together.</p>
+                <h2 id="pd-cta-h" className="heading-font pd-h2">Planning a similar project?</h2>
+                <p className="body-font pd-text">Tell us what your business needs to build or manage.</p>
+                {relatedServices.length > 0 && <ul className="pd-related body-font" aria-label="Related services">
+                  {relatedServices.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.name}</Link></li>)}
+                </ul>}
               </div>
-              <Button href="/contact" variant="neon" size="lg" className="pd-btn">
-                Start a project
+              <Button href={`/contact?service=${w.enquiryService ?? "custom-software"}#contact-form`} variant="neon" size="lg" className="pd-btn">
+                Discuss a Similar Project
               </Button>
             </div>
           </Reveal>

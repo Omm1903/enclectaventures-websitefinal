@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import PricingLanding from "@/components/pricing/pricing-landing";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Website, E-commerce & Software Quotes",
   description:
-    "Simple, honest website pricing. Pick a plan, add what you need and see your estimate. Fixed written quotes, no surprise invoices.",
+    "Explore business websites, semi and full e-commerce, custom industrial software and SaaS development. Request a tailored quote from Enclecta Ventures LLP.",
 };
 
 export default function PricingPage() {

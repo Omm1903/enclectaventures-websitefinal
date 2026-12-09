@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Header from "@/components/layout/header";
 import { useTheme } from "@/components/theme/theme-provider";
-import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import Button from "@/components/ui/button";
 import { createHeroScene as createLightHeroScene } from "./hero-scene-light";
 import { createHeroScene as createDarkHeroScene } from "./hero-scene-dark";
 import type { HeroSceneHandle } from "./hero-scene-light";
 
 /** The two lines typed on the laptop screen — they become the page title. */
-const TITLE_LINES: [string, string] = ["Website Development", "Company"];
+const TITLE_LINES: [string, string] = ["Software built around", "your business"];
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -91,18 +91,18 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-[4] flex min-h-[38rem] w-full flex-1 flex-col items-center justify-center gap-6 px-6 py-28 text-center sm:gap-7 sm:px-8 lg:py-32">
+      <div className="relative z-[4] flex min-h-[38rem] w-full flex-1 flex-col items-center justify-center gap-6 px-6 pt-28 pb-48 text-center sm:gap-7 sm:px-8 sm:py-28 lg:py-32">
         {/* Real, accessible heading. Its text is transparent because the visible
             title is drawn in WebGL; this element decides where that title lands. */}
         <h1 className="pointer-events-none m-0 flex flex-col items-center">
           <span
             ref={line1Ref}
-            className="heading-font block whitespace-nowrap text-[length:var(--text-display)] font-bold leading-[1.2121] tracking-normal text-transparent"
-          />
+            className="heading-font block whitespace-nowrap text-[length:clamp(1.5rem,7.2vw,6.5rem)] font-bold leading-[1.2121] tracking-normal text-transparent"
+          >{TITLE_LINES[0]}</span>
           <span
             ref={line2Ref}
-            className="heading-font block whitespace-nowrap text-[length:var(--text-display)] font-bold leading-[1.2121] tracking-normal text-transparent"
-          />
+            className="heading-font block whitespace-nowrap text-[length:clamp(1.5rem,7.2vw,6.5rem)] font-bold leading-[1.2121] tracking-normal text-transparent"
+          >{TITLE_LINES[1]}</span>
         </h1>
 
         {/* Supporting text — fade/slide in once the title lands,
@@ -113,9 +113,13 @@ export default function Hero() {
             revealed ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
           )}
         >
-          <p className="body-font max-w-[34rem] text-pretty text-[length:var(--text-lead)] text-[color:var(--hero-subtitle)]">
-            {siteConfig.description}
+          <p className="body-font max-w-[48rem] text-pretty text-[length:var(--text-lead)] text-[color:var(--hero-subtitle)]">
+            Enclecta Ventures LLP helps industrial companies, startups and growing businesses in India and internationally build custom software, SaaS platforms and AI automation. Connect production, inventory, billing, quotations and reporting in workflows your people can use.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button href="/contact#contact-form" size="lg" variant="neon">Discuss Your Project</Button>
+            <Button href="/portfolio" size="lg" variant="hero-outline">Explore Our Work</Button>
+          </div>
         </div>
       </div>
 

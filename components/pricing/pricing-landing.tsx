@@ -3,37 +3,32 @@ import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
 import HeroSky from "@/components/services/services-hero-sky";
 import ServicesMotion from "@/components/services/services-motion";
-import Ico from "@/components/services/service-icons";
-import PricingPlans from "./pricing-plans";
 import PricingHeroArt from "./pricing-hero-art";
 import PricingTitle from "./pricing-title";
+import { Check, PricingInclusions, PricingScopeNote, QuoteCards } from "./quote-options";
 import "@/components/services/services-landing.css"; /* hero, card, button and palette styles are shared with /services */
 import "./pricing-page.css";
 
-/* =========================================================
-   EDIT HERE: all copy on this page lives in these arrays.
-   Plans, add-ons, prices and the estimate live in components/home/pricing-data.ts (shared with the homepage).
-   Page = hero → plans + estimate → what every project includes → pricing FAQ (the footer follows).
-   ========================================================= */
+const VALUE_CARDS = [
+  { title: "Search Foundations", text: "Clarify which search basics, page titles, descriptions and mobile usability checks are included in your scope." },
+  { title: "Ownership & Access", text: "Agree who owns the delivered code and accounts, and what access and documentation you receive at handover." },
+  { title: "Ongoing Costs & Support", text: "Understand hosting and domain renewals, third-party charges and support after the included maintenance month." },
+];
 
-type Tone = "orange" | "blue" | "pink" | "violet" | "yellow" | "navy";
-
-const INCLUDED: { title: string; text: string; tone: Tone; icon: string }[] = [
-  { title: "A fixed, written quote", text: "You see the full price and timeline before we start. No hourly surprises.", tone: "orange", icon: "doc" },
-  { title: "Weekly working previews", text: "A private preview link every week, so you see real progress instead of just updates.", tone: "blue", icon: "refresh" },
-  { title: "Fast, mobile-first builds", text: "Responsive on every screen and tuned for speed from the first day.", tone: "pink", icon: "bolt" },
-  { title: "SEO groundwork", text: "Clean structure and the basics set up so people can actually find you.", tone: "violet", icon: "search" },
-  { title: "You own everything", text: "Code, designs, domains and accounts are handed over in your name.", tone: "yellow", icon: "check" },
-  { title: "Help after launch", text: "Fixes and improvements once you are live, so nothing is left hanging.", tone: "navy", icon: "heart" },
+const QUOTE_CHECKLIST = [
+  "Written scope and deliverables",
+  "Clear quotation and payment milestones",
+  "Agreed timeline",
+  "Defined support and maintenance",
+  "Separately identified recurring costs",
 ];
 
 const FAQ = [
-  { q: "Are these prices final?", a: "They are starting estimates. After a short, free call we confirm a fixed written quote, and that is the price you pay." },
-  { q: "Pay once or pay monthly: what is the difference?", a: "Paying once covers the whole build in a single payment. Paying monthly spreads the cost into smaller monthly payments. The estimate above updates for either choice." },
-  { q: "What are add-ons?", a: "Extras you can pick on top of a plan, such as extra pages, blog setup, a logo and brand kit, copywriting or an SEO boost. Tick them above to see your estimate change." },
-  { q: "Can I change my plan later?", a: "Yes. Start with what you need today and move up as you grow. We adjust the quote for the difference." },
-  { q: "My project does not fit a plan. What now?", a: "Tell us about it. Web apps, integrations and larger builds are quoted separately after a free intro call." },
-  { q: "How do I get started?", a: "Pick a plan above and press Book a call, or send us a message. We reply within one working day." },
+  { q: "Why do the options say Request a Quote?", a: "Final pricing depends on scope, features and complexity. We confirm the work and provide a quotation before a project starts." },
+  { q: "Is there a fixed website page limit?", a: "No. The number of pages follows your business requirements and is agreed in the project scope." },
+  { q: "What does the maintenance month include?", a: "One month of maintenance after deployment is included. The written scope defines what is covered and how support works after that month." },
+  { q: "Are hosting, a domain and third-party tools included?", a: "Hosting, domain registration and applicable third-party costs are separate and identified in the quotation." },
+  { q: "What should I share for a quote?", a: "Tell us the type of project, who will use it, the main workflows or pages, any existing systems and your priorities. A short brief is enough to start." },
 ];
 
 export default function PricingLanding() {
@@ -48,7 +43,7 @@ export default function PricingLanding() {
         <div className="sv-hero-top">
           <span className="sv-pill">Enclecta Ventures</span>
           <p className="body-font sv-hero-lead">
-            Clear plans, honest prices and no surprise invoices. Pick a plan, add what you need and see your estimate.
+            Explore website, e-commerce, business software and SaaS development options. Every quote starts with your requirements.
           </p>
         </div>
 
@@ -63,40 +58,70 @@ export default function PricingLanding() {
         </div>
       </section>
 
-      {/* ---------- 2 · Plans, add-ons and live estimate (built for this page; data shared with the homepage) ---------- */}
-      <PricingPlans />
-
-      {/* ---------- 3 · What every project includes ---------- */}
-      <section className="sv-panel sv-p-stack" aria-labelledby="pp-inc-title">
+      {/* ---------- 2 · Project options and shared inclusions ---------- */}
+      <section className="sv-panel sv-p-services" id="pp-plans" aria-labelledby="pp-quote-title">
         <Container>
           <Reveal className="sv-head">
-            <h2 id="pp-inc-title" className="heading-font sv-h2">What every project includes.</h2>
-            <p className="body-font sv-sub">
-              Whichever plan you pick, these come as standard. The limits for each plan (pages, rounds of changes) are listed on its card above.
-            </p>
+            <h2 id="pp-quote-title" className="heading-font sv-h2">Choose the right starting point</h2>
+            <p className="body-font sv-sub">Explore what each type of project can include, then share your requirements for a tailored quote.</p>
           </Reveal>
-          <div className="sv-grid">
-            {INCLUDED.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 90} className="h-full">
-                <article className={`sv-card sv-card-${s.tone}`}>
-                  <span className={`sv-tile sv-tile-${s.tone}`}><Ico name={s.icon} /></span>
-                  <h3 className="heading-font sv-card-title">{s.title}</h3>
-                  <p className="body-font sv-card-text">{s.text}</p>
+          <QuoteCards />
+          <PricingInclusions />
+          <PricingScopeNote />
+        </Container>
+      </section>
+
+      {/* ---------- 3 · Custom solution banner ---------- */}
+      <section className="sv-panel sv-p-cta" aria-labelledby="pp-custom-title">
+        <Container>
+          <Reveal className="sv-head mb-0">
+            <h2 id="pp-custom-title" className="heading-font sv-h2">Need a Custom Business or Industrial Solution?</h2>
+            <p className="body-font sv-sub">We build tailored software, SaaS platforms and connected systems around your business workflows.</p>
+            <Link href="/contact#contact-form" className="sv-btn">Talk to Us</Link>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ---------- 4 · Value and ongoing costs ---------- */}
+      <section className="sv-panel sv-p-stack" aria-labelledby="pp-value-title">
+        <Container>
+          <Reveal className="sv-head">
+            <h2 id="pp-value-title" className="heading-font sv-h2">Look Beyond the Upfront Price</h2>
+            <p className="body-font sv-sub">Understand what is included, what costs extra and how your website will be supported after launch.</p>
+          </Reveal>
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <div className="grid gap-4">
+              {VALUE_CARDS.map((card) => (
+                <article key={card.title} className="sv-card pp-value-card">
+                  <h3 className="heading-font sv-card-title">{card.title}</h3>
+                  <p className="body-font sv-card-text">{card.text}</p>
                 </article>
-              </Reveal>
-            ))}
+              ))}
+            </div>
+            <div className="sv-card pp-value-card">
+              <h3 className="heading-font sv-card-title">Clarity Before You Commit</h3>
+              <ul className="mt-6 grid gap-4">
+                {QUOTE_CHECKLIST.map((item) => (
+                  <li key={item} className="body-font flex items-start gap-3 leading-relaxed">
+                    <Check />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/contact#contact-form" className="sv-btn mt-7">Request a Quote</Link>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* ---------- 4 · Pricing FAQ ---------- */}
+      {/* ---------- 5 · Pricing FAQ ---------- */}
       <section className="sv-panel sv-p-proof" aria-labelledby="pp-faq-title">
         <Container>
           <div className="sv-split">
             <Reveal className="sv-split-head">
               <h2 id="pp-faq-title" className="heading-font sv-h2">Questions about pricing.</h2>
               <p className="body-font sv-sub">
-                Need something custom? <Link href="/contact" className="pp-inline">Ask us for a quote</Link> and we will reply within one working day.
+                Have a different question? <Link href="/contact#contact-form" className="pp-inline">Send your project brief</Link> and we can discuss it.
               </p>
             </Reveal>
             <Reveal delay={90}>

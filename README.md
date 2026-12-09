@@ -23,18 +23,26 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Build check: `pnpm build` · Types: `pnpm typecheck` · Lint: `pnpm lint`
+Build check: `pnpm build` · Types: `pnpm typecheck` · Lint: `pnpm lint` · Enquiry tests: `npm run test:contact`
+
+Stop the development server before running `pnpm build` in this checkout. Both commands write to `.next`; running them together can leave a stale chunk reference and cause a `Cannot find module './<number>.js'` error. If this happens, stop the server, remove only `enclecta-new/.next`, then start `pnpm dev` (or `npm run dev`) again.
+
+## Project enquiry setup
+
+The contact form sends through Resend. The confirmed recipient is `enclecta@gmail.com`. Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (an address on your verified sending domain), and `CONTACT_TO_EMAIL=enclecta@gmail.com` in the server environment. All three are required in development and production. The API returns an error if they are missing or if Resend does not confirm acceptance with a message ID. A successful response confirms provider acceptance; check the destination inbox separately before launch.
+
+The public email links use the confirmed `enclecta@gmail.com` address by default. Set `NEXT_PUBLIC_CONTACT_EMAIL` to change it, and set `NEXT_PUBLIC_CONTACT_PHONE` or `NEXT_PUBLIC_CONTACT_ADDRESS` only when those details are confirmed. An older sample value of `hello@enclecta.com` remains hidden unless explicitly verified. Never put `RESEND_API_KEY` in a `NEXT_PUBLIC_*` variable.
 
 ## Deploy on Vercel
 
 1. Push this project to a Git repository, including both files in `public/fonts/`.
 2. Import the repository in Vercel. This Git repository's root is the Next.js app, so leave **Root Directory** at `.` and use the detected **Next.js** framework preset. If you later move the Git root to the parent folder, set **Root Directory** to `enclecta-new`. Leave the build and output settings at their defaults.
-3. Add the production environment variables from `.env.example` in Vercel Project Settings. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain (no trailing slash), `NEXT_PUBLIC_CONTACT_EMAIL` to the real inbox, and `NEXT_PUBLIC_CONTACT_PHONE` to the real number if one should be shown. For the contact and careers forms, set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (an address on a domain verified in Resend), and `CONTACT_TO_EMAIL`. `CAREERS_TO_EMAIL` is optional.
+3. Add the production environment variables from `.env.example` in Vercel Project Settings. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain (no trailing slash). Configure the confirmed public contact details and server-only form delivery settings above. `CAREERS_TO_EMAIL` is optional.
 4. Deploy, then submit a test enquiry and application and verify both emails arrive. When changing `NEXT_PUBLIC_*` variables, redeploy so the browser bundle receives the new values.
 
-The local `.env` file is ignored by Git and is not sent to Vercel. Add the variables in Vercel's project settings. The forms return an error when the mail service is not configured in production.
+The local `.env` file is ignored by Git and is not sent to Vercel. Add the variables in Vercel's project settings. The forms return an error when the mail service is not configured.
 
-Before announcing the site, replace the `EDIT:` portfolio copy and sample project metrics in `lib/featured-projects.ts`, check the service timelines in `lib/services-data.ts`, and add real social profile URLs to `lib/site.ts` if you want social links displayed. The footer's email link works without a newsletter service.
+Before announcing the site, confirm any unpublished project details and add real social profile URLs to `lib/site.ts` if you want social links displayed. The footer shows an email link only when a confirmed public email is configured.
 
 ## Git setup
 
@@ -121,7 +129,7 @@ Notes:
 - The `<h1>` is real and readable by screen readers; its text is transparent because
   the visible title is rendered in WebGL at the position the `<h1>` occupies.
 - `prefers-reduced-motion` jumps straight to the finished state.
-- Resize is handled by both `window.resize` and a `ResizeObserver` on the hero, so
+- Resize is handled by a `ResizeObserver` on the hero (or `window.resize` as a fallback), so
   mobile browser-chrome changes reposition the title correctly.
 - `three@0.128.0` is pinned — the scene uses the r128 API.
 - If WebGL is unavailable, `hero.tsx` falls back to the plain DOM title.
@@ -137,4 +145,4 @@ Notes:
 ## Environment variables
 
 See `.env.example`. `NEXT_PUBLIC_*` reaches the browser; everything else stays on the
-server. `lib/site.ts` reads the public ones with sensible fallbacks.
+server. `lib/site.ts` hides missing or sample contact details.

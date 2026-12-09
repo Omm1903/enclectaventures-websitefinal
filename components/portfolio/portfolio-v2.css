@@ -98,7 +98,7 @@
 .pw-orb-b { width: 14rem; height: 14rem; left: -4rem; bottom: -6rem; background: var(--pw-b2); opacity: 0.35; }
 .pw-feat.is-alt .pw-orb { opacity: 0.28; }
 
-.pw-feat-copy { position: relative; display: grid; gap: 0.85rem; justify-items: start; transform: translateZ(30px); }
+.pw-feat-copy { position: relative; z-index: 3; display: grid; gap: 0.85rem; justify-items: start; transform: translateZ(30px); }
 .pw-num { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; opacity: 0.7; }
 .pw-feat-title { margin: 0; font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 700; line-height: 1.05; }
 .pw-feat-cat { margin: 0; opacity: 0.8; font-size: 1rem; }
@@ -142,6 +142,8 @@
 .pw-btn:hover svg { translate: 3px 0; }
 .pw-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pw-feat.is-alt .pw-btn { background: var(--pw-dark); color: #fff; }
+.pw-live-link { position: relative; z-index: 3; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.pw-live-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .pw-feat-cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 
 /* the stage: photo, second screen and floating chips at different depths */
@@ -434,6 +436,7 @@
 
 /* ---------- featured: photo, placeholder and stack chips ---------- */
 .pw-img { object-fit: cover; }
+.pw-logo-img { object-fit: contain; background: #fff; }
 .pw-ph {
   position: absolute;
   inset: 0;
@@ -472,7 +475,7 @@
 .pw-sub-text { margin: 0; max-width: 26rem; color: var(--foreground-muted); font-size: 0.98rem; line-height: 1.55; }
 
 .pw-minis { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .pw-minis { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .pw-minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pw-mini-cell { height: 100%; min-width: 0; }
 .pw-mini-tilt { height: 100%; border-radius: 1.25rem; }
 .pw-mini {
@@ -487,7 +490,11 @@
 }
 .pw-mini-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; }
 .pw-mini:hover .pw-shot-in, .pw-mini:focus-within .pw-shot-in { transform: scale(1.07); }
-.pw-mini-body { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.15rem 1.2rem; }
+.pw-mini-body { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.15rem 1.2rem; }
 .pw-mini-title { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.pw-mini-title a { color: inherit; text-decoration: none; }
+.pw-mini-title a:hover, .pw-mini-title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .pw-mini-sub { margin: 0.2rem 0 0; font-size: 0.85rem; opacity: 0.8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pw-mini-live { display: inline-block; margin-top: 0.6rem; color: inherit; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
+.pw-mini-live:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pw-mini:hover .pw-card-go, .pw-mini .pw-card-go:focus-visible { background: #fff; color: var(--pw-dark); }

@@ -1,94 +1,50 @@
-/* =========================================================
-   PRICING DATA — every number and word in the pricing section lives here.
-   All prices below are PLACEHOLDERS; replace them with your real ones.
-   ========================================================= */
-
-/** Symbol shown before every price (e.g. "$", "₹", "€") */
-export const CURRENCY = "$";
-/** Number formatting locale: "en-US" → 1,299   "en-IN" → 12,99,000 style grouping */
-export const LOCALE = "en-US";
-
-export type Mode = "once" | "monthly";
-
-export type Plan = {
-  id: string;
+/** Quote options shared by the homepage and /pricing. No public fixed prices. */
+export type PricingOption = {
   name: string;
-  tagline: string;
-  /** price for each payment mode */
-  price: Record<Mode, number>;
+  description: string;
   features: string[];
-  /** small label on top of the card */
-  badge?: string;
-  /** which pastel this plan uses (see --pricing-* tokens) */
-  tone: "mint" | "lavender" | "peach";
-  icon: "seed" | "layers" | "star";
+  serviceSlug: "website-development" | "industrial-software" | "saas-development";
 };
 
-export const PLANS: Plan[] = [
+export const PRICING_OPTIONS: PricingOption[] = [
   {
-    id: "starter",
-    name: "Starter",
-    tagline: "A clean one-page home for your business",
-    price: { once: 499, monthly: 49 },
-    features: [
-      "Up to 3 pages",
-      "Mobile-friendly design",
-      "Contact form",
-      "Basic SEO setup",
-      "2 rounds of changes",
-    ],
-    tone: "mint",
-    icon: "seed",
+    name: "Business Websites",
+    description: "A clear online home for businesses that need to explain their work and receive enquiries.",
+    features: ["Responsive pages shaped around your content", "Clear contact and enquiry paths", "Search basics and mobile usability"],
+    serviceSlug: "website-development",
   },
   {
-    id: "growth",
-    name: "Growth",
-    tagline: "A full website that brings in customers",
-    price: { once: 1299, monthly: 119 },
-    features: [
-      "Up to 8 pages",
-      "Custom animations",
-      "Blog / content editor",
-      "SEO + analytics",
-      "Speed tuning",
-      "4 rounds of changes",
-    ],
-    badge: "Most loved",
-    tone: "lavender",
-    icon: "layers",
+    name: "Semi E-commerce",
+    description: "Showcase a catalogue and help buyers enquire before an order is placed.",
+    features: ["Product or service catalogue", "Enquiry or order-request flow", "Content and catalogue management"],
+    serviceSlug: "website-development",
   },
   {
-    id: "scale",
-    name: "Scale",
-    tagline: "Custom web apps and bigger ideas",
-    price: { once: 2999, monthly: 269 },
-    features: [
-      "Unlimited pages",
-      "Custom features & logins",
-      "Integrations & automation",
-      "Priority support",
-      "A dedicated project lead",
-    ],
-    tone: "peach",
-    icon: "star",
+    name: "Full E-commerce",
+    description: "An online store for businesses ready to sell products and manage orders online.",
+    features: ["Product catalogue and cart", "Checkout and payment integration", "Order management workflows"],
+    serviceSlug: "website-development",
+  },
+  {
+    name: "Custom Business & Industrial Software",
+    description: "Software designed around the way your teams run operations and make decisions.",
+    features: ["Production, inventory and billing workflows", "Quotations, approvals and reporting", "Connections to existing systems where needed"],
+    serviceSlug: "industrial-software",
+  },
+  {
+    name: "SaaS Development for Clients",
+    description: "Plan and build a software platform for your customers or internal teams.",
+    features: ["User accounts and access roles", "Core product workflows and dashboards", "Subscription or payment flows where needed"],
+    serviceSlug: "saas-development",
   },
 ];
 
-export type Addon = {
-  id: string;
-  name: string;
-  price: Record<Mode, number>;
-};
-
-export const ADDONS: Addon[] = [
-  { id: "page", name: "Extra page", price: { once: 80, monthly: 8 } },
-  { id: "blog", name: "Blog setup", price: { once: 250, monthly: 20 } },
-  { id: "brand", name: "Logo & brand kit", price: { once: 300, monthly: 25 } },
-  { id: "copy", name: "Copywriting", price: { once: 200, monthly: 15 } },
-  { id: "seo", name: "SEO boost", price: { once: 180, monthly: 15 } },
+export const SHARED_INCLUSIONS = [
+  "For websites, no fixed page limit; pages follow business requirements",
+  "Unlimited revisions until deployment",
+  "A dedicated team for project support",
+  "One month of free maintenance after deployment",
 ];
 
-export const MODE_COPY: Record<Mode, { label: string; unit: string; note: string }> = {
-  once: { label: "Pay once", unit: "one-time", note: "One payment covers the whole build." },
-  monthly: { label: "Pay monthly", unit: "/ month", note: "Spread the cost into easy monthly payments." },
-};
+export const pricingEnquiryHref = (serviceSlug: PricingOption["serviceSlug"]) =>
+  `/contact?service=${serviceSlug}#contact-form`;

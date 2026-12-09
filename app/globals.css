@@ -58,7 +58,7 @@
   --tech-electric-blue: #0020ff;
   --tech-black: #1b1d1c;
   --tech-bright-blue: #0078ff;
-  --tech-neon-lime: #3fff2e;
+  --tech-neon-lime: var(--brand-orange); /* primary CTAs use brand orange in light mode */
 
   /* Hero aliases used by hero-scene-light.ts.
      accent      = tech cyan     -> laptop key light, grid, screen glow, structure
@@ -160,6 +160,7 @@
    and everything else on the site reads --background/--foreground/etc.
    ========================================================= */
 :root[data-theme="dark"] {
+  --tech-neon-lime: #3fff2e; /* retain the established dark-mode accent */
   --background: #05070f;
   --surface: #0b0e1a;
   --surface-raised: #12162a;

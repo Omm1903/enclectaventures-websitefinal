@@ -910,6 +910,9 @@
   .wwd-plane[data-frozen="true"] .wwd-slot {
     animation-play-state: paused;
   }
+  .wwd-plane[data-in-view="false"] .wwd-slot {
+    animation-play-state: paused;
+  }
   /* the actual card-sized, interactive box, centred on the slot's moving
      anchor point */
   .wwd-orbit-item {

@@ -82,6 +82,7 @@ export function useAssemble(
     let cur = -1;
     let target = 0;
     let raf = 0;
+    let measureRaf = 0;
     let last = 0;
 
     const measure = () => {
@@ -137,11 +138,16 @@ export function useAssemble(
     };
 
     const kick = () => {
-      measure();
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
+      // A burst of scroll events needs one layout read, just before the next paint.
+      if (measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        measure();
+        if (!raf) {
+          last = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      });
     };
 
     measure();
@@ -151,6 +157,7 @@ export function useAssemble(
     window.addEventListener("resize", kick);
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(measureRaf);
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
       for (const part of parts) {
