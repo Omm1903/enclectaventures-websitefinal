@@ -26,6 +26,14 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       <Hero />
+      <nav className="home-jump-nav" aria-label="Explore this page">
+        <span>Explore</span>
+        <a href="#services">Services</a>
+        <a href="#process">How we work</a>
+        <a href="#portfolio">Our work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#why-enclecta">Why Enclecta</a>
+      </nav>
       <WhatWeDo />
       <Process />
       <Portfolio />

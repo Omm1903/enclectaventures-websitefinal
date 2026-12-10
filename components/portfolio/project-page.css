@@ -276,6 +276,21 @@
 @media (min-width: 960px) { .pd-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
 @media (max-width: 639px) {
   .pd-float-2 { right: 0; }
+  .pd-section { padding-block: 2.9rem; }
+  .pd-hero { padding-top: 6.25rem; padding-bottom: 2.5rem; }
+  .pd-hero-grid { gap: 1.5rem; }
+  .pd-hero-copy { gap: 0.9rem; }
+  .pd-h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  .pd-stage { width: min(100%, 22rem); padding: 0.7rem; }
+  .pd-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+  .pd-glance-item { padding: 0.8rem; }
+  .pd-glance-item + .pd-glance-item { border-left: 0; }
+  .pd-glance-item:nth-child(2n) { border-left: 1px solid var(--pd-edge); }
+  .pd-glance-item:nth-child(-n+2) { border-top: 0; }
+  .pd-head { margin-bottom: 1.4rem; }
+  .pd-text { line-height: 1.55; }
+  .pd-item { padding-block: 1rem; }
+  .pd-cta { padding: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

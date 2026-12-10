@@ -341,3 +341,17 @@
   .cr-ghost, .cr-dept, .cr-ptab, .cr-input, .cr-x, .cr-bt, .cr-row, .cr-tl-card { transition: none; }
   .cr-ghost:hover, .cr-bt:hover, .cr-row:hover, .cr-tl-card:hover, .cr-ptab:hover { translate: none; }
 }
+
+@media (max-width: 639px) {
+  .cr-head { gap: 0.7rem; margin-bottom: 1.4rem; }
+  .cr-bento { gap: 0.75rem; }
+  .cr-bt { padding: 1.1rem; }
+  .cr-bt-main { gap: 0.85rem; }
+  .cr-bt-stat { min-height: 6.5rem; }
+  .cr-week { gap: 0.5rem; }
+  .cr-week li { padding: 0.7rem; }
+  .cr-board { gap: 1rem; }
+  .cr-empty { padding: 1.4rem; }
+  .cr-ppanel { min-height: 0; padding: 1.25rem; }
+  .cr-ptext { font-size: 0.98rem; line-height: 1.5; }
+}

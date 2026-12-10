@@ -141,7 +141,7 @@ export default function ServicesLanding() {
                 Explore what we can build for production, inventory, billing, quotations, reporting and digital products. These are services we offer, not a catalogue of products.
               </p>
             </Reveal>
-            <div className="sv-grid">
+            <div className="sv-grid sv-service-grid">
               {SERVICES.map((s, i) => (
                 <Reveal key={s.title} delay={(i % 3) * 90} className="h-full">
                 <article className={`sv-card sv-card-${s.tone}`}>

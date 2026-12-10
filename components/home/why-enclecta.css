@@ -465,6 +465,17 @@ html body:has(#hero) main > section#why-enclecta {
   .wc-cta--mob { display: block; order: 3; align-self: center; margin: 0; }
 }
 
+@media (max-width: 640px) {
+  .wc { --wc-h: 0px; --wc-fade: 2rem; min-height: 0; }
+  .wc-stage { min-height: 0; gap: 0.65rem; padding: 3.25rem 0 2rem; }
+  .wc-info { margin-inline: 1.25rem; }
+  .wc-progress { margin-bottom: 0.65rem; }
+  .wc-panel-title { font-size: clamp(1.85rem, 7.5vw, 2.4rem); }
+  .wc-panel-text { margin-top: 0.75rem; font-size: 1rem; line-height: 1.5; }
+  .wc-dome { margin-top: 0.5rem; height: calc(var(--wc-r) + 2rem); }
+  .wc-cta--mob { margin-top: 0.25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wc-stage, .wc-dash, .wc-panel { transition: none; }
   .wc-glow, .wc-pointer::after { animation: none; }

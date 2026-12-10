@@ -6,7 +6,7 @@ import { PricingInclusions, PricingScopeNote, QuoteCards } from "@/components/pr
 export default function Pricing() {
   return (
     <Section id="pricing" space="lg">
-      <div className="mx-auto mb-9 max-w-[44rem] text-center">
+      <div className="mx-auto mb-6 max-w-[44rem] text-center sm:mb-9">
         <Heading level={2} className="text-pretty">Project options and pricing</Heading>
         <Subtitle className="mt-4">Choose the kind of project you need. We prepare a written quote around its actual scope.</Subtitle>
       </div>

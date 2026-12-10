@@ -223,7 +223,7 @@ export default function Header({
             id="mobile-nav"
             aria-hidden={!open}
             className={cn(
-              "border-t backdrop-blur-md",
+              "max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t backdrop-blur-md",
               overlay
                 ? "border-hero-foreground/10 bg-hero-bg/95"
                 : "border-[color:var(--border)] bg-background/95",

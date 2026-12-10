@@ -96,6 +96,11 @@
 .ct-btn:disabled { opacity: 0.8; cursor: progress; transform: none; box-shadow: none; }
 @media (max-width: 599px) {
   .ct-panel { min-width: 0; padding: 1.2rem; }
+  .ct-split { gap: 1.5rem; }
+  .ct-copy { gap: 0.75rem; }
+  .ct-grid2 { gap: 0.8rem; }
+  .ct-textarea { min-height: 7rem; }
+  .ct-steps .ct-step { padding: 1.1rem; }
   .ct-actions, .ct-btn { width: 100%; }
   .ct-btn { min-height: 3rem; justify-content: center; text-align: center; }
 }

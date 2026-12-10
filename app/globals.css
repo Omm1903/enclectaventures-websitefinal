@@ -214,6 +214,52 @@
   }
 }
 
+/* A short route into the homepage's main sections on narrow screens. */
+.home-jump-nav { display: none; }
+@media (max-width: 639px) {
+  :root { --section-space: 3.25rem; }
+  .home-jump-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    overflow-x: auto;
+    padding: 0.75rem var(--container-gutter);
+    background: var(--background);
+    border-block: 1px solid var(--border);
+    scrollbar-width: thin;
+  }
+  .home-jump-nav > * { flex: none; white-space: nowrap; }
+  .home-jump-nav span { margin-right: 0.2rem; color: var(--foreground-muted); font-size: 0.8rem; font-weight: 700; }
+  .home-jump-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .home-jump-nav a:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+  #services, #process, #portfolio, #pricing, #why-enclecta { scroll-margin-top: 4rem; }
+  .quote-cards {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(15.5rem, 84%);
+    grid-template-columns: none;
+    gap: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    padding-bottom: 0.8rem;
+    scrollbar-width: thin;
+  }
+  .quote-cards > article { scroll-snap-align: start; padding: 1.2rem; }
+  .quote-cards > article ul { margin-block: 1rem; gap: 0.5rem; }
+  .quote-cards:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+}
+
 /* =========================================================
    TAILWIND THEME — exposes tokens as utility classes
    e.g. bg-brand-orange, text-foreground, font-heading, lg:*

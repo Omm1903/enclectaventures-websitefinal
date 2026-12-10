@@ -310,6 +310,27 @@
 @media (min-width: 960px) { .sd-hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
 @media (max-width: 639px) { .sd-float-2 { right: 0; } .sd-deco-a .sd-mark { display: none; } }
 
+@media (max-width: 639px) {
+  .sd-section { padding-block: 2.9rem; }
+  .sd-hero { padding-top: 6.25rem; padding-bottom: 2.5rem; }
+  .sd-hero-grid { gap: 1.5rem; }
+  .sd-hero-copy { gap: 1rem; }
+  .sd-h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  .sd-stage { width: min(70vw, 16rem); }
+  .sd-glance { margin-top: 1.5rem; }
+  .sd-glance-item { padding: 0.8rem 1rem; }
+  .sd-head { margin-bottom: 1.4rem; }
+  .sd-text { line-height: 1.55; }
+  .sd-item { gap: 0.8rem; padding-block: 1rem; }
+  .sd-step { grid-template-columns: 2.6rem 1fr; gap: 0.3rem 0.8rem; padding-block: 1rem; }
+  .sd-step-n { grid-row: span 2; }
+  .sd-step h3, .sd-step p { margin: 0; }
+  .sd-tools, .sd-outcomes { gap: 0.75rem; }
+  .sd-tool-col, .sd-outcome { padding: 1.1rem; }
+  .sd-more { margin-top: 1.25rem; }
+  .sd-cta { padding: 1.4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sd-page *, .sd-page *::before, .sd-page *::after { animation: none !important; }
 }

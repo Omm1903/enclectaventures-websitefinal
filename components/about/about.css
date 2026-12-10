@@ -143,6 +143,16 @@
   .ab-values { grid-template-columns: repeat(4, 1fr); }
 }
 
+@media (max-width: 639px) {
+  .ab-who { gap: 1.4rem; }
+  .ab-who-card, .ab-big, .ab-value { padding: 1.1rem; }
+  .ab-facts li { padding-block: 0.7rem; }
+  .ab-person.is-active { height: min(20rem, 56vh); }
+  .ab-vm, .ab-values { gap: 0.75rem; }
+  .ab-big-title { margin-top: 0.7rem; }
+  .ab-ctl { margin-top: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ab-orb { animation: none; }
   .ab-person, .ab-img, .ab-info, .ab-ph, .ab-big, .ab-value, .ab-arrow, .ab-ghost, .ab-num { transition: none; }

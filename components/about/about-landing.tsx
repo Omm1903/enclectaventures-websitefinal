@@ -180,7 +180,7 @@ export default function AboutLanding() {
               Explore the services we can scope for your business. Each card explains the work it can cover.
             </p>
           </Reveal>
-          <div className="sv-grid">
+          <div className="sv-grid ab-caps-grid">
             {CAPS.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 90} className="h-full">
                 <article className={`sv-card sv-card-${s.tone}`}>

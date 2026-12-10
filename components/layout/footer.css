@@ -757,6 +757,20 @@
   }
 }
 
+@media (max-width: 640px) {
+  .enc-footer-top { padding: 3rem 1rem 4.5rem; }
+  .enc-cta-title { font-size: clamp(2rem, 8vw, 2.7rem); }
+  .enc-cta-buttons { margin-top: 1.2rem; }
+  .enc-footer-content { min-height: 0; gap: 1.4rem 1rem; }
+  .enc-footer-tagline { margin-top: 0.75rem !important; }
+  .enc-footer-about { margin-top: 0.7rem !important; }
+  .enc-footer-column { gap: 0.6rem; }
+  .enc-footer-connect { margin-top: 0.4rem; }
+  .enc-footer-scene { height: 8rem; margin-top: 0.5rem; }
+  .enc-developer { height: 8rem; }
+  .enc-footer-bar-inner { padding-block: 1rem; }
+}
+
 
 
 /* contact shortcuts under the newsletter (links to /contact) */

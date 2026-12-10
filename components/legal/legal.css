@@ -123,6 +123,24 @@
 @media (max-width: 479px) {
   .lg-pledge { flex-direction: column; align-items: flex-start; }
 }
+@media (max-width: 639px) {
+  .lg-grid { gap: 0.75rem; }
+  .lg-card { padding: 1rem; }
+  .lg-ic { width: 2.5rem; height: 2.5rem; }
+  .lg-card-title { margin-top: 0.75rem; font-size: 1.05rem; }
+  .lg-pledge { gap: 0.75rem; margin-top: 1rem; padding: 1rem; }
+  .lg-split { gap: 1.25rem; }
+  .lg-toc { display: block; min-width: 0; }
+  .lg-toc ol { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: thin; }
+  .lg-toc li { flex: none; }
+  .lg-toc a { min-height: 2.75rem; align-items: center; border: 1px solid var(--pl); border-radius: 999px; background: var(--pc); white-space: nowrap; }
+  .lg-block > section { padding: 1.1rem; }
+  .lg-p { line-height: 1.55; }
+  .lg-contact { padding: 1.1rem; }
+}
+@media (min-width: 380px) and (max-width: 639px) {
+  .lg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .lg-card, .lg-link svg { transition: none; }
   .lg-card:hover { transform: none; }

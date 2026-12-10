@@ -498,3 +498,22 @@
 .pw-mini-live { display: inline-block; margin-top: 0.6rem; color: inherit; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
 .pw-mini-live:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pw-mini:hover .pw-card-go, .pw-mini .pw-card-go:focus-visible { background: #fff; color: var(--pw-dark); }
+
+@media (max-width: 639px) {
+  .pw-head { gap: 0.75rem; margin-bottom: 1.4rem; }
+  .pw-head-title { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  .pw-head-side { gap: 0.65rem; }
+  .pw-head-sub { font-size: 0.98rem; line-height: 1.5; }
+  .pw-feats { gap: 1rem; }
+  .pw-feat { gap: 1rem; padding: 1.1rem; }
+  .pw-feat-copy { gap: 0.55rem; }
+  .pw-feat-title { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+  .pw-feat-text { line-height: 1.45; }
+  .pw-stage { padding-bottom: 0.5rem; }
+  .pw-shot { aspect-ratio: 16 / 8; }
+  .pw-minis { gap: 0.8rem; }
+  .pw-mini-shot { aspect-ratio: 16 / 7; }
+  .pw-steps { gap: 0.75rem; }
+  .pw-step { padding: 1.1rem; }
+  .pw-sub-head { margin-block: 1.6rem 1rem; }
+}

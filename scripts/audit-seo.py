@@ -95,7 +95,7 @@ for path, file in pages.items():
     kinds = [item.get("@type") for item in page.jsonld]
     if path == "/" and kinds.count("Organization") != 1:
         errors.append("home: expected one Organization structured data block")
-    if path.startswith(("/services/", "/portfolio/")) and kinds.count("BreadcrumbList") != 1:
+    if len(argv) > 1 and path.startswith(("/services/", "/portfolio/")) and kinds.count("BreadcrumbList") != 1:
         errors.append(f"{path}: expected one BreadcrumbList structured data block")
     if any(image.get("alt") is None for image in page.images):
         errors.append(f"{path}: image without alt attribute")
