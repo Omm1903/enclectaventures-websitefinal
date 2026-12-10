@@ -1,26 +1,21 @@
 import Link from "next/link";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
+import Button from "@/components/ui/button";
+import Ico from "@/components/services/service-icons";
 import HeroSky from "@/components/services/services-hero-sky";
 import ServicesMotion from "@/components/services/services-motion";
 import PricingHeroArt from "./pricing-hero-art";
 import PricingTitle from "./pricing-title";
-import { Check, PricingInclusions, PricingScopeNote, QuoteCards } from "./quote-options";
+import { PricingInclusions, PricingScopeNote, QuoteCards } from "./quote-options";
 import "@/components/services/services-landing.css"; /* hero, card, button and palette styles are shared with /services */
 import "./pricing-page.css";
 
-const VALUE_CARDS = [
-  { title: "Search Foundations", text: "Clarify which search basics, page titles, descriptions and mobile usability checks are included in your scope." },
-  { title: "Ownership & Access", text: "Agree who owns the delivered code and accounts, and what access and documentation you receive at handover." },
-  { title: "Ongoing Costs & Support", text: "Understand hosting and domain renewals, third-party charges and support after the included maintenance month." },
-];
-
-const QUOTE_CHECKLIST = [
-  "Written scope and deliverables",
-  "Clear quotation and payment milestones",
-  "Agreed timeline",
-  "Defined support and maintenance",
-  "Separately identified recurring costs",
+const WEBSITE_RISKS = [
+  { title: "Missing SEO Setup", text: "No clear page structure, metadata or search setup.", icon: "search" },
+  { title: "Slow & Poorly Built", text: "Heavy pages, broken forms and weak mobile usability.", icon: "bolt" },
+  { title: "Hidden Charges", text: "Essential features and fixes charged after payment.", icon: "doc" },
+  { title: "No Access or Support", text: "Domain, code or account access withheld.", icon: "shield" },
 ];
 
 const FAQ = [
@@ -82,35 +77,45 @@ export default function PricingLanding() {
         </Container>
       </section>
 
-      {/* ---------- 4 · Value and ongoing costs ---------- */}
-      <section className="sv-panel sv-p-stack" aria-labelledby="pp-value-title">
+      {/* ---------- 4 · Website quote risks and illustrative costs ---------- */}
+      <section className="sv-panel sv-p-stack pp-scam" aria-labelledby="pp-scam-title">
         <Container>
-          <Reveal className="sv-head">
-            <h2 id="pp-value-title" className="heading-font sv-h2">Look Beyond the Upfront Price</h2>
-            <p className="body-font sv-sub">Understand what is included, what costs extra and how your website will be supported after launch.</p>
+          <Reveal className="pp-scam-head">
+            <span className="body-font pp-scam-badge"><Ico name="shield" /> BUSINESS SCAM ALERT</span>
+            <h2 id="pp-scam-title" className="heading-font sv-h2">Avoid Website Development Scams</h2>
+            <p className="heading-font pp-scam-accent">Cheap Can Cost More.</p>
+            <p className="body-font pp-scam-description">
+              Beware of misleading ₹2,999 website offers with hidden charges, missing features or withheld access. Check the scope, SEO setup, loading speed and support before you pay.
+            </p>
+            <p className="body-font pp-scam-qualifier">A low price alone does not indicate fraud.</p>
           </Reveal>
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-            <div className="grid gap-4">
-              {VALUE_CARDS.map((card) => (
-                <article key={card.title} className="sv-card pp-value-card">
-                  <h3 className="heading-font sv-card-title">{card.title}</h3>
-                  <p className="body-font sv-card-text">{card.text}</p>
-                </article>
+          <Reveal>
+            <ul className="pp-scam-cards">
+              {WEBSITE_RISKS.map((risk) => (
+                <li key={risk.title} className="pp-scam-card">
+                  <span className="pp-scam-icon"><Ico name={risk.icon} /></span>
+                  <h3 className="heading-font">{risk.title}</h3>
+                  <p className="body-font">{risk.text}</p>
+                </li>
               ))}
-            </div>
-            <div className="sv-card pp-value-card">
-              <h3 className="heading-font sv-card-title">Clarity Before You Commit</h3>
-              <ul className="mt-6 grid gap-4">
-                {QUOTE_CHECKLIST.map((item) => (
-                  <li key={item} className="body-font flex items-start gap-3 leading-relaxed">
-                    <Check />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/contact#contact-form" className="sv-btn mt-7">Request a Quote</Link>
-            </div>
-          </div>
+            </ul>
+          </Reveal>
+          <Reveal className="pp-scam-breakdown">
+            <p className="body-font pp-scam-example">Illustrative Example</p>
+            <h3 className="heading-font">How the Cheap-Website Trap Adds Up</h3>
+            <dl className="body-font pp-scam-costs">
+              <div><dt>Advertised offer</dt><dd>₹2,999</dd></div>
+              <div><dt>Undisclosed add-ons</dt><dd>₹12,000</dd></div>
+              <div><dt>Fixing unfinished work</dt><dd>₹8,000</dd></div>
+              <div><dt>Rebuilding the website</dt><dd>₹62,000</dd></div>
+              <div className="pp-scam-total"><dt>Illustrative total (rounded)</dt><dd>≈ ₹85,000</dd></div>
+            </dl>
+            <p className="body-font pp-scam-note">Example only. Actual costs vary.</p>
+          </Reveal>
+          <Reveal className="pp-scam-closing">
+            <p className="heading-font">Avoid the trap. Choose a reliable technology provider.</p>
+            <Button href="/contact?service=website-development#contact-form" variant="primary" size="lg">Get a Professional Quote</Button>
+          </Reveal>
         </Container>
       </section>
 

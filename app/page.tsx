@@ -6,11 +6,12 @@ import WhyEnclecta from "@/components/home/why-enclecta";
 import Portfolio from "@/components/home/portfolio";
 import Pricing from "@/components/home/pricing";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Enclecta Ventures LLP | Custom Software, SaaS & AI Automation" },
-  description: `${siteConfig.description} Build connected workflows for production, inventory, billing, quotations and reporting.`,
-};
+export const metadata: Metadata = pageMetadata(
+  "/", "Enclecta Ventures LLP | Custom Software, SaaS & AI Automation",
+  `${siteConfig.description} Build connected workflows for production, inventory, billing, quotations and reporting.`, true,
+);
 
 export default function HomePage() {
   const organization = {

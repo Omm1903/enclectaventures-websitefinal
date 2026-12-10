@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  robots: { index: siteConfig.indexable, follow: siteConfig.indexable },
   openGraph: {
     type: "website",
     ...(siteConfig.url ? { url: siteConfig.url } : {}),

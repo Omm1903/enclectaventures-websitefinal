@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/legal-page";
 import { privacyIcons } from "@/components/legal/legal-hero-icons";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${siteConfig.name} collects, uses and protects your information.`,
-};
+export const metadata: Metadata = pageMetadata("/privacy", "Privacy Policy",
+  `How ${siteConfig.name} collects, uses and protects your information.`);
 
 export default function PrivacyPage() {
   return (

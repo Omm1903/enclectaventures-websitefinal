@@ -9,12 +9,34 @@ const phoneDigits = configuredPhone.replace(/\D/g, "");
 const showEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(configuredEmail) &&
   (configuredEmail.toLowerCase() !== "hello@enclecta.com" || process.env.NEXT_PUBLIC_CONTACT_EMAIL_VERIFIED === "true");
 
+/** Only a confirmed, public HTTPS origin may appear in canonical or social URLs. */
+function productionUrl(value: string | undefined): string | undefined {
+  if (!value?.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:" || url.port || url.username || url.password ||
+      url.pathname !== "/" || url.search || url.hash ||
+      host === "localhost" || host.endsWith(".localhost") ||
+      host === "vercel.app" || host.endsWith(".vercel.app") ||
+      host === "127.0.0.1" || host === "0.0.0.0" ||
+      /^\d+(?:\.\d+){3}$/.test(host) || host.startsWith("[")) return undefined;
+    return url.origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const url = productionUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const environment = process.env.VERCEL_ENV ?? process.env.SITE_ENV ?? "preview";
+
 export const siteConfig = {
   name: "Enclecta Ventures LLP",
   tagline: "Industrial Software, SaaS & AI Automation",
   description:
     "Industrial and custom software, SaaS development and AI automation for businesses in India and worldwide.",
-  url: process.env.NEXT_PUBLIC_SITE_URL,
+  url,
+  indexable: environment === "production" && Boolean(url),
   email: showEmail ? configuredEmail : "",
   phone: phoneDigits.length >= 7 && phoneDigits.length <= 15 && !/^0+$/.test(phoneDigits.replace(/^91/, "")) ? configuredPhone : "",
   address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS?.trim() ?? "",

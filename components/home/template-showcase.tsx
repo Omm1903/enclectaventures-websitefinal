@@ -262,7 +262,7 @@ export default function TemplateShowcase() {
               <Button href="/contact" size="lg" variant="neon">
                 Start a project
               </Button>
-              <Button href="/work" size="lg" variant="hero-outline">
+              <Button href="/portfolio" size="lg" variant="hero-outline">
                 View our work
               </Button>
             </div>

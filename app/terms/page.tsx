@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/legal-page";
 import { termsIcons } from "@/components/legal/legal-hero-icons";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: `The terms that apply when you use the ${siteConfig.name} website and services.`,
-};
+export const metadata: Metadata = pageMetadata("/terms", "Terms & Conditions",
+  `The terms that apply when you use the ${siteConfig.name} website and services.`);
 
 export default function TermsPage() {
   return (
