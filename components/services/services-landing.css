@@ -101,7 +101,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(4.5rem, 10vh, 7rem) 0;
+  padding: clamp(2.75rem, 4vw, 3.75rem) 0;
   background: var(--pb);
   color: var(--pi);
 }
@@ -356,7 +356,7 @@
   .sv-scroll { top: auto; bottom: 1.5rem; left: 0; right: 0; justify-content: center; }
 }
 @media (max-width: 639px) {
-  .sv-panel:not(.sv-p-hero) { padding-block: 3.25rem; }
+  .sv-panel:not(.sv-p-hero) { padding-block: 2.5rem; }
   .sv-p-hero { min-height: max(36rem, 76svh); }
   .sv-hero-bottom { padding-bottom: 3.4rem; }
   .sv-head { gap: 0.75rem; margin-bottom: 1.5rem; }
@@ -533,3 +533,65 @@
 
 /* proof: numbers count up (the counting itself is in services-motion.tsx) */
 .sv-stat-value { font-variant-numeric: tabular-nums; }
+
+/* Inner-page introductions: keep the existing animated sky and art while
+   bringing useful content into view directly below a readable page title. */
+.sv-p-hero.sv-p-compact {
+  min-height: 0;
+  justify-content: center;
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 3.25rem);
+}
+.sv-compact-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.sv-compact-title {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--title);
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  animation: sv-compact-title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.sv-compact-lead {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--pm);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.sv-compact-action { margin-top: 0.25rem; }
+.sv-p-compact .sva {
+  --sz: min(29vw, 19rem);
+  top: 4%;
+  right: 1%;
+  opacity: 0.32;
+}
+@keyframes sv-compact-title-in {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 767px) {
+  .sv-p-hero.sv-p-compact { min-height: 0; padding: 3rem 0 2.75rem; }
+  .sv-compact-inner { gap: 0.8rem; }
+  .sv-compact-title { max-width: 15ch; font-size: clamp(2.15rem, 8vw, 3.2rem); }
+  .sv-compact-lead { line-height: 1.5; }
+  .sv-p-compact .sva {
+    --sz: min(42vw, 10rem);
+    left: auto;
+    top: 0;
+    right: -2rem;
+    translate: none;
+    opacity: 0.16;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-compact-title { animation: none; }
+}

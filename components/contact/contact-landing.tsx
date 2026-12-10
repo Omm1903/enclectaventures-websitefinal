@@ -1,9 +1,8 @@
 import Link from "next/link";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
-import HeroSky from "../services/services-hero-sky";
 import ContactHeroArt from "./contact-hero-art";
-import ContactTitle from "./contact-title";
+import PageIntro from "@/components/layout/page-intro";
 import ContactMotion from "./contact-motion";
 import ContactScene from "./contact-scene";
 import ContactForm from "./contact-form";
@@ -90,27 +89,13 @@ export default function ContactLanding() {
     <div className="sv-page ct-page">
       <ContactMotion />
 
-      {/* ---------- 1 · Hero (same sky, hub art and letter-drop title as /services) ---------- */}
-      <section className="sv-panel sv-p-hero" aria-labelledby="sv-hero-title" data-no-reveal>
-        <HeroSky />
-        <ContactHeroArt />
-        <div className="sv-hero-top">
-          <span className="sv-pill">Enclecta Ventures</span>
-          <p className="body-font sv-hero-lead">
-            Discuss industrial software, a custom application, SaaS development, AI automation or a website with us.
-          </p>
-        </div>
-
-        <div className="sv-hero-bottom">
-          <ContactTitle />
-          <a href="#ct-reach" className="sv-scroll">
-            Scroll to explore
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-            </svg>
-          </a>
-        </div>
-      </section>
+      <PageIntro
+        eyebrow="Contact Enclecta"
+        title="Tell Us What Your Business Needs"
+        description="Share your industrial software, custom application, SaaS, AI automation or website requirements. We will discuss the workflow, scope and useful next steps."
+        art={<ContactHeroArt />}
+        action={{ label: "Send a Project Enquiry", href: "#contact-form" }}
+      />
 
       {/* ---------- 2 · Ways to reach us ---------- */}
       <section className="sv-panel sv-p-services" id="ct-reach" aria-labelledby="ct-reach-title" data-no-reveal>

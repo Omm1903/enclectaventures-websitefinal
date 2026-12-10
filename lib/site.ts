@@ -10,6 +10,8 @@ const showEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(configuredEmail) &&
   (configuredEmail.toLowerCase() !== "hello@enclecta.com" || process.env.NEXT_PUBLIC_CONTACT_EMAIL_VERIFIED === "true");
 
 /** Only a confirmed, public HTTPS origin may appear in canonical or social URLs. */
+const CONFIRMED_SITE_URL = "https://www.enclecta.in";
+
 function productionUrl(value: string | undefined): string | undefined {
   if (!value?.trim()) return undefined;
   try {
@@ -21,22 +23,24 @@ function productionUrl(value: string | undefined): string | undefined {
       host === "vercel.app" || host.endsWith(".vercel.app") ||
       host === "127.0.0.1" || host === "0.0.0.0" ||
       /^\d+(?:\.\d+){3}$/.test(host) || host.startsWith("[")) return undefined;
-    return url.origin;
+    return url.origin === CONFIRMED_SITE_URL ? url.origin : undefined;
   } catch {
     return undefined;
   }
 }
 
-const url = productionUrl(process.env.NEXT_PUBLIC_SITE_URL);
 const environment = process.env.VERCEL_ENV ?? process.env.SITE_ENV ?? "preview";
+const configuredUrl = productionUrl(process.env.NEXT_PUBLIC_SITE_URL);
+// Production always uses the confirmed www origin; a stale local/root URL cannot become canonical.
+const url = environment === "production" ? configuredUrl ?? CONFIRMED_SITE_URL : configuredUrl;
 
 export const siteConfig = {
   name: "Enclecta Ventures LLP",
-  tagline: "Industrial Software, SaaS & AI Automation",
+  tagline: "Industrial Software, Custom Software, SaaS & AI Automation",
   description:
-    "Industrial and custom software, SaaS development and AI automation for businesses in India and worldwide.",
+    "Pune-based technology solutions for businesses in India and internationally: industrial software, custom business software, SaaS development and AI automation.",
   url,
-  indexable: environment === "production" && Boolean(url),
+  indexable: environment === "production" && url === CONFIRMED_SITE_URL,
   email: showEmail ? configuredEmail : "",
   phone: phoneDigits.length >= 7 && phoneDigits.length <= 15 && !/^0+$/.test(phoneDigits.replace(/^91/, "")) ? configuredPhone : "",
   address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS?.trim() ?? "",

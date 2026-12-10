@@ -482,11 +482,11 @@ export default function Footer() {
               <Logo className="enc-footer-logo" />
 
               <p className="enc-footer-tagline">
-                Turning your ideas into powerful digital experiences.
+                Technology built around your business.
               </p>
               <p className="enc-footer-about">
-                We build modern websites, web apps and digital solutions that help
-                businesses grow and succeed online.
+                Pune-based technology solutions for businesses in India and internationally.
+                Industrial and custom software, SaaS development, AI automation, websites and e-commerce.
               </p>
 
               {visibleSocials.length > 0 && <div className="enc-footer-socials">

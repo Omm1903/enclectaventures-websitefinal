@@ -146,7 +146,7 @@ export default function TemplateShowcase() {
     <Section id="templates" space="none" className="pt-10 pb-[var(--section-space)] md:pt-14">
       {/* ---------- heading ---------- */}
       <Reveal className="mx-auto mb-10 max-w-[44rem] text-center md:mb-14">
-        <Heading level={2}>One studio, a different website for every business</Heading>
+        <Heading level={2}>One team, a different website for every business</Heading>
         <Subtitle className="mx-auto mt-4 max-w-[34rem]">
           Spin the ring to see how we can design a site that fits yours.
         </Subtitle>

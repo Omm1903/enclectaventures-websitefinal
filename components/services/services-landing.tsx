@@ -1,9 +1,8 @@
 import Link from "next/link";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
-import HeroSky from "./services-hero-sky";
 import HeroArt from "./services-hero-art";
-import ServicesTitle from "./services-title";
+import PageIntro from "@/components/layout/page-intro";
 import ServicesMotion from "./services-motion";
 import CtaArt from "./cta-art";
 import "./services-landing.css";
@@ -106,29 +105,13 @@ export default function ServicesLanding() {
   return (
     <div className="sv-page">
       <ServicesMotion />
-        {/* ---------- 1 · Hero ---------- */}
-        <section className="sv-panel sv-p-hero" aria-labelledby="sv-hero-title" data-no-reveal>
-          <HeroSky />
-          <HeroArt />
-          {/* positioned against the panel (see .sv-hero-top) so it lines up with the "U" of the title */}
-          <div className="sv-hero-top">
-            <span className="sv-pill">Enclecta Ventures</span>
-            <p className="body-font sv-hero-lead">
-              Industrial software, custom business applications, SaaS development and AI automation for businesses in India and worldwide.
-            </p>
-          </div>
-
-          <div className="sv-hero-bottom">
-            {/* letters drop in one after another — see services-title.tsx */}
-            <ServicesTitle />
-            <a href="#sv-services" className="sv-scroll">
-              Scroll to explore
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-              </svg>
-            </a>
-          </div>
-        </section>
+        <PageIntro
+          eyebrow="Our services"
+          title="Software and Automation for Your Business"
+          description="Industrial software, custom business applications, SaaS development and AI automation shaped around real workflows. Explore the problems we solve and what each service can deliver."
+          art={<HeroArt />}
+          action={{ label: "Discuss Your Requirements", href: "/contact#contact-form" }}
+        />
 
         {/* ---------- 2 · Services ---------- */}
         <section className="sv-panel sv-p-services" id="sv-services" aria-labelledby="sv-services-title">

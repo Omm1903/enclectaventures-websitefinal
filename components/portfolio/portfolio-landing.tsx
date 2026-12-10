@@ -1,10 +1,9 @@
 import Link from "next/link";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
-import HeroSky from "@/components/services/services-hero-sky";
 import ServicesMotion from "@/components/services/services-motion";
 import PortfolioHeroArt from "./portfolio-hero-art";
-import PortfolioTitle from "./portfolio-title";
+import PageIntro from "@/components/layout/page-intro";
 import SectionHead from "./section-head";
 import FeaturedProjects from "./featured-projects";
 import PortfolioWork from "./portfolio-work";
@@ -20,7 +19,7 @@ import "./portfolio-v2.css";
    Page = 6 sections, each glides up as you scroll (same <Reveal> as the homepage):
    Hero → Documented case studies and other confirmed projects → What we can build (services)
    → Technologies (2 moving rows) → How every project runs (steps appear one by one) → CTA
-   The hero is unchanged. Project pages read from lib/featured-projects.ts.
+   Project pages read from lib/featured-projects.ts.
    ========================================================= */
 
 const Arrow = () => (
@@ -41,26 +40,12 @@ export default function PortfolioLanding() {
     <div className="sv-page pl-page">
       <ServicesMotion />
 
-      {/* ---------- 1 · Hero (unchanged) ---------- */}
-      <section className="sv-panel sv-p-hero" aria-labelledby="sv-hero-title" data-no-reveal>
-        <HeroSky />
-        <PortfolioHeroArt />
-        <div className="sv-hero-top">
-          <span className="sv-pill">Enclecta Ventures</span>
-          <p className="body-font sv-hero-lead">
-            Selected project work and the services we can build for your business.
-          </p>
-        </div>
-        <div className="sv-hero-bottom">
-          <PortfolioTitle />
-          <a href="#pl-about" className="sv-scroll">
-            Scroll to explore
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-            </svg>
-          </a>
-        </div>
-      </section>
+      <PageIntro
+        eyebrow="Our work"
+        title="Selected Client Projects"
+        description="See documented websites, e-commerce work and digital tools built for clients. Open a project to read its scope and view the public result where available."
+        art={<PortfolioHeroArt />}
+      />
 
       {/* ---------- 2 · Documented case studies and other confirmed projects ---------- */}
       <section className="sv-panel sv-p-services" id="pl-about" aria-labelledby="pl-feat-title">

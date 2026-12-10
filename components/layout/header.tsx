@@ -176,6 +176,7 @@ export default function Header({
           {/* mobile menu toggle */}
           <button
             type="button"
+            data-mobile-menu-toggle
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -213,6 +214,7 @@ export default function Header({
       {/* mobile navigation panel — height-animated via the grid-rows trick
           (0fr -> 1fr) so it slides open/closed instead of snapping */}
       <div
+        data-mobile-menu-panel
         className={cn(
           "grid transition-[grid-template-rows] duration-300 ease-out md:hidden",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",

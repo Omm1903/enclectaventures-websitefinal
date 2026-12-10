@@ -1,16 +1,15 @@
 import Link from "next/link";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
-import HeroSky from "@/components/services/services-hero-sky";
 import HeroArt, { type HeroChipKey } from "@/components/services/services-hero-art";
 import Ico from "@/components/services/service-icons";
-import LegalTitle, { layoutTitle } from "./legal-title";
+import PageIntro from "@/components/layout/page-intro";
 import "@/components/services/services-landing.css";
 import "./legal.css";
 
 /* Shared layout for /privacy and /terms.
-   Hero (same sky, glowing hub and giant title as /services) → 1 · at a glance → 2 · the full text → footer.
-   Each page only supplies its words and four hero icons (see app/privacy and app/terms). */
+   Compact introduction → at a glance → full text → footer.
+   Each page supplies its words and four decorative hero icons. */
 
 export type LegalSection = { title: string; body: string[] };
 export type LegalHighlight = { icon: string; title: string; text: string; tone: "orange" | "blue" | "pink" | "violet" };
@@ -41,7 +40,7 @@ export default function LegalPage({
   contactEmail,
   other,
 }: {
-  /** the giant hero title, e.g. "Privacy Policy" */
+  /** the page title, e.g. "Privacy Policy" */
   title: string;
   /** accessible name for the title */
   titleLabel: string;
@@ -59,29 +58,9 @@ export default function LegalPage({
   /** link to the sibling legal page */
   other: { label: string; href: string };
 }) {
-  /* the intro copy lines up with the 2nd letter of the title, like "U" on /services */
-  const leadX = (layoutTitle(title)[1]?.x ?? 100) / 1000;
-
   return (
     <div className="sv-page lg-page">
-      {/* ---------- hero (same as /services) ---------- */}
-      <section className="sv-panel sv-p-hero" aria-labelledby="lg-hero-title" data-no-reveal>
-        <HeroSky />
-        <HeroArt icons={heroIcons} />
-        <div className="sv-hero-top" style={{ "--lg-lead-x": leadX } as React.CSSProperties}>
-          <span className="sv-pill">Enclecta Ventures</span>
-          <p className="body-font sv-hero-lead">{lead}</p>
-        </div>
-        <div className="sv-hero-bottom">
-          <LegalTitle text={title} label={titleLabel} />
-          <a href="#lg-glance" className="sv-scroll">
-            Scroll to read
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-            </svg>
-          </a>
-        </div>
-      </section>
+      <PageIntro eyebrow="Enclecta Ventures LLP" title={title} description={lead} art={<HeroArt icons={heroIcons} />} />
 
       {/* ---------- 1 · at a glance ---------- */}
       <section className="sv-panel sv-p-services lg-sec" id="lg-glance" aria-labelledby="lg-glance-h">

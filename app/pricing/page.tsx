@@ -3,7 +3,7 @@ import PricingLanding from "@/components/pricing/pricing-landing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/pricing", "Website, E-commerce & Software Quotes",
-  "Explore business websites, semi and full e-commerce, custom industrial software and SaaS development. Request a tailored quote from Enclecta Ventures LLP.");
+  "Compare website and e-commerce options, and request tailored quotes for industrial software, custom business software, SaaS development and AI automation.");
 
 export default function PricingPage() {
   return <PricingLanding />;

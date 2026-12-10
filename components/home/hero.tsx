@@ -59,6 +59,7 @@ export default function Hero() {
     <section
       ref={heroRef}
       id="hero"
+      data-revealed={revealed}
       className="relative flex w-full flex-col overflow-hidden"
       style={{
         // min-height, not a fixed height — the section can still grow on short
@@ -114,7 +115,7 @@ export default function Hero() {
           )}
         >
           <p className="body-font max-w-[48rem] text-pretty text-[length:var(--text-lead)] text-[color:var(--hero-subtitle)]">
-            Enclecta Ventures LLP helps industrial companies, startups and growing businesses in India and internationally build custom software, SaaS platforms and AI automation. Connect production, inventory, billing, quotations and reporting in workflows your people can use.
+            Based in Pune, Enclecta Ventures LLP helps businesses in India and internationally build industrial and custom software, SaaS platforms and AI automation. We connect production, inventory, billing, quotations and reporting in workflows your people can use.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button href="/contact#contact-form" size="lg" variant="neon">Discuss Your Project</Button>

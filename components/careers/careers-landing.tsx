@@ -1,11 +1,10 @@
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
-import HeroSky from "@/components/services/services-hero-sky";
 import ServicesMotion from "@/components/services/services-motion";
 import Ico from "@/components/services/service-icons";
 import CtaArt from "@/components/services/cta-art";
 import CareersHeroArt from "./careers-hero-art";
-import CareersTitle from "./careers-title";
+import PageIntro from "@/components/layout/page-intro";
 import CareersJobs from "./careers-jobs";
 import CareersPerks, { type Perk } from "./careers-perks";
 import CareersSteps from "./careers-steps";
@@ -24,7 +23,7 @@ import "./careers.css";
    ========================================================= */
 
 const STORY = [
-  "Enclecta Ventures is a young, remote-first startup. Our team works online from across India, stays connected through video calls and shared tools, and builds websites, apps and marketing for growing businesses.",
+  "Enclecta Ventures LLP is a Pune-based technology company. Our remote-first team works online across India, building business software, SaaS platforms, automation and websites for clients.",
   "You will work on real client projects from your first month, with the people who actually make the decisions.",
 ];
 
@@ -77,7 +76,7 @@ const PERKS: Perk[] = [
   {
     title: "Room to grow",
     text: "As Enclecta grows, the people who joined early grow into bigger roles with it.",
-    points: ["Early team, early responsibility", "Roles that grow with the company", "A say in how we build the studio"],
+    points: ["Early team, early responsibility", "Roles that grow with the company", "A say in how we build the company"],
     tone: "navy",
     icon: "rocket",
   },
@@ -101,27 +100,13 @@ export default function CareersLanding() {
     <div className="sv-page cr-page">
       <ServicesMotion />
 
-      {/* ---------- 1 · Hero (same as /services and /about: sky, glowing hub, giant title) ---------- */}
-      <section className="sv-panel sv-p-hero" aria-labelledby="sv-hero-title" data-no-reveal>
-        <HeroSky />
-        <CareersHeroArt />
-        <div className="sv-hero-top">
-          <span className="sv-pill">Careers at Enclecta</span>
-          <p className="body-font sv-hero-lead">
-            Join a small, remote-first team building websites, apps and marketing for growing businesses.
-          </p>
-        </div>
-
-        <div className="sv-hero-bottom">
-          <CareersTitle />
-          <a href="#cr-life" className="sv-scroll">
-            Scroll to explore
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-            </svg>
-          </a>
-        </div>
-      </section>
+      <PageIntro
+        eyebrow="Careers at Enclecta"
+        title="Build Practical Technology With Us"
+        description="Learn how the team works, check confirmed openings and see how to apply. We work on business software, automation, websites and related digital services."
+        art={<CareersHeroArt />}
+        action={{ label: "See Open Roles", href: "#cr-open" }}
+      />
 
       {/* ---------- 2 · Life at Enclecta: a bento board ---------- */}
       <section className="sv-panel sv-p-services" id="cr-life" aria-labelledby="cr-life-title">

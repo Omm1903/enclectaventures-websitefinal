@@ -4,8 +4,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SiteHeader from "@/components/layout/site-header";
 import Footer from "@/components/layout/footer";
+import MobileBottomNav from "@/components/layout/mobile-bottom-nav";
+import GoogleAnalytics from "@/components/analytics/google-analytics";
 import { ThemeProvider, themeInitScript } from "@/components/theme/theme-provider";
 import { siteConfig } from "@/lib/site";
+
+const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const analyticsEnabled = siteConfig.indexable && siteConfig.url &&
+  measurementId && /^G-[A-Z0-9]+$/.test(measurementId);
 
 /* =========================================================
    LOCAL FONT CONFIGURATION
@@ -44,7 +50,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     siteName: siteConfig.name,
   },
-  icons: { icon: "/favicon.ico" },
 };
 
 
@@ -83,6 +88,8 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <MobileBottomNav />
+          {analyticsEnabled && <GoogleAnalytics measurementId={measurementId} siteUrl={siteConfig.url!} />}
         </ThemeProvider>
       </body>
     </html>
