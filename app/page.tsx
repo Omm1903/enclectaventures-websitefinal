@@ -4,6 +4,7 @@ import WhatWeDo from "@/components/home/what-we-do";
 import Process from "@/components/home/process";
 import WhyEnclecta from "@/components/home/why-enclecta";
 import Portfolio from "@/components/home/portfolio";
+import Reviews from "@/components/home/reviews";
 import Pricing from "@/components/home/pricing";
 import { siteConfig } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default function HomePage() {
       <WhatWeDo />
       <Process />
       <Portfolio />
+      <Reviews />
       <Pricing />
       <WhyEnclecta />
     </>
