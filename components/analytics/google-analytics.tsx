@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 type AnalyticsWindow = Window & {
-  dataLayer?: unknown[][];
+  dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
 };
 
@@ -32,8 +32,11 @@ export default function GoogleAnalytics({ measurementId, siteUrl }: { measuremen
 
     if (!configured.current) {
       if (!win.gtag) {
-        win.dataLayer = win.dataLayer ?? [];
-        win.gtag = (...args: unknown[]) => { win.dataLayer?.push(args); };
+        win.dataLayer = win.dataLayer || [];
+        win.gtag = function gtag() {
+          // eslint-disable-next-line prefer-rest-params -- gtag requires the Arguments object in dataLayer.
+          win.dataLayer!.push(arguments);
+        };
         win.gtag("js", new Date());
       }
       win.gtag("config", measurementId, { send_page_view: false });
