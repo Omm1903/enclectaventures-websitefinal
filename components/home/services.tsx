@@ -73,7 +73,7 @@ export const SERVICES: ServiceCardProps[] = [
   {
     index: "02",
     icon: IconAI,
-    title: "AI & Automation",
+    title: "AI & Workflow Automation",
     tagline: "Intelligence at scale",
     description:
       "From LLM-powered copilots to production ML pipelines, we embed intelligence into your product so it learns, adapts, and delivers results you can measure.",

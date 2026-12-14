@@ -8,7 +8,7 @@ const sample = {
   ...EMPTY_CONTACT,
   name: "Test Enquirer",
   phone: "+91 98765 43210",
-  service: "Industrial & Business Software",
+  service: "Industrial & Manufacturing Software",
   message: "We need to connect production and inventory records.",
 };
 const config = { apiKey: "test-key", from: "Test Sender <sender@example.test>", to: "inbox@example.test" };
@@ -24,10 +24,10 @@ test("email or phone is required, and provided methods must be valid", () => {
 });
 
 test("active service routes map to selectable enquiry choices", () => {
-  assert.equal(SERVICE_FROM_SLUG["industrial-software"], "Industrial & Business Software");
-  assert.equal(SERVICE_FROM_SLUG["product-engineering"], "Industrial & Business Software");
+  assert.equal(SERVICE_FROM_SLUG["industrial-software"], "Industrial & Manufacturing Software");
+  assert.equal(SERVICE_FROM_SLUG["product-engineering"], "Custom Software Development");
   assert.equal(SERVICE_FROM_SLUG["saas-development"], "SaaS Development");
-  assert.equal(SERVICE_FROM_SLUG["ai-automation"], "AI & Automation");
+  assert.equal(SERVICE_FROM_SLUG["ai-automation"], "AI & Workflow Automation");
   assert.equal(SERVICE_FROM_SLUG["website-development"], "Websites & E-commerce");
   assert.equal(SERVICE_FROM_SLUG["data-analytics"], "Data & Analytics");
   assert.equal(SERVICE_FROM_SLUG["social-media-management"], "Social Media Management");

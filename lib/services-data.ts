@@ -11,6 +11,8 @@ export type Service = {
   tagline: string;
   heroTitle: [string, string];
   heroText: string;
+  seoTitle?: string;
+  seoDescription?: string;
   glance: Pair[]; // 3 quick facts shown beside the hero
   intro: Pair; // heading + paragraph above "what we deliver"
   deliver: Item[]; // 6
@@ -24,12 +26,14 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "industrial-software",
-    name: "Industrial Software",
+    name: "Industrial & Manufacturing Software",
     icon: "gear",
     accent: "#5f9bea",
     tagline: "Connect operations",
-    heroTitle: ["Software for", "industrial workflows."],
-    heroText: "For manufacturers and industrial teams that need production, inventory, quotations, billing and reporting to work together instead of living in separate sheets.",
+    heroTitle: ["Industrial &", "Manufacturing Software"],
+    heroText: "For manufacturers and industrial teams whose production, inventory, quotations, billing and reporting need a shared workflow. We work from Pune with businesses in India and internationally.",
+    seoTitle: "Industrial & Manufacturing Software Development in Pune",
+    seoDescription: "Industrial software for production, inventory, quotations and reporting. Pune-based Enclecta plans around your processes, existing systems and support needs.",
     glance: [
       ["For", "Manufacturers and industrial teams"],
       ["Common workflows", "Production, stock and billing"],
@@ -57,6 +61,7 @@ export const SERVICES: Service[] = [
       ["Do we need to replace everything at once?", "No. We can scope an initial workflow, such as quotations or inventory, and plan later phases around what the team learns."],
       ["Can shop-floor and office teams use different views?", "Yes. We can define roles and screens around each team's tasks, then test them with actual users."],
       ["How is a project priced?", "We review the workflows and integrations first, then provide a scope and quote for the work agreed."],
+      ["What happens after rollout?", "We agree training, documentation and support needs during scoping, then plan changes around feedback from the teams using the system."],
     ],
     cta: ["Discuss your industrial workflow", "Tell us which process is slowing your team down and what systems you use today."],
   },
@@ -112,20 +117,22 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "ai-automation",
-    name: "AI & Automation",
+    name: "AI & Workflow Automation",
     icon: "sparkle",
     accent: "#5f9bea",
     tagline: "Practical workflow automation",
-    heroTitle: ["AI and automation", "for everyday work."],
+    heroTitle: ["AI & Workflow", "Automation"],
     heroText:
       "For teams repeating document, enquiry or reporting tasks: we assess where automation or AI can help, what data it needs and where a person should stay in control.",
+    seoTitle: "AI & Workflow Automation Services",
+    seoDescription: "Explore AI and workflow automation for documents, enquiries and reporting, with data review, human approvals and monitoring planned around your process.",
     glance: [
       ["For", "Teams with repetitive workflows"],
       ["Use cases", "Documents, enquiries and reporting"],
       ["Approach", "Test on your real examples"],
     ],
     intro: [
-      "Practical AI, shipped to production.",
+      "Start with the workflow, then test the method.",
       "We start with the task and its failure points. A small test with your own examples helps decide whether a rule-based workflow, an AI assistant or a combination makes sense.",
     ],
     deliver: [
@@ -157,6 +164,8 @@ export const SERVICES: Service[] = [
       ["Which models do you use?", "We choose per use case, weighing quality, cost, speed and privacy, and design so models can be swapped later."],
       ["How do you handle sensitive data?", "We agree data handling rules up front and can use private deployments or providers that do not train on your data."],
       ["Will AI replace a person approving important work?", "That depends on the task. We identify decisions that need a human check and design the workflow around them."],
+      ["Can automation connect to our current tools?", "We review available APIs, exports and access rules before proposing a connection. A human review step can remain wherever the process needs one."],
+      ["How is it supported after launch?", "We can scope monitoring, error review and updates so the workflow remains useful as documents, rules or models change."],
     ],
     cta: ["Discuss an automation use case", "Describe a repetitive task, the data it uses and where mistakes cause problems."],
   },
@@ -166,9 +175,11 @@ export const SERVICES: Service[] = [
     icon: "layers",
     accent: "#d46a96",
     tagline: "SaaS development for clients",
-    heroTitle: ["Build your", "SaaS platform."],
+    heroTitle: ["SaaS", "Development"],
     heroText:
       "For founders and businesses building a software service for their own customers. We can plan and develop accounts, permissions, billing and reporting around your product idea.",
+    seoTitle: "SaaS Development for Founders and Product Teams",
+    seoDescription: "Plan and build a SaaS platform for your customers, including accounts, permissions, billing options and launch support. Explore Enclecta’s development approach.",
     glance: [
       ["For", "Founders and product teams"],
       ["First step", "Define a useful first release"],
@@ -208,18 +219,21 @@ export const SERVICES: Service[] = [
       ["Do you build on an existing codebase?", "Yes. We review the code first and tell you honestly whether to extend it or rebuild."],
       ["Who owns the code?", "You do. Code, infrastructure and accounts are set up in your name."],
       ["Can you support us after launch?", "Yes. We offer monthly support and ongoing development."],
+      ["Can the platform connect to our existing tools?", "We review the available APIs, data formats and account permissions, then scope the integrations needed for the first release."],
     ],
     cta: ["Discuss your SaaS idea", "Tell us who the platform serves, the core problem it solves and what you need in the first release."],
   },
   {
     slug: "product-engineering",
-    name: "Custom Business Software",
+    name: "Custom Software Development",
     icon: "gear",
     accent: "#8a5fe3",
     tagline: "Built around your workflow",
-    heroTitle: ["Custom software", "for your business."],
+    heroTitle: ["Custom Software", "Development"],
     heroText:
-      "For businesses whose work has outgrown generic tools. We build applications that connect teams, data and approvals around the way you operate.",
+      "For businesses whose work has outgrown generic tools. From Pune, we build applications that connect teams, data and approvals around the way they operate.",
+    seoTitle: "Custom Software Development in Pune",
+    seoDescription: "Custom software development for growing businesses. Enclecta maps workflows, builds applications and plans integrations and support from Pune.",
     glance: [
       ["For", "Growing businesses and operations teams"],
       ["Use cases", "Approvals, billing and reporting"],
@@ -258,6 +272,7 @@ export const SERVICES: Service[] = [
       ["How do you handle changing requirements?", "Priorities are reviewed every sprint. We adjust the plan and explain the effect on time and cost."],
       ["Can you connect to our accounting or inventory system?", "We review the available APIs, exports and permissions first, then scope what can be connected safely."],
       ["Do you take over an existing product?", "Yes. We start with a short code review and share findings before proposing a plan."],
+      ["What support is available after launch?", "We can agree documentation, handover and ongoing maintenance with the delivery scope. Later improvements can be planned from user feedback."],
     ],
     cta: ["Discuss your software project", "Tell us what your team does today, which tools it uses and where work gets stuck."],
   },

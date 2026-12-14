@@ -91,5 +91,7 @@ export const legalNav: NavLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-/** Add real profile URLs when they are available. */
-export const socialLinks: NavLink[] = [];
+/** Public profile linked from Enclecta's own company post. */
+export const socialLinks: NavLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/enclecta" },
+];

@@ -26,14 +26,14 @@ const icon = (children: React.ReactNode) => (
 const SERVICES: { slug: string; title: string; text: string; tone: Tone; icon: React.ReactNode }[] = [
   {
     slug: "industrial-software",
-    title: "Industrial Software",
+    title: "Industrial & Manufacturing Software",
     text: "For manufacturers managing production, inventory, quotations, billing and reporting across disconnected tools.",
     tone: "blue",
     icon: icon(<><path d="M3 20V9l6 3V9l6 3V5h6v15H3Z" /><path d="M6 16h2m3 0h2m3 0h2" /></>),
   },
   {
     slug: "product-engineering",
-    title: "Custom Business Software",
+    title: "Custom Software Development",
     text: "For teams that need applications and integrations built around their approvals, data and daily work.",
     tone: "violet",
     icon: icon(<><circle cx="12" cy="12" r="3.2" /><path d="M12 2.8v2.6M12 18.6v2.6M4.2 7.4l2.2 1.3M17.6 15.3l2.2 1.3M2.8 12h2.6M18.6 12h2.6M4.2 16.6l2.2-1.3M17.6 8.7l2.2-1.3" /></>),
@@ -47,7 +47,7 @@ const SERVICES: { slug: string; title: string; text: string; tone: Tone; icon: R
   },
   {
     slug: "ai-automation",
-    title: "AI & Automation",
+    title: "AI & Workflow Automation",
     text: "For teams looking to automate repetitive document, enquiry or reporting tasks with appropriate human review.",
     tone: "yellow",
     icon: icon(<><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5C9.7 9.4 11.4 7.7 12 3.5Z" /><path d="M18.5 15.5c.2 1.5.8 2.1 2.3 2.3-1.5.2-2.1.8-2.3 2.3-.2-1.5-.8-2.1-2.3-2.3 1.5-.2 2.1-.8 2.3-2.3Z" /></>),

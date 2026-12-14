@@ -15,7 +15,7 @@ type ServiceCard = {
 
 const services: ServiceCard[] = [
   {
-    title: "Industrial Software",
+    title: "Industrial & Manufacturing Software",
     description: "Connect production, inventory and reporting around your operations.",
     href: "/services/industrial-software",
     icon: "gear",
@@ -29,13 +29,13 @@ const services: ServiceCard[] = [
     tags: ["MVP development", "Platforms", "Integrations"],
   },
   {
-    title: "Custom Business Software",
+    title: "Custom Software Development",
     description: "Applications shaped around your team and workflows.",
     href: "/services/product-engineering",
     icon: "monitor",
   },
   {
-    title: "AI & Automation",
+    title: "AI & Workflow Automation",
     description: "Connect tools and reduce repetitive work.",
     href: "/services/ai-automation",
     icon: "sparkle",

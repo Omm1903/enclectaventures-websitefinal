@@ -63,8 +63,8 @@ function hexToRgba(hex: string, alpha: number) {
  *  The laptop types the same words on ONE line (next to a search icon), and at the
  *  hand-off each word group flies from the laptop to its own spot in the title.
  *  Change the words here. */
-const TITLE_LINE_1 = "Software built around";
-const TITLE_LINE_2 = "your business";
+const TITLE_LINE_1 = "Software Development";
+const TITLE_LINE_2 = "Company in Pune";
 
 /** what the laptop types — always the two title lines joined */
 const HERO_HEADLINE = `${TITLE_LINE_1} ${TITLE_LINE_2}`;

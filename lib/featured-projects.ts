@@ -24,6 +24,7 @@ export type Work = {
   enquiryService?: "custom-software" | "website-development";
   caseStudy: boolean; // true only when the requirement and delivered work are documented
   serviceSlugs: string[];
+  reviewId?: string; // supplied public review associated with this client
   theme: {
     light: boolean; // big card only: true = light card with the photo on the left
     dark: string; // deep colour: card / page background and buttons
@@ -137,6 +138,7 @@ export const WORKS: Work[] = [
     enquiryService: "website-development",
     caseStudy: false,
     serviceSlugs: ["website-development"],
+    reviewId: "kanushree-wooden-art",
     theme: { light: false, dark: "#150f33", b1: "#7a5cff", b2: "#c36bff" },
     detail: {
       overview: "Enclecta built a semi e-commerce website for Kanushree Wooden Arts.",

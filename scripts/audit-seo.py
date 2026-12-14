@@ -1,6 +1,7 @@
 """Audit prerendered public HTML after `pnpm run build` (Python standard library)."""
 
 import json
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from sys import argv
@@ -25,6 +26,8 @@ class Page(HTMLParser):
         self.og_image = ""
         self.twitter_image = ""
         self.headings = []
+        self.h1_text = ""
+        self.in_h1 = False
         self.links = []
         self.ids = set()
         self.images = []
@@ -55,6 +58,8 @@ class Page(HTMLParser):
             self.canonical = values.get("href", "")
         if tag in ("h1", "h2", "h3"):
             self.headings.append(tag)
+        if tag == "h1":
+            self.in_h1 = True
         if tag == "a":
             self.links.append(values.get("href", ""))
         if tag == "img":
@@ -67,12 +72,16 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "h1":
+            self.in_h1 = False
         if tag == "script":
             self.in_jsonld = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_h1:
+            self.h1_text += data
         if self.in_jsonld:
             self.jsonld.append(json.loads(data))
 
@@ -110,6 +119,27 @@ for path, file in pages.items():
 
 titles = [page.title for page in parsed.values()]
 descriptions = [page.description for page in parsed.values()]
+expected_h1s = {
+    "/": "Software Development Company in Pune",
+    "/services/product-engineering": "Custom Software Development",
+    "/services/industrial-software": "Industrial & Manufacturing Software",
+    "/services/saas-development": "SaaS Development",
+    "/services/ai-automation": "AI & Workflow Automation",
+}
+for path, expected in expected_h1s.items():
+    actual = " ".join(unescape(parsed[path].h1_text).split())
+    if actual != expected:
+        errors.append(f"{path}: H1 {actual!r} does not match {expected!r}")
+expected_titles = {
+    "/": "Software Development Company in Pune | Enclecta Ventures LLP",
+    "/services/product-engineering": "Custom Software Development in Pune — Enclecta Ventures LLP",
+    "/services/industrial-software": "Industrial & Manufacturing Software Development in Pune — Enclecta Ventures LLP",
+    "/services/saas-development": "SaaS Development for Founders and Product Teams — Enclecta Ventures LLP",
+    "/services/ai-automation": "AI & Workflow Automation Services — Enclecta Ventures LLP",
+}
+for path, expected in expected_titles.items():
+    if unescape(parsed[path].title) != expected:
+        errors.append(f"{path}: unexpected page title {parsed[path].title!r}")
 if len(titles) != len(set(titles)):
     errors.append("duplicate page titles")
 if len(descriptions) != len(set(descriptions)):

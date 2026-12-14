@@ -10,10 +10,10 @@ import "@/components/services/services-landing.css";
 import "./about.css";
 
 const CAPABILITIES = [
-  { title: "Industrial Software", slug: "industrial-software", icon: "gear", text: "Connect production, inventory, quotations, billing and reporting around the way your operation works." },
-  { title: "Custom Business Software", slug: "product-engineering", icon: "code", text: "Build applications and integrations for the approvals, data and tasks your team handles every day." },
+  { title: "Industrial & Manufacturing Software", slug: "industrial-software", icon: "gear", text: "Connect production, inventory, quotations, billing and reporting around the way your operation works." },
+  { title: "Custom Software Development", slug: "product-engineering", icon: "code", text: "Build applications and integrations for the approvals, data and tasks your team handles every day." },
   { title: "SaaS Development", slug: "saas-development", icon: "layers", text: "Plan and build a platform for your customers, from a focused first release onward." },
-  { title: "AI & Automation", slug: "ai-automation", icon: "sparkle", text: "Reduce repetitive document, enquiry and reporting work with appropriate human review." },
+  { title: "AI & Workflow Automation", slug: "ai-automation", icon: "sparkle", text: "Reduce repetitive document, enquiry and reporting work with appropriate human review." },
 ];
 
 const STEPS = [

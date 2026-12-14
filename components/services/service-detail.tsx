@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
 import Button from "@/components/ui/button";
 import Ico from "./service-icons";
 import { SERVICES, type Service } from "@/lib/services-data";
+import { FEATURED } from "@/lib/featured-projects";
 import "./service-detail.css";
 
 /* Every block below is wrapped in <Reveal> (the same scroll-driven glide-up as the homepage).
@@ -36,6 +38,7 @@ function Head({ id, title, text }: { id: string; title: string; text?: string })
 
 export default function ServiceDetail({ service: s }: { service: Service }) {
   const others = SERVICES.filter((x) => x.slug !== s.slug);
+  const relatedWork = FEATURED.filter((work) => work.serviceSlugs.includes(s.slug));
   const k = (n: number) => ({ "--k": n }) as CSSProperties;
   const floats = s.tools[0][1].slice(0, 3); // tool names that float around the hero object
 
@@ -54,6 +57,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
               <h1 id="sd-h1" className="heading-font sd-h1">
                 {s.heroTitle.map((line, i) => (
                   <span key={line} className="sd-line">
+                    {i > 0 && " "}
                     <span style={k(i + 1)}>{line}</span>
                   </span>
                 ))}
@@ -135,7 +139,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       {/* 4 · Tools */}
       <section className="sd-section" aria-labelledby="sd-tools-h">
         <Container>
-          <Head id="sd-tools-h" title="Tools we use" text="Proven technology your next developer will recognise, so you are never locked in." />
+          <Head id="sd-tools-h" title="Technology options" text="We choose tools after reviewing the workflow, existing systems and long-term support needs." />
           <div className="sd-tools">
             {s.tools.map(([group, items], i) => (
               <Reveal key={group} delay={i * 90} className="sd-tool-col">
@@ -168,6 +172,31 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
           </ul>
         </Container>
       </section>
+
+      {/* Published examples appear only when the documented project includes this service. */}
+      {relatedWork.length > 0 && <section className="sd-section" aria-labelledby="sd-work-h">
+        <Container>
+          <Head id="sd-work-h" title="Documented client work" text="See the requirements, delivered features and approved screenshots for relevant projects." />
+          <div className="grid gap-4">
+            {relatedWork.map((work) => {
+              const screenshot = work.detail.gallery[0];
+              return <Reveal key={work.slug}>
+                <Link href={`/portfolio/${work.slug}`} className="grid overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--sd-edge)] bg-[color:var(--sd-panel)] sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+                  {screenshot && <span className="relative block aspect-[16/10] bg-white">
+                    <Image src={screenshot.src} alt={screenshot.alt} fill sizes="(min-width: 640px) 18rem, 100vw" className="object-contain" />
+                  </span>}
+                  <span className="grid content-center gap-2 p-5">
+                    <strong className="heading-font text-xl">{work.name}</strong>
+                    <span className="body-font text-[color:var(--foreground-muted)]">{work.summary}</span>
+                    <span className="body-font text-sm">Delivered: {work.detail.solution.slice(0, 2).join("; ")}.</span>
+                    <span className="body-font font-semibold text-[color:var(--sd-ink)]">Read the case study →</span>
+                  </span>
+                </Link>
+              </Reveal>;
+            })}
+          </div>
+        </Container>
+      </section>}
 
       {/* 6 · FAQ */}
       <section className="sd-section" aria-labelledby="sd-faq-h">
@@ -209,6 +238,8 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
                   {o.name}
                 </Link>
               ))}
+              <Link href="/portfolio" className="sd-more-link body-font">Documented work</Link>
+              <Link href="/about" className="sd-more-link body-font">About Enclecta</Link>
             </nav>
           </Reveal>
         </Container>

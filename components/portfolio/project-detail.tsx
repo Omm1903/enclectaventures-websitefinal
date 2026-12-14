@@ -4,7 +4,9 @@ import Container from "@/components/layout/container";
 import Reveal from "@/components/ui/reveal";
 import Button from "@/components/ui/button";
 import Shot from "./shot";
+import ReviewCard from "@/components/home/review-card";
 import { nextWork, type FeatureIcon, type Work } from "@/lib/featured-projects";
+import { googleReviews, googleReviewsProfileUrl } from "@/lib/google-reviews";
 import { getService } from "@/lib/services-data";
 import "./portfolio-v2.css"; // .pw-ph / .pw-img (photo + placeholder)
 import "./project-page.css";
@@ -74,6 +76,7 @@ const Badge = ({ name }: { name: string }) => <span className="pd-tech-ic headin
 export default function ProjectDetail({ work: w }: { work: Work }) {
   const d = w.detail;
   const next = nextWork(w.slug);
+  const review = w.reviewId ? googleReviews.find((item) => item.id === w.reviewId) : undefined;
   const relatedServices = w.serviceSlugs.map(getService).filter((service) => service !== undefined);
   const k = (n: number) => ({ "--k": n }) as CSSProperties;
 
@@ -266,6 +269,16 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>}
+
+      {review && <section className="pd-section pd-band" aria-labelledby="pd-review-h">
+        <Container>
+          <Head id="pd-review-h" title="Client feedback" text="A public review from this project’s client." />
+          <div className="max-w-[42rem]">
+            <ReviewCard review={review} />
+          </div>
+          <a href={googleReviewsProfileUrl} target="_blank" rel="noopener noreferrer" className="body-font mt-4 inline-block underline underline-offset-4">View on Google</a>
         </Container>
       </section>}
 

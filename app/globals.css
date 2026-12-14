@@ -940,12 +940,6 @@ body:has(#hero) footer {
 }
 
 @media (max-width: 767px) {
-  /* Keep the first screen usable before hydration and skip the WebGL layer. */
-  .home-hero canvas { display: none; }
-  .home-hero-title span { color: var(--hero-foreground) !important; }
-  .home-hero-copy { opacity: 1 !important; transform: none !important; }
-  .home-hero header { opacity: 1 !important; pointer-events: auto !important; }
-
   body {
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
   }
@@ -1048,4 +1042,9 @@ body:has(#hero) footer {
     color: var(--brand-orange);
   }
 
+  body:has(#hero[data-revealed="false"]) .mobile-bottom-nav {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
 }

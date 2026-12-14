@@ -4,9 +4,10 @@
  */
 
 export const SERVICE_OPTIONS = [
-  "Industrial & Business Software",
+  "Industrial & Manufacturing Software",
+  "Custom Software Development",
   "SaaS Development",
-  "AI & Automation",
+  "AI & Workflow Automation",
   "Websites & E-commerce",
   "Data & Analytics",
   "Social Media Management",
@@ -14,11 +15,11 @@ export const SERVICE_OPTIONS = [
 ] as const;
 
 export const SERVICE_FROM_SLUG: Record<string, (typeof SERVICE_OPTIONS)[number]> = {
-  "industrial-software": "Industrial & Business Software",
-  "product-engineering": "Industrial & Business Software",
-  "custom-software": "Industrial & Business Software",
+  "industrial-software": "Industrial & Manufacturing Software",
+  "product-engineering": "Custom Software Development",
+  "custom-software": "Custom Software Development",
   "saas-development": "SaaS Development",
-  "ai-automation": "AI & Automation",
+  "ai-automation": "AI & Workflow Automation",
   "website-development": "Websites & E-commerce",
   "data-analytics": "Data & Analytics",
   "social-media-management": "Social Media Management",
