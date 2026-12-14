@@ -5,8 +5,6 @@ import Header from "@/components/layout/header";
 import { useTheme } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
 import Button from "@/components/ui/button";
-import { createHeroScene as createLightHeroScene } from "./hero-scene-light";
-import { createHeroScene as createDarkHeroScene } from "./hero-scene-dark";
 import type { HeroSceneHandle } from "./hero-scene-light";
 
 /** The two lines typed on the laptop screen — they become the page title. */
@@ -29,30 +27,57 @@ export default function Hero() {
     const l2 = line2Ref.current;
     if (!hero || !canvas || !l1 || !l2) return;
 
-    // switching theme swaps in the other scene from scratch, so the laptop
-    // intro plays in full again each time — reset the reveal until it lands
-    setRevealed(false);
-
+    const mobileQuery = window.matchMedia("(max-width: 47.99rem)");
     let handle: HeroSceneHandle | null = null;
-    const createScene =
-      theme === "dark" ? createDarkHeroScene : createLightHeroScene;
+    let generation = 0;
 
-    try {
-      handle = createScene({
-        hero,
-        canvas,
-        lineEls: [l1, l2],
-        lines: TITLE_LINES,
-        onTitleLanded: () => setRevealed(true),
-      });
-    } catch {
-      // WebGL unavailable — fall back to the plain DOM title and header
-      l1.style.color = "var(--hero-foreground)";
-      l2.style.color = "var(--hero-foreground)";
-      setRevealed(true);
-    }
+    const setup = async () => {
+      const current = ++generation;
+      handle?.destroy();
+      handle = null;
 
-    return () => handle?.destroy();
+      // Phones use the DOM heading and skip the Three.js intro entirely.
+      if (mobileQuery.matches) {
+        l1.textContent = TITLE_LINES[0];
+        l2.textContent = TITLE_LINES[1];
+        l1.style.color = "var(--hero-foreground)";
+        l2.style.color = "var(--hero-foreground)";
+        setRevealed(true);
+        return;
+      }
+
+      l1.style.removeProperty("color");
+      l2.style.removeProperty("color");
+      setRevealed(false);
+
+      try {
+        const { createHeroScene } = theme === "dark"
+          ? await import("./hero-scene-dark")
+          : await import("./hero-scene-light");
+        if (current !== generation) return;
+        handle = createHeroScene({
+          hero,
+          canvas,
+          lineEls: [l1, l2],
+          lines: TITLE_LINES,
+          onTitleLanded: () => setRevealed(true),
+        });
+      } catch {
+        if (current !== generation) return;
+        // WebGL unavailable: keep the real heading and actions visible.
+        l1.style.color = "var(--hero-foreground)";
+        l2.style.color = "var(--hero-foreground)";
+        setRevealed(true);
+      }
+    };
+
+    void setup();
+    mobileQuery.addEventListener("change", setup);
+    return () => {
+      generation++;
+      mobileQuery.removeEventListener("change", setup);
+      handle?.destroy();
+    };
   }, [theme]);
 
   return (
@@ -60,14 +85,8 @@ export default function Hero() {
       ref={heroRef}
       id="hero"
       data-revealed={revealed}
-      className="relative flex w-full flex-col overflow-hidden"
+      className="home-hero relative flex min-h-[min(100svh,46rem)] w-full flex-col overflow-hidden"
       style={{
-        // min-height, not a fixed height — the section can still grow on short
-        // viewports instead of clipping the subtitle, since the canvas resizes
-        // to match via the scene's own ResizeObserver on this element.
-        // Capped at 46rem so tall screens don't leave a big empty gap before
-        // the next section — raise the 46rem if you want a taller hero.
-        minHeight: "min(100svh, 46rem)",
         background:
           "radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--tech-cyan) 16%, transparent) 0%, transparent 55%)," +
           "radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--brand-orange) 14%, transparent) 0%, transparent 50%)," +
@@ -92,17 +111,16 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-[4] flex min-h-[38rem] w-full flex-1 flex-col items-center justify-center gap-6 px-6 pt-28 pb-48 text-center sm:gap-7 sm:px-8 sm:py-28 lg:py-32">
-        {/* Real, accessible heading. Its text is transparent because the visible
-            title is drawn in WebGL; this element decides where that title lands. */}
-        <h1 className="pointer-events-none m-0 flex flex-col items-center">
+      <div className="relative z-[4] flex w-full flex-1 flex-col items-center justify-center gap-5 px-5 pt-[calc(5.5rem+env(safe-area-inset-top))] pb-20 text-center sm:min-h-[38rem] sm:gap-7 sm:px-8 sm:py-28 lg:py-32">
+        {/* The DOM heading is visible on phones and positions the WebGL title on larger screens. */}
+        <h1 className="home-hero-title pointer-events-none m-0 flex flex-col items-center">
           <span
             ref={line1Ref}
-            className="heading-font block whitespace-nowrap text-[length:clamp(1.5rem,7.2vw,6.5rem)] font-bold leading-[1.2121] tracking-normal text-transparent"
+            className="heading-font block whitespace-nowrap text-[length:clamp(1.15rem,6.4vw,2.4rem)] font-bold leading-[1.2121] tracking-normal text-transparent sm:text-[length:clamp(1.5rem,7.2vw,6.5rem)]"
           >{TITLE_LINES[0]}</span>
           <span
             ref={line2Ref}
-            className="heading-font block whitespace-nowrap text-[length:clamp(1.5rem,7.2vw,6.5rem)] font-bold leading-[1.2121] tracking-normal text-transparent"
+            className="heading-font block whitespace-nowrap text-[length:clamp(1.15rem,6.4vw,2.4rem)] font-bold leading-[1.2121] tracking-normal text-transparent sm:text-[length:clamp(1.5rem,7.2vw,6.5rem)]"
           >{TITLE_LINES[1]}</span>
         </h1>
 
@@ -110,14 +128,14 @@ export default function Hero() {
             in step with the header reveal above */}
         <div
           className={cn(
-            "flex flex-col items-center gap-6 transition-all duration-700 ease-out motion-reduce:transition-none",
+            "home-hero-copy flex w-full flex-col items-center gap-5 transition-all duration-700 ease-out motion-reduce:transition-none sm:gap-6",
             revealed ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
           )}
         >
-          <p className="body-font max-w-[48rem] text-pretty text-[length:var(--text-lead)] text-[color:var(--hero-subtitle)]">
+          <p className="body-font max-w-[48rem] text-pretty text-[length:clamp(0.98rem,3.8vw,1.125rem)] leading-relaxed text-[color:var(--hero-subtitle)] sm:text-[length:var(--text-lead)]">
             Based in Pune, Enclecta Ventures LLP helps businesses in India and internationally build industrial and custom software, SaaS platforms and AI automation. We connect production, inventory, billing, quotations and reporting in workflows your people can use.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex w-full max-w-sm flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <Button href="/contact#contact-form" size="lg" variant="neon">Discuss Your Project</Button>
             <Button href="/portfolio" size="lg" variant="hero-outline">Explore Our Work</Button>
           </div>

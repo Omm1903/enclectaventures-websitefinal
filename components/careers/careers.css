@@ -245,7 +245,7 @@
 .cr-label span { color: var(--pm); font-weight: 400; }
 .cr-input {
   width: 100%; padding: 0.8rem 1rem; border-radius: 0.9rem; border: 1px solid var(--pl); background: var(--cr-field);
-  color: var(--pi); font-size: 0.95rem; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--pi); font-size: 1rem; scroll-margin-bottom: 35vh; transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .cr-input::placeholder { color: color-mix(in srgb, var(--pm) 75%, transparent); }
 .cr-input:focus { outline: none; border-color: var(--pa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa) 25%, transparent); }
