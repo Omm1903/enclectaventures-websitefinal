@@ -15,7 +15,7 @@ export default function ReviewCard({ review }: { review: GoogleReview }) {
   const [expanded, setExpanded] = useState(false);
   const textId = useId();
   const isLong = review.text.length > PREVIEW_LENGTH;
-  const formattedDate = new Intl.DateTimeFormat("en-US", {
+  const formattedDate = review.date && new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -29,7 +29,11 @@ export default function ReviewCard({ review }: { review: GoogleReview }) {
           {review.initials}
         </span>
         <h3 className="heading-font min-w-0 break-words text-lg font-semibold leading-snug text-foreground">
-          {review.name}
+          {review.contributorUrl ? (
+            <a href={review.contributorUrl} aria-label={`${review.name}'s Google contributor profile`} className="rounded-sm underline-offset-4 hover:text-brand-orange hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-orange">
+              {review.name}
+            </a>
+          ) : review.name}
         </h3>
       </div>
 
@@ -41,7 +45,7 @@ export default function ReviewCard({ review }: { review: GoogleReview }) {
             </svg>
           ))}
         </span>
-        <time dateTime={review.date} className="body-font text-sm text-foreground-muted">{formattedDate}</time>
+        {review.date && <time dateTime={review.date} className="body-font text-sm text-foreground-muted">{formattedDate}</time>}
       </div>
 
       <p id={textId} className="body-font mt-5 whitespace-pre-line break-words text-[length:var(--text-body)] leading-relaxed text-foreground-muted">
@@ -58,12 +62,6 @@ export default function ReviewCard({ review }: { review: GoogleReview }) {
         >
           {expanded ? "Read less" : "Read more"}
         </button>
-      )}
-
-      {review.googleUrl && (
-        <a href={review.googleUrl} rel="noopener noreferrer" className="body-font mt-auto w-fit rounded-sm pt-6 text-sm font-semibold text-brand-orange underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-orange">
-          Read on Google
-        </a>
       )}
     </article>
   );

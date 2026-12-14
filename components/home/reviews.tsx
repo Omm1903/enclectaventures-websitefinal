@@ -11,12 +11,12 @@ export default function Reviews() {
     <Section id="reviews" space="md" width="wide">
       <div className="mx-auto mb-9 max-w-[44rem] text-center">
         <p className="subtitle-font mb-3 text-[length:var(--text-label)] font-medium tracking-[0.2em] text-brand-orange">
-          Selected Google Reviews
+          Google Review
         </p>
-        <Heading level={2}>What Our Clients Say</Heading>
+        <Heading level={2}>Client Feedback</Heading>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" data-reveal-children>
+      <div className="mx-auto max-w-[42rem]" data-reveal-children>
         {googleReviews.map((review) => <ReviewCard key={review.id} review={review} />)}
       </div>
 
