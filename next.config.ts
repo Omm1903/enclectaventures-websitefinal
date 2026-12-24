@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: process.cwd(),
 
+  // Vercel restores .next/cache between builds. Avoid reusing persisted server
+  // Webpack modules when prerendering the statically generated project pages.
+  webpack(config, { dev, isServer }) {
+    if (!dev && isServer && config.cache) {
+      config.cache = Object.freeze({ type: "memory" });
+    }
+    return config;
+  },
+
   // Image optimisation: local assets live in /public, remote ones must be
   // whitelisted here before next/image will load them.
   images: {
