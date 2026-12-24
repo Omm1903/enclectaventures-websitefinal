@@ -278,6 +278,15 @@ export default function Portfolio() {
             {current.title}
           </p>
 
+          <div className="max-w-[38rem] rounded-2xl border border-[color:var(--border)] bg-surface/80 px-5 py-4 text-left shadow-sm">
+            <h3 className="heading-font text-lg font-semibold">{current.title}: what we built</h3>
+            <p className="body-font mt-2 leading-relaxed text-foreground-muted">{current.proof}</p>
+            <div className="body-font mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              <Link href={current.href} className="underline underline-offset-4">View project details</Link>
+              {current.serviceHref && current.serviceName && <Link href={current.serviceHref} className="underline underline-offset-4">Explore {current.serviceName}</Link>}
+            </div>
+          </div>
+
           <Button href="/portfolio" size="lg" variant="hero-outline">
             Explore Our Work
           </Button>

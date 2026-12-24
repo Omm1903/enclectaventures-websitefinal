@@ -118,6 +118,20 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         </Container>
       </section>
 
+      {s.examples && <section className="sd-section" aria-labelledby="sd-examples-h">
+        <Container>
+          <Head id="sd-examples-h" title="Example workflows to scope" text="Illustrative starting points; we define the actual workflow with your team." />
+          <ul className="sd-examples">
+            {s.examples.map(([title, text], i) => <li key={title}>
+              <Reveal delay={i * 90} className="sd-outcome">
+                <h3 className="heading-font">{title}</h3>
+                <p className="body-font">{text}</p>
+              </Reveal>
+            </li>)}
+          </ul>
+        </Container>
+      </section>}
+
       {/* 3 · How we work */}
       <section className="sd-section sd-band" id="sd-how" aria-labelledby="sd-how-h">
         <Container>
@@ -176,12 +190,12 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       {/* Published examples appear only when the documented project includes this service. */}
       {relatedWork.length > 0 && <section className="sd-section" aria-labelledby="sd-work-h">
         <Container>
-          <Head id="sd-work-h" title="Documented client work" text="See the requirements, delivered features and approved screenshots for relevant projects." />
+          <Head id="sd-work-h" title="Documented client work" text="See confirmed scope and delivered features for relevant projects." />
           <div className="grid gap-4">
             {relatedWork.map((work) => {
               const screenshot = work.detail.gallery[0];
               return <Reveal key={work.slug}>
-                <Link href={`/portfolio/${work.slug}`} className="grid overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--sd-edge)] bg-[color:var(--sd-panel)] sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+                <Link href={`/portfolio/${work.slug}`} className={`grid overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--sd-edge)] bg-[color:var(--sd-panel)]${screenshot ? " sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]" : ""}`}>
                   {screenshot && <span className="relative block aspect-[16/10] bg-white">
                     <Image src={screenshot.src} alt={screenshot.alt} fill sizes="(min-width: 640px) 18rem, 100vw" className="object-contain" />
                   </span>}

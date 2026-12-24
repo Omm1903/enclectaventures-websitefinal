@@ -8,6 +8,18 @@ export type PricingOption = {
 
 export const PRICING_OPTIONS: PricingOption[] = [
   {
+    name: "Custom Business & Industrial Software",
+    description: "Software designed around the way your teams run operations and make decisions.",
+    features: ["Production, inventory and billing workflows", "Quotations, approvals and reporting", "Connections to existing systems where needed"],
+    serviceSlug: "industrial-software",
+  },
+  {
+    name: "SaaS Development for Clients",
+    description: "Plan and build a software platform for your customers or internal teams.",
+    features: ["User accounts and access roles", "Core product workflows and dashboards", "Subscription or payment flows where needed"],
+    serviceSlug: "saas-development",
+  },
+  {
     name: "Business Websites",
     description: "A clear online home for businesses that need to explain their work and receive enquiries.",
     features: ["Responsive pages shaped around your content", "Clear contact and enquiry paths", "Search basics and mobile usability"],
@@ -24,18 +36,6 @@ export const PRICING_OPTIONS: PricingOption[] = [
     description: "An online store for businesses ready to sell products and manage orders online.",
     features: ["Product catalogue and cart", "Checkout and payment integration", "Order management workflows"],
     serviceSlug: "website-development",
-  },
-  {
-    name: "Custom Business & Industrial Software",
-    description: "Software designed around the way your teams run operations and make decisions.",
-    features: ["Production, inventory and billing workflows", "Quotations, approvals and reporting", "Connections to existing systems where needed"],
-    serviceSlug: "industrial-software",
-  },
-  {
-    name: "SaaS Development for Clients",
-    description: "Plan and build a software platform for your customers or internal teams.",
-    features: ["User accounts and access roles", "Core product workflows and dashboards", "Subscription or payment flows where needed"],
-    serviceSlug: "saas-development",
   },
 ];
 

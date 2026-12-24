@@ -3,7 +3,8 @@
  * Documented case studies are large featured cards; shorter project entries are smaller cards.
  * Every card and every project page reads from this one file, so edit text here.
  *
- * Project visuals: put images in /public/portfolio/ and set the path (e.g. "/portfolio/logos/vastaad.png").
+ * Publish only approved logos or flattened screenshots with fictional demonstration data.
+ * Keep original client captures outside public/ and deployed assets.
  * Only confirmed client projects belong in this file. Keep proposed work elsewhere.
  * Vastaad's listed project details and the scope of Rudra, Kanushree and Adinath
  * were confirmed by the site owner on 9 December 2026.
@@ -17,6 +18,7 @@ export type Work = {
   subtitle: string; // one line under the name
   tags: string[]; // small pills, e.g. "Web Design"
   summary: string; // 1 to 3 sentences (card + page hero)
+  homepageProof: string; // confirmed functionality shown below the homepage carousel
   stack: string[]; // tools shown as chips on the big card
   image?: string; // main visual (logo or photo) on cards and the page hero
   image2?: string; // optional phone screen shown in front on the big card
@@ -52,6 +54,7 @@ export const WORKS: Work[] = [
     subtitle: "E-commerce website and business management system",
     tags: ["E-commerce", "Business Software"],
     summary: "An e-commerce website and a business management system for Rudra Arts & Handicrafts LLP.",
+    homepageProof: "The public site presents handcrafted products and individual product pages. A separate system supports internal business management.",
     stack: [],
     image: "/portfolio/logos/rudra-arts.png",
     liveUrl: "https://www.rudraartsandhandicrafts.in/",
@@ -71,9 +74,7 @@ export const WORKS: Work[] = [
         { title: "Brand story", text: "The public site introduces the craft and the business.", icon: "heart" },
       ],
       tech: [],
-      gallery: [
-        { src: "/portfolio/screenshots/rudra-website.png", alt: "Rudra Arts and Handicrafts website homepage with its collection hero" },
-      ],
+      gallery: [],
       results: { text: "", stats: [] },
     },
   },
@@ -84,6 +85,7 @@ export const WORKS: Work[] = [
     tags: ["E-commerce", "Web Design"],
     summary:
       "An e-commerce platform for traditional Indian akhada fitness equipment like mudgar, gada, nal and push-up patti. Built with Next.js, Tailwind and Framer Motion.",
+    homepageProof: "Shoppers can browse traditional fitness equipment by product, use the cart and continue to checkout.",
     stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
     image: "/portfolio/logos/vastaad.png",
     liveUrl: "https://vastaad.com/",
@@ -120,9 +122,7 @@ export const WORKS: Work[] = [
         { name: "Tailwind CSS", role: "Styling" },
         { name: "Framer Motion", role: "Animations" },
       ],
-      gallery: [
-        { src: "/portfolio/screenshots/vastaad-storefront.png", alt: "Vastaad online storefront showing traditional fitness equipment product cards" },
-      ],
+      gallery: [],
       results: { text: "", stats: [] },
     },
   },
@@ -132,6 +132,7 @@ export const WORKS: Work[] = [
     subtitle: "Semi e-commerce website",
     tags: ["Website", "Semi e-commerce"],
     summary: "A semi e-commerce website for Kanushree Wooden Arts.",
+    homepageProof: "The delivered site gives Kanushree Wooden Arts a semi e-commerce presence for its products.",
     stack: [],
     image: "/portfolio/logos/kanushree-wooden-arts.png",
     liveUrl: "https://www.kanushreewoodenarts.com/",
@@ -157,6 +158,7 @@ export const WORKS: Work[] = [
     subtitle: "Landing page, payment gateway and dashboard",
     tags: ["Landing Page", "Payments", "Dashboard"],
     summary: "A landing page with payment gateway integration and a dashboard for Adinath Healing Pune.",
+    homepageProof: "The project includes a landing page, payment gateway integration and a separate dashboard.",
     stack: [],
     image: "/portfolio/logos/adinath-healing-pune.png",
     liveUrl: "https://www.adinathhealingpune.com/",

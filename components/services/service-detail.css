@@ -245,6 +245,7 @@
 
 /* ---------- outcomes ---------- */
 .sd-outcomes { display: grid; gap: 1.25rem; }
+.sd-examples { display: grid; gap: 1.25rem; }
 .sd-outcome {
   display: grid; gap: 0.7rem; justify-items: start; align-content: start; height: 100%; padding: 1.6rem;
   border: 1px solid var(--sd-edge); border-radius: var(--radius-lg); background: var(--sd-card-bg);
@@ -303,7 +304,7 @@
   .sd-glance-item + .sd-glance-item { border-top: 0; border-left: 1px solid var(--sd-edge); }
 }
 @media (min-width: 768px) {
-  .sd-outcomes { grid-template-columns: repeat(3, 1fr); }
+  .sd-outcomes, .sd-examples { grid-template-columns: repeat(3, 1fr); }
   .sd-steps { grid-template-columns: repeat(4, 1fr); }
   .sd-cta { grid-template-columns: 1fr auto; }
 }
@@ -325,7 +326,7 @@
   .sd-step { grid-template-columns: 2.6rem 1fr; gap: 0.3rem 0.8rem; padding-block: 1rem; }
   .sd-step-n { grid-row: span 2; }
   .sd-step h3, .sd-step p { margin: 0; }
-  .sd-tools, .sd-outcomes { gap: 0.75rem; }
+  .sd-tools, .sd-outcomes, .sd-examples { gap: 0.75rem; }
   .sd-tool-col, .sd-outcome { padding: 1.1rem; }
   .sd-more { margin-top: 1.25rem; }
   .sd-cta { padding: 1.4rem; }

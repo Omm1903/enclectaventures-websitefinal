@@ -33,3 +33,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Original client captures are retained locally for review, never deployed.
+/.private-client-assets/

@@ -15,6 +15,7 @@ export type Service = {
   seoDescription?: string;
   glance: Pair[]; // 3 quick facts shown beside the hero
   intro: Pair; // heading + paragraph above "what we deliver"
+  examples?: Pair[]; // illustrative workflows, never claims of delivered client work
   deliver: Item[]; // 6
   steps: Pair[]; // 4
   tools: [group: string, items: string[]][];
@@ -39,7 +40,12 @@ export const SERVICES: Service[] = [
       ["Common workflows", "Production, stock and billing"],
       ["Approach", "Scope around your existing process"],
     ],
-    intro: ["Make daily work easier to track.", "We map how orders, materials and information move through your business, then design software around the steps that need a clearer handoff or a shared view."],
+    intro: ["Make daily work easier to track.", "We map how orders, materials and information move through your business, then agree the screens, data, integrations and handover needed for a useful first release."],
+    examples: [
+      ["From enquiry to quotation", "Record a request, prepare a quote and route it for approval."],
+      ["From job to stock movement", "Track a production stage and the material it uses in a shared view."],
+      ["From records to reporting", "Bring agreed operational data into a manager's report."],
+    ],
     deliver: [
       ["gear", "Production tracking", "Record jobs, stages and status in one place."],
       ["layers", "Inventory workflows", "Track materials, stock movements and reorder information."],
@@ -186,8 +192,13 @@ export const SERVICES: Service[] = [
       ["Ownership", "Built for your business"],
     ],
     intro: [
-      "The hard parts of SaaS, done properly.",
-      "We help define what the first release needs and which platform features can wait. The tenancy, access and payment model depends on your users and business model.",
+      "Define the first release around a real user task.",
+      "We turn the product idea into user flows, a feature scope and a delivery plan. Account structure, data separation and payment flows depend on your users and business model.",
+    ],
+    examples: [
+      ["Customer onboarding", "A customer creates an account and invites the right team members."],
+      ["Core product task", "Users complete the main task the service promises and see its status."],
+      ["Plan administration", "An owner reviews access and billing where the business model calls for it."],
     ],
     deliver: [
       ["layers", "Multi-tenant architecture", "Plan how customer accounts and data should be separated as the service grows."],
@@ -240,8 +251,13 @@ export const SERVICES: Service[] = [
       ["Approach", "Scope around your workflow"],
     ],
     intro: [
-      "Engineering that stays maintainable as you grow.",
-      "We review the current process and the information each team needs. That gives us a practical scope for replacing manual handoffs or joining systems that do not talk to each other.",
+      "A system shaped around the work your team does.",
+      "We review the current process and each team's information needs, then define user flows, a first-release scope, integrations and a handover plan.",
+    ],
+    examples: [
+      ["Request to approval", "Capture a request, assign an approver and record the decision."],
+      ["Work across teams", "Pass a task and its supporting information to the next team."],
+      ["Data to decision", "Combine agreed records in a report instead of copying between sheets."],
     ],
     deliver: [
       ["bulb", "Workflow discovery", "Turn the current process into user flows, requirements and a plan."],

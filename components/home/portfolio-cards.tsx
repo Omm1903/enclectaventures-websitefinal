@@ -9,6 +9,7 @@
 
 import Image from "next/image";
 import { PUBLISHED_WORKS } from "@/lib/featured-projects";
+import { getService } from "@/lib/services-data";
 
 export type Project = {
   id: string;
@@ -17,6 +18,9 @@ export type Project = {
   href: string;
   colors: [string, string, string]; // [deep, bright, soft]
   image?: string;
+  proof: string;
+  serviceHref?: string;
+  serviceName?: string;
 };
 
 export const PROJECTS: Project[] = PUBLISHED_WORKS.map((w) => ({
@@ -27,6 +31,9 @@ export const PROJECTS: Project[] = PUBLISHED_WORKS.map((w) => ({
   href: `/portfolio/${w.slug}`,
   colors: [w.theme.dark, w.theme.b1, w.theme.b2],
   image: w.image,
+  proof: w.homepageProof,
+  serviceHref: w.serviceSlugs[0] ? `/services/${w.serviceSlugs[0]}` : undefined,
+  serviceName: w.serviceSlugs[0] ? getService(w.serviceSlugs[0])?.name : undefined,
 }));
 
 /* ---------- preview (sizes use cqw = % of card width) ---------- */
