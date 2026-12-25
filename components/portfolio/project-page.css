@@ -248,6 +248,8 @@
 .pd-related { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
 .pd-related a { color: var(--pd-ink); text-decoration: underline; text-underline-offset: 3px; }
 .pd-related a:focus-visible { outline: 2px solid var(--pd-accent); outline-offset: 3px; }
+.pd-related-link { color: var(--pd-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pd-related-link:focus-visible { outline: 2px solid var(--pd-accent); outline-offset: 3px; }
 
 /* ---------- buttons on these pages ---------- */
 .pd-page .pd-btn { background: var(--pd-btn-bg); color: var(--pd-btn-ink); }

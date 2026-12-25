@@ -189,7 +189,7 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
       {/* 4 · Design & UX */}
       {(d.design.text || d.design.images.some(Boolean)) && <section className="pd-section" aria-labelledby="pd-design-h">
         <Container>
-          <Head id="pd-design-h" title="Design approach" text={d.design.text} />
+          <Head id="pd-design-h" title={w.slug === "rudra-arts" ? "Workflow and scope" : "Design approach"} text={d.design.text} />
           {d.design.images.some(Boolean) && <div className="pd-design">
             {d.design.images[0] && <Reveal className="pd-shot pd-wide">
               <Shot src={d.design.images[0]} name={w.name} alt={`${w.name} on desktop`} sizes="(min-width: 900px) 50vw, 100vw" />
@@ -244,7 +244,7 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
       {/* 7 · Media gallery */}
       {d.gallery.length > 0 && <section className="pd-section pd-band" aria-labelledby="pd-gallery-h">
         <Container>
-          <Head id="pd-gallery-h" title="Project screenshots" />
+          <Head id="pd-gallery-h" title={w.slug === "rudra-arts" ? "Interface demonstrations" : "Project screenshots"} text={w.slug === "rudra-arts" ? "Recreated with fictional demonstration data. No live customer, order, price, stock or account details are shown." : undefined} />
           <div className={`pd-gal${d.gallery.length === 1 ? " pd-gal-single" : ""}`}>
             {d.gallery.map((shot, i) => (
               <Reveal key={shot.src} delay={i * 90} className="pd-shot">
@@ -305,12 +305,13 @@ export default function ProjectDetail({ work: w }: { work: Work }) {
               <div className="pd-cta-copy">
                 <h2 id="pd-cta-h" className="heading-font pd-h2">Planning a similar project?</h2>
                 <p className="body-font pd-text">Tell us what your business needs to build or manage.</p>
-                {relatedServices.length > 0 && <ul className="pd-related body-font" aria-label="Related services">
+                {w.slug === "rudra-arts" && <p className="body-font pd-text">Explore our <Link href="/services/product-engineering" className="pd-related-link">custom software development service</Link> for a similar internal workflow.</p>}
+                {w.slug !== "rudra-arts" && relatedServices.length > 0 && <ul className="pd-related body-font" aria-label="Related services">
                   {relatedServices.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.name}</Link></li>)}
                 </ul>}
               </div>
               <Button href={`/contact?service=${w.enquiryService ?? "custom-software"}#contact-form`} variant="neon" size="lg" className="pd-btn">
-                Discuss a Similar Project
+                {w.slug === "rudra-arts" ? "Discuss Your Project" : "Discuss a Similar Project"}
               </Button>
             </div>
           </Reveal>
