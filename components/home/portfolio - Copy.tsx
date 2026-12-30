@@ -256,7 +256,7 @@ export default function Portfolio() {
             {current.title}
           </p>
 
-          <Button href="/work" size="lg" variant="hero-outline">
+          <Button href="/portfolio" size="lg" variant="hero-outline">
             View all work
           </Button>
         </div>

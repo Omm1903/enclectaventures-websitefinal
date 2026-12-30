@@ -22,7 +22,7 @@ type HeaderProps = {
   showCta?: boolean;
 };
 
-/** Matches "/work" against "/work" and "/work/anything", but "/" only
+/** Matches "/portfolio" against "/portfolio" and "/portfolio/anything", but "/" only
  *  against the exact homepage — prevents every route matching "/". */
 function isActivePath(pathname: string | null, href: string) {
   if (!pathname) return false;

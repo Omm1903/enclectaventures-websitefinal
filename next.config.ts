@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
   // Inline small SVGs imported as React components is intentionally NOT enabled;
   // icons live in /public/icons and are rendered with next/image or inline JSX.
   poweredByHeader: false,
+
+  async redirects() {
+    return [
+      {
+        source: "/work/rudra-management-dashboard",
+        destination: "/portfolio/rudra-arts",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
